@@ -21,7 +21,7 @@ a.btn{background:linear-gradient(135deg,#ff2d3d,#b0000f);color:#fff}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
-var FB={apiKey:'AIzaSyAYDg3sVbWa5fP7iKqcdnYTHe-yaRkya30',authDomain:'mg-store-882.firebaseapp.com',projectId:'mg-store-882',appId:'1:832203923001:web:40291eb9e981dd0ec1b7e8'};
+var FB={apiKey:'AIzaSyAYDg3sVbWa5fP7iKqcdnYTHe-yaRkya30',authDomain:location.host,projectId:'mg-store-882',appId:'1:832203923001:web:40291eb9e981dd0ec1b7e8'};
 firebase.initializeApp(FB);
 var $=function(i){return document.getElementById(i)},auth=firebase.auth();
 function ui(msg){$('sp').style.display='none';$('ui').style.display='block';$('m').textContent=msg;}
@@ -39,9 +39,9 @@ auth.getRedirectResult().then(function(r){
   var tried='';try{tried=sessionStorage.getItem('mg_g')||''}catch(e){}
   try{sessionStorage.removeItem('mg_g')}catch(e){}
   if(!tried){start();return}
-  $('sp').style.display='none';$('ui').style.display='block';$('go').style.display='none';$('m').textContent='Connexion impossible. Fermez et réessayez.';
+  ui('Connexion impossible. Réessayez.');
 }).catch(function(e){
-  $('sp').style.display='none';$('ui').style.display='block';$('go').style.display='none';
-  $('m').textContent=e&&e.code=='auth/unauthorized-domain'?'Domaine non autorisé dans Firebase.':'Connexion impossible. Fermez et réessayez.';
+  ui(e&&e.code=='auth/unauthorized-domain'?'Domaine non autorisé dans Firebase.':'Erreur: '+((e&&e.code)||'inconnue'));
 });
+$('go').onclick=function(){start()};
 </script></body></html>
