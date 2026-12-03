@@ -61,7 +61,8 @@ header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-betwe
 .carouselSlide{flex:0 0 100%;height:172px;border-radius:18px;overflow:hidden;position:relative;cursor:pointer;border:1px solid var(--border)}
 .carouselSlide img{width:100%;height:100%;object-fit:cover;display:block}
 .carouselSlide:first-child img{display:none!important}
-.carouselSlide:first-child{background:linear-gradient(110deg,#ff1f2d 0%,#16060a 30%,#ff1f2d 55%,#16060a 80%,#ff1f2d 100%)!important;background-size:300% 100%!important;animation:heroFlow 4.5s linear infinite!important;border:1px solid rgba(255,70,80,.55)!important}
+.carouselSlide:first-child{background:linear-gradient(110deg,#030303 0%,#0a0a0c 30%,#55555c 45%,#0a0a0c 60%,#030303 80%,#2e2e33 100%)!important;background-size:300% 100%!important;animation:heroFlow 4.5s linear infinite!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.carouselSlide:first-child::after{content:"";position:absolute;right:14px;top:50%;width:112px;height:112px;margin-top:-56px;border-radius:24px;background:var(--mgLogo,url('https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg')) center/cover no-repeat;border:1px solid rgba(255,255,255,.25);box-shadow:0 8px 24px rgba(0,0,0,.6);pointer-events:none}
 .carouselSlide:first-child .cap{background:none!important}
 .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 14px;background:linear-gradient(transparent,rgba(5,10,20,.85));color:#fff;display:flex;align-items:center;gap:10px}
 .cap .ci{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center}
@@ -940,7 +941,7 @@ setSrc($('logoImg'),IMAGES.logo,direct);setSrc($('imgFFHome'),IMAGES.ff,direct);
 setSrc($('payImg'),payMeth=='MVOLA'?IMAGES.yas:IMAGES.orange,direct);
 setSrc(document.querySelector('#pMVOLA img'),IMAGES.yas,direct);setSrc(document.querySelector('#pORANGE img'),IMAGES.orange,direct);setSrc($('oOrImg'),IMAGES.orange,direct);setSrc($('oMvImg'),IMAGES.yas,direct);
 IMG['Free Fire']=IMAGES.ff;IMG['PUBG Mobile']=IMAGES.pubg;D.MVOLA.img=IMAGES.yas;D.ORANGE.img=IMAGES.orange;
-var l=document.querySelector('link[rel="icon"]');if(l&&l.getAttribute('href')!==IMAGES.logo)l.href=IMAGES.logo;var bb=$('bannerBox');if(bb&&window.sel&&$('pageGame').style.display=='block'){var hh=gameHead(window.sel);if(bb.dataset.h!==hh){bb.dataset.h=hh;bb.innerHTML=hh}}}
+try{if(IMAGES.logo)document.documentElement.style.setProperty('--mgLogo','url("'+IMAGES.logo+'")')}catch(e){}var l=document.querySelector('link[rel="icon"]');if(l&&l.getAttribute('href')!==IMAGES.logo)l.href=IMAGES.logo;var bb=$('bannerBox');if(bb&&window.sel&&$('pageGame').style.display=='block'){var hh=gameHead(window.sel);if(bb.dataset.h!==hh){bb.dataset.h=hh;bb.innerHTML=hh}}}
 try{var _c=JSON.parse(localStorage.getItem('mgImgs')||'null');if(_c){Object.keys(_c).forEach(function(k){if(_c[k])IMAGES[k]=_c[k]});applyImages(true)}}catch(e){}
 function iwDone(){var n=0,t=setInterval(function(){var ok=['logoImg','imgFFHome','imgPUBGHome'].every(function(i){var e=$(i);return !e||(e.complete&&e.naturalWidth>0)})&&window._carOk;if(ok||++n>30){clearInterval(t);document.documentElement.classList.remove('iw')}},150)}
 function loadImages(){fetch(DB+'/images.json').then(function(r){return r.json()}).then(function(v){if(v){var c={};Object.keys(v).forEach(function(k){if(v[k])c[k]=v[k]});IMAGES=Object.assign(IMAGES,c);try{localStorage.setItem('mgImgs',JSON.stringify(IMAGES))}catch(e){}applyImages(window._fi!==1);window._fi=1}setTimeout(iwDone,120)}).catch(function(){iwDone()})}
