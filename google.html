@@ -40,6 +40,6 @@ auth.getRedirectResult().then(function(r){
   var tried='';try{tried=sessionStorage.getItem('mg_g')||''}catch(e){}
   if(!tried){go();return}
   try{sessionStorage.removeItem('mg_g')}catch(e){}
-  ui('Connexion impossible. Réessayez.');$('go').textContent='Réessayer avec Google';
-}).catch(function(e){ui(e&&e.code=='auth/unauthorized-domain'?'Domaine non autorisé dans Firebase (Authentication > Paramètres > Domaines autorisés).':'Connexion impossible. Réessayez.');$('go').textContent='Réessayer avec Google'});
+  ui('Connexion impossible (aucun résultat). Code: no-result');$('go').textContent='Réessayer avec Google';
+}).catch(function(e){ui(e&&e.code=='auth/unauthorized-domain'?'Domaine non autorisé dans Firebase (Authentication > Paramètres > Domaines autorisés).':'Connexion impossible. Code: '+(e&&e.code||e));$('go').textContent='Réessayer avec Google'});
 </script></body></html>
