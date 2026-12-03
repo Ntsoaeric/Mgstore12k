@@ -985,7 +985,7 @@ function setTheme(t){if(t=='auto'){try{localStorage.removeItem('mg_theme')}catch
 /* Navigation */
 function fil(v){v=v.toLowerCase();document.querySelectorAll('#pageHome .c').forEach(function(x){x.style.display=x.textContent.toLowerCase().includes(v)?'block':'none'})}
 function back(){$('pageHome').style.display='block';$('pageGame').style.display='none';setTimeout(updateCarousel,100);scrollTo(0,0)}
-function gameHead(g){var ban=(g=='Free Fire'?IMAGES.banFF:IMAGES.banPUBG)||'',ic0=IMG[g]||'';return '<div class="gHero"><div class="gBan">'+(ban?'<img src="'+esc(ban)+'" alt="">':'<div class="gPh">'+esc(g)+'</div>')+'</div><div class="gRow"><div class="gIc">'+(ic0?'<img src="'+esc(ic0)+'" alt="">':'')+'</div><div class="gMt"><small>⚡ Livraison en 1 à 10 min</small></div></div></div>'}
+function gameHead(g){var ban=(g=='Free Fire'?IMAGES.banFF:IMAGES.banPUBG)||'',ic0=IMG[g]||'';return '<div class="gHero"><div class="gBan"><span class="gTag">'+esc(g=='Free Fire'?'Free Fire':'PUBG')+'</span>'+(ban?'<img src="'+esc(ban)+'" alt="">':'<div class="gPh">'+esc(g)+'</div>')+'</div><div class="gRow"><div class="gIc">'+(ic0?'<img src="'+esc(ic0)+'" alt="">':'')+'</div><div class="gMt"><small>⚡ Livraison en 1 à 10 min</small></div></div></div>'}
 function go(g){sel=g;if(!DATA[g]){toast('Jeu introuvable','err');return}cat=(ORDER[g]||Object.keys(DATA[g]))[0];$('pageHome').style.display='none';$('pageGame').style.display='block';$('gameTitle').textContent=g;$('bannerBox').innerHTML=gameHead(g);renderCats();renderPacks();scrollTo(0,0)}
 function renderCats(){var h='';var list=ORDER[sel]||Object.keys(DATA[sel]);list.forEach(function(c,i){if(!DATA[sel][c])return;h+='<div class="'+(c==cat?'on':'')+'" data-i="'+i+'">'+esc(c)+'</div>'});var box=$('cats');box.innerHTML=h;Array.from(box.children).forEach(function(d){d.onclick=function(){cat=list[d.getAttribute('data-i')];renderCats();renderPacks()}})}
 var SOLD={};function soK(a){return (sel+'|'+cat+'|'+a).replace(/[.#$\[\]\/]/g,'_')}
@@ -1315,6 +1315,12 @@ function closeModal(i){$(i).classList.remove('open');if(i=='supportModal')supSto
 #packs.L .pk .cd:empty{display:none}
 #packs.L .pk .btn{justify-self:end;align-self:center!important;padding:11px 14px!important;font-size:12px!important;white-space:nowrap}
 @media(max-width:380px){#packs.L .pk{grid-template-columns:76px minmax(0,1fr) auto!important}#packs.L .pk .pi{width:76px!important;height:76px!important;max-height:76px!important}}
+</style>
+<style id="banSmall">
+.gBan{height:130px!important}
+.gRow{margin-top:-24px!important}
+.gIc{width:76px!important;height:76px!important;border-radius:18px!important}
+.gTag{position:absolute;top:10px;right:10px;z-index:3;background:rgba(10,12,22,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
 </style>
 <style>
 a[href*="netlify.com"]{display:none!important}
