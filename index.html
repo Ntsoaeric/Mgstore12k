@@ -1304,6 +1304,18 @@ setTimeout(function(){supPoll(false)},2500);setInterval(function(){if(!$('suppor
 function openModal(i){$(i).classList.add('open');if(i=='supportModal')supOpen()}
 function closeModal(i){$(i).classList.remove('open');if(i=='supportModal')supStop();if(i=='accModal')accStop();if(i=='histModal'&&histTimer){clearInterval(histTimer);histTimer=null}}
   </script>
+<style id="listBig">
+/* Liste : grande image à gauche, textes au milieu, bouton à droite (Free Fire + PUBG) */
+#packs.L .pk{grid-template-columns:88px minmax(0,1fr) auto!important;grid-template-areas:"pi tt btn" "pi pb btn" "pi pr btn" "pi cd btn"!important;grid-template-rows:auto auto auto auto!important;align-content:center!important;column-gap:14px!important;row-gap:4px!important;padding:12px!important;border-radius:20px!important;min-height:112px}
+#packs.L .pk .pi{width:88px!important;height:88px!important;min-height:0!important;max-height:88px!important;border-radius:16px!important;margin:0!important;grid-row:1/-1;align-self:center}
+#packs.L .pk .pi img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:16px!important}
+#packs.L .pk .pt,#packs.L .pk .pb,#packs.L .pk>b,#packs.L .pk .pr{justify-self:start;text-align:left}
+#packs.L .pk .pn{font-size:24px!important}
+#packs.L .pk .pr{font-size:17px!important}
+#packs.L .pk .cd:empty{display:none}
+#packs.L .pk .btn{justify-self:end;align-self:center!important;padding:11px 14px!important;font-size:12px!important;white-space:nowrap}
+@media(max-width:380px){#packs.L .pk{grid-template-columns:76px minmax(0,1fr) auto!important}#packs.L .pk .pi{width:76px!important;height:76px!important;max-height:76px!important}}
+</style>
 <style>
 a[href*="netlify.com"]{display:none!important}
 </style>
