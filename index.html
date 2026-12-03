@@ -37,9 +37,19 @@ header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-betwe
 .search input{border:none;outline:none;background:transparent;box-shadow:none;padding:0;height:100%;font-size:14px}
 /* Carousel */
 .carouselWrap{overflow:hidden;margin:4px 0 0;border-radius:18px;position:relative}
-.chooseBtn{position:absolute;top:10px;left:10px;z-index:6;display:inline-flex;align-items:center;gap:6px;padding:7px 12px 7px 10px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(10,12,22,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-weight:800;font-size:12px;line-height:1;font-family:inherit;letter-spacing:.02em;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.35)}
-.chooseBtn svg{width:16px;height:16px;flex:none;color:#ff5a66}
+.heroL{position:absolute;top:10px;left:10px;z-index:6;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:calc(100% - 20px)}
+.chooseBtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px 8px 11px;border:1px solid rgba(255,70,80,.55);border-radius:999px;color:#fff;font-weight:800;font-size:12px;line-height:1;font-family:inherit;letter-spacing:.02em;cursor:pointer;background:linear-gradient(110deg,#ff1f2d 0%,#16060a 30%,#ff1f2d 55%,#16060a 80%,#ff1f2d 100%);background-size:300% 100%;animation:heroFlow 4.5s linear infinite;box-shadow:0 4px 14px rgba(255,31,45,.4)}
+.chooseBtn svg{width:16px;height:16px;flex:none;color:#fff}
 .chooseBtn:active{transform:scale(.96)}
+@keyframes heroFlow{from{background-position:0% 50%}to{background-position:-300% 50%}}
+.heroTrust{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8);padding-left:4px}
+.heroTrust svg{width:14px;height:14px;flex:none;color:#4ade80;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
+.heroGames{display:flex;gap:6px;margin-top:2px}
+.hg{display:flex;align-items:center;gap:6px;padding:5px 9px 5px 5px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer}
+.hg:active{transform:scale(.96)}
+.hg img{width:26px;height:26px;border-radius:8px;object-fit:cover;flex:none;display:block}
+.hg b{color:#fff;font-size:11px;font-weight:800;line-height:1.1;text-shadow:0 1px 3px rgba(0,0,0,.6);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.chooseBtn{animation:none}}
 .carouselTrack{display:flex;gap:10px;transition:transform .5s cubic-bezier(.25,.8,.25,1)}
 .carouselSlide{flex:0 0 100%;height:172px;border-radius:18px;overflow:hidden;position:relative;cursor:pointer;border:1px solid var(--border)}
 .carouselSlide img{width:100%;height:100%;object-fit:cover;display:block}
@@ -741,7 +751,7 @@ html,body{overflow-x:hidden}
 <div class="carouselWrap" id="carouselHome"><div class="carouselTrack" id="trackHome">
 <div class="carouselSlide" onclick="go('FREE FIRE')"><img src="https://i.postimg.cc/X75kRgTC/file-0000000091f08208b715763fd46ef1b3.png" alt="Free Fire"><div class="cap"><div class="ci"><svg class="i"><use href="#flame"/></svg></div><div><b>Free Fire</b><span>Diamants, abonnements et plus</span></div></div></div>
 <div class="carouselSlide" onclick="go('PUBG Mobile')"><img src="https://i.postimg.cc/pLGrkwq2/file-000000007cbc8211bd6ff2c1eb83bc3b.png" alt="PUBG Mobile"><div class="cap"><div class="ci"><svg class="i"><use href="#target"/></svg></div><div><b>PUBG Mobile</b><span>UC, Prime, Pass et packs</span></div></div></div>
-</div><button type="button" class="chooseBtn" onclick="event.stopPropagation();chooseGame()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4M16 11.5h.01M18.5 13.5h.01"/></svg>Choisir mon jeu</button></div>
+</div><div class="heroL"><button type="button" class="chooseBtn" onclick="event.stopPropagation();chooseGame()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4M16 11.5h.01M18.5 13.5h.01"/></svg>Choisir mon jeu</button><div class="heroTrust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Fiable &amp; sécurisé</div><div class="heroGames"><div class="hg" onclick="event.stopPropagation();go('Free Fire')"><img id="hgFF" src="https://i.postimg.cc/hj7DfByP/FB-IMG-17944707606484175.jpg" alt=""><b>Free Fire</b></div><div class="hg" onclick="event.stopPropagation();go('PUBG Mobile')"><img id="hgPUBG" src="https://i.postimg.cc/VvCJQMQR/FB-IMG-17944710143334718.jpg" alt=""><b>PUBG Mobile</b></div></div></div></div>
 <div class="carouselDots" id="dotsHome"><span class="on" onclick="goSlide(0)"></span><span onclick="goSlide(1)"></span></div>
 <h2 id="gamesHome">Jeux populaires</h2><p class="sub">Tarifs MG STORE. Rechargez en quelques secondes.</p>
 <div class="g">
@@ -1021,6 +1031,8 @@ loadSold();setInterval(loadSold,5000);
 function packNums(n){var m=String(n).replace(/[\u200B-\u200F\u2060\uFEFF\u00A0]/g,' ').match(/^\D*?(\d+)\s*[+\uFF0B]\s*(\d+)\D*$/);return m}
 function pkClean(n){return String(n).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/gu,'').replace(/\s{2,}/g,' ').trim()}
 function pkDur(n){if(sel!='Free Fire'||String(cat).toUpperCase()!='ABONNEMENT')return '';var t=String(n).toUpperCase();return /MONTH|MENSUEL/.test(t)?'<span class="pkDur">30 jours</span>':(/WEEK|HEBDO/.test(t)?'<span class="pkDur">7 jours</span>':'')}
+function hgIcons(){try{var f=document.getElementById('hgFF'),p=document.getElementById('hgPUBG');if(f&&IMG['Free Fire'])f.src=IMG['Free Fire'];if(p&&IMG['PUBG Mobile'])p.src=IMG['PUBG Mobile']}catch(e){}}
+setTimeout(hgIcons,800);setTimeout(hgIcons,3000);
 function chooseGame(){var e=document.getElementById('gamesHome');if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'start'})}
 function packTitle(n){var m=packNums(n);if(!m){var lv=(sel=='Free Fire'&&String(cat).toUpperCase()=='LEVEL UP')?pkClean(n).match(/^(.*?)\s*[-\u2013\u2014]\s*(\d[\d\s.,]*)$/):null;if(lv&&lv[1])return '<b>'+esc(lv[1])+'</b><div class="pb">('+esc(lv[2].trim())+')</div>';return '<b>'+esc(pkClean(n))+'</b>'}var t=(+m[1])+(+m[2]);return '<b style="display:none">'+esc(n)+'</b><div class="pt"><span class="pn">'+t.toLocaleString()+'</span></div><div class="pb">('+m[1]+' + '+m[2]+')</div>'}
 var VW='l';try{VW=localStorage.getItem('mg_view')||'l'}catch(e){}
