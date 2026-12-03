@@ -1006,5 +1006,79 @@ function mgFetePick(now){var DAY=864e5,Y=now.getFullYear(),T=new Date(Y,now.getM
   }
 })();
 </script>
+<script id="mgFeteDay">
+/* ===== Jour J de la fête : sonnerie + notification de vœux (client & admin) ===== */
+(function(){
+  try{
+    var now=new Date(),h=mgFetePick(now),force=false;
+    var q=(location.search.match(/[?&]fete=([a-z]+)/)||[])[1];
+    if(q==='off')return;
+    if(q){MG_FETES.forEach(function(x){if(x.id===q)h=x});force=/[?&]jour=1/.test(location.search)}
+    if(!h)return;
+    var Y=now.getFullYear(),T=new Date(Y,now.getMonth(),now.getDate()).getTime(),today=force;
+    for(var y=Y-1;y<=Y+1;y++){var dt=h.easter?mgEaster(y):new Date(y,h.m,h.d);if(new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()).getTime()===T)today=true}
+    if(!today)return;
+    var key='mg_fete_hi_'+h.id+'_'+Y+'_'+now.getMonth()+'_'+now.getDate();
+    if(!force){try{if(localStorage.getItem(key))return}catch(e){}}
+    var done=false;
+    function chime(){
+      try{
+        var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+        var c=new AC();if(c.state==='suspended')c.resume();
+        var N=[659.25,783.99,1046.5,783.99,659.25,880,1318.5];
+        var t0=c.currentTime+.05;
+        [0,1.4].forEach(function(off){N.forEach(function(f,i){
+          var o=c.createOscillator(),g=c.createGain(),t=t0+off+i*.18;
+          o.type='sine';o.frequency.value=f;
+          g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.28,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.7);
+          o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.75)})});
+        try{if(navigator.vibrate)navigator.vibrate([200,100,200,100,300])}catch(e){}
+        return c.state!=='suspended'||true;
+      }catch(e){return false}
+    }
+    function notify(){
+      var title=h.sp.replace(/\s*[^\w\sÀ-ÿ’'!.,-]+\s*$/,'')||'MG STORE',body=h.t;
+      try{
+        if('Notification' in window&&Notification.permission==='granted'){
+          if(navigator.serviceWorker&&navigator.serviceWorker.ready){
+            navigator.serviceWorker.ready.then(function(r){r.showNotification(title,{body:body,icon:'admin-icon-192.png',tag:'mg-fete-'+h.id,vibrate:[200,100,200]})}).catch(function(){try{new Notification(title,{body:body,tag:'mg-fete-'+h.id})}catch(e){}})
+          }else new Notification(title,{body:body,tag:'mg-fete-'+h.id});
+        }
+      }catch(e){}
+    }
+    function banner(){
+      if(document.getElementById('mgFeteHi'))return;
+      var d=document.createElement('div');d.id='mgFeteHi';
+      d.innerHTML='<b>'+h.sp+'</b><span>'+h.t+'</span><small>Toute l’équipe MG STORE vous remercie 💛</small><i>×</i>';
+      d.style.cssText='position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translate(-50%,-140%);width:min(92vw,420px);box-sizing:border-box;z-index:100002;padding:14px 38px 14px 16px;border-radius:18px;color:#fff;font:600 14px/1.35 system-ui,sans-serif;background:linear-gradient(135deg,'+h.g[0]+','+h.g[1]+');border:1px solid rgba(255,255,255,.35);box-shadow:0 14px 34px -10px rgba(0,0,0,.7);transition:transform .6s cubic-bezier(.2,1.2,.3,1);display:flex;flex-direction:column;gap:3px';
+      d.querySelector('b').style.cssText='font-size:16px;font-weight:800';
+      d.querySelector('small').style.cssText='opacity:.9;font-size:12px';
+      d.querySelector('i').style.cssText='position:absolute;right:12px;top:8px;font-style:normal;font-size:22px;cursor:pointer;opacity:.9';
+      function close(){d.style.transform='translate(-50%,-140%)';setTimeout(function(){d.remove()},700)}
+      d.onclick=close;document.body.appendChild(d);
+      setTimeout(function(){d.style.transform='translate(-50%,0)'},60);
+      setTimeout(close,15000);
+    }
+    function go(){
+      if(done)return;done=true;
+      banner();notify();chime();
+      if(!force){try{localStorage.setItem(key,'1')}catch(e){}}
+      ['pointerdown','touchstart','keydown'].forEach(function(ev){removeEventListener(ev,unlock,true)});
+    }
+    var played=false;
+    function unlock(){if(played)return;played=true;chime()}
+    function start(){
+      banner();notify();
+      var AC=window.AudioContext||window.webkitAudioContext,ok=false;
+      try{if(AC){var t=new AC();ok=t.state==='running';t.close&&t.close()}}catch(e){}
+      if(ok){chime();played=true}
+      else ['pointerdown','touchstart','keydown'].forEach(function(ev){addEventListener(ev,unlock,{capture:true,once:true})});
+      if(!force){try{localStorage.setItem(key,'1')}catch(e){}}
+    }
+    if(document.readyState==='complete')setTimeout(start,1500);else addEventListener('load',function(){setTimeout(start,1500)});
+  }catch(e){}
+})();
+</script>
+
 <!-- ===== /NOEL ===== -->
 </body></html>
