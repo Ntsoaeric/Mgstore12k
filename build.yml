@@ -1,0 +1,43 @@
+name: Build APK
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip android.zip and STORE.zip
+        run: |
+          [ -f android.zip ] && unzip -oq android.zip
+          if [ -f STORE.zip ]; then
+            rm -rf _s && mkdir _s && unzip -oq STORE.zip -d _s
+            rm -rf STORE
+            if [ -d _s/STORE ]; then mv _s/STORE STORE; else mv _s STORE; fi
+          fi
+          ls
+
+      - name: Set site URL
+        run: echo "https://mgstoreweb.vercel.app" > SITE_URL.txt
+
+      - name: Bump versionCode
+        run: sed -i "s/versionCode 16/versionCode $((100 + ${{ github.run_number }}))/" android/app/build.gradle
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build APKs
+        working-directory: android
+        run: gradle assembleClientRelease assembleAdminRelease --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MG-STORE-APK
+          path: android/app/build/outputs/apk/**/*.apk
