@@ -965,7 +965,7 @@ function mgTrack(extra){try{var d={mode:mgMode(),model:mgModel(),last:Date.now()
 function mgLinkDev(u){if(!u)return;mgTrack({uid:u.id||'',nom:((u.prenom||'')+' '+(u.nom||'')).trim(),email:u.email||'',tel:u.tel||''})}
 setTimeout(function(){if(mgMode()!=='web'){var u=authSession();mgTrack(u?{uid:u.id||'',nom:((u.prenom||'')+' '+(u.nom||'')).trim(),email:u.email||'',tel:u.tel||''}:null)}},1500);
 function installApp(){if(isStandalone()){toast('MG STORE est déjà installée','ok');return}
-if(/Android/i.test(navigator.userAgent)){mgTrack({mode:'download'});toast('Téléchargement de MG STORE… ouvrez le fichier dans Téléchargements pour installer','ok');var a=document.createElement('a');a.href='https://github.com/mgstore882-hue/Mgstore/releases/latest/download/MG_STORE.apk';a.download='MG_STORE.apk';document.body.appendChild(a);a.click();a.remove()}
+if(/Android/i.test(navigator.userAgent)){mgTrack({mode:'download'});toast('Téléchargement de MG STORE… ouvrez le fichier dans Téléchargements pour installer','ok');location.href='telecharger.html'}
 else installPWA()}
 window.addEventListener('appinstalled',function(){clearInterval(instTimer);instTimer=null;instBox(true,'MG STORE installée ✅',100);setTimeout(function(){instBox(false)},2500);deferredPrompt=null;var b=$('instBtn');if(b)b.classList.add('hid')});
 setTimeout(function(){if(isStandalone()){var b=$('instBtn');if(b)b.classList.add('hid')}},0);
@@ -1777,7 +1777,7 @@ function rsChk(){var d=dev();if(!d)return;fetch(DB+'/botReset/'+encodeURICompone
 setTimeout(rsChk,3000);setInterval(rsChk,8000);
 function syncDev(){try{if(window.AndroidBridge&&AndroidBridge.setDev)AndroidBridge.setDev(dev())}catch(e){}}
 setTimeout(syncDev,2000);setInterval(syncDev,30000);
-var K='mg_ver',APK='https://github.com/mgstore882-hue/Mgstore/releases/latest/download/MG_STORE.apk';
+var K='mg_ver',APK='https://mgstoreweb.vercel.app/telecharger.html';
 function isApp(){return /MGStoreApp/.test(navigator.userAgent)}
 function showUpd(u){if(document.getElementById('updBn'))return;var d=document.createElement('div');d.id='updBn';
 var lg=(window.IMAGES&&IMAGES.logo)||'icon-192.png';
