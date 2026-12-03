@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MG STORE</title>
+<style>
+html,body{margin:0;height:100%;background:#000;color:#fff;font-family:system-ui,Arial,sans-serif;text-align:center}
+body{display:flex;align-items:center;justify-content:center}
+.b{max-width:340px;padding:24px}
+.sp{width:38px;height:38px;margin:0 auto;border:3px solid rgba(255,255,255,.15);border-top-color:#ff2d3d;border-radius:50%;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+#ui{display:none}img{width:84px;height:84px;border-radius:50%}
+p{opacity:.75;font-size:14px;line-height:1.5}
+a.btn,button{display:block;width:100%;box-sizing:border-box;margin-top:16px;padding:14px;border:0;border-radius:14px;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer}
+button{background:#fff;color:#111}
+a.btn{background:linear-gradient(135deg,#ff2d3d,#b0000f);color:#fff}
+</style></head><body><div class="b">
+<div class="sp" id="sp"></div>
+<div id="ui"><img src="icon-192.png" alt="MG STORE"><p id="m"></p>
+<button id="go">Continuer avec Google</button>
+<a id="back" class="btn" style="display:none">Retourner à MG STORE</a></div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+var FB={apiKey:'AIzaSyAYDg3sVbWa5fP7iKqcdnYTHe-yaRkya30',authDomain:'mg-store-882.firebaseapp.com',projectId:'mg-store-882',appId:'1:832203923001:web:40291eb9e981dd0ec1b7e8'};
+firebase.initializeApp(FB);
+var $=function(i){return document.getElementById(i)},auth=firebase.auth();
+function ui(msg){$('sp').style.display='none';$('ui').style.display='block';$('m').textContent=msg;}
+function go(){try{sessionStorage.setItem('mg_g','1')}catch(e){}$('sp').style.display='block';$('ui').style.display='none';
+  auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());}
+function done(user){user.getIdToken().then(function(t){
+  var intent='intent://auth?t='+encodeURIComponent(t)+'#Intent;scheme=mgstore;package=mg.store.client;end';
+  try{sessionStorage.removeItem('mg_g')}catch(e){}
+  location.href=intent;
+  $('back').href=intent;
+  setTimeout(function(){ui('Connexion réussie ✅');$('go').style.display='none';$('back').style.display='block'},1500);
+})}
+$('go').onclick=go;
+auth.getRedirectResult().then(function(r){
+  if(r&&r.user){done(r.user);return}
+  var tried='';try{tried=sessionStorage.getItem('mg_g')||''}catch(e){}
+  if(!tried){go();return}
+  try{sessionStorage.removeItem('mg_g')}catch(e){}
+  ui('Connexion impossible. Réessayez.');$('go').textContent='Réessayer avec Google';
+}).catch(function(e){ui(e&&e.code=='auth/unauthorized-domain'?'Domaine non autorisé dans Firebase (Authentication > Paramètres > Domaines autorisés).':'Connexion impossible. Réessayez.');$('go').textContent='Réessayer avec Google'});
+</script></body></html>
