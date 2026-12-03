@@ -25,8 +25,6 @@ var FB={apiKey:'AIzaSyAYDg3sVbWa5fP7iKqcdnYTHe-yaRkya30',authDomain:'mg-store-88
 firebase.initializeApp(FB);
 var $=function(i){return document.getElementById(i)},auth=firebase.auth();
 function ui(msg){$('sp').style.display='none';$('ui').style.display='block';$('m').textContent=msg;}
-function go(){try{sessionStorage.setItem('mg_g','1')}catch(e){}$('sp').style.display='block';$('ui').style.display='none';
-  auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());}
 function done(user){user.getIdToken().then(function(t){
   var intent='intent://auth?t='+encodeURIComponent(t)+'#Intent;scheme=mgstore;package=mg.store.client;end';
   try{sessionStorage.removeItem('mg_g')}catch(e){}
@@ -34,12 +32,25 @@ function done(user){user.getIdToken().then(function(t){
   $('back').href=intent;
   setTimeout(function(){ui('Connexion réussie ✅');$('go').style.display='none';$('back').style.display='block'},1500);
 })}
+function viaRedirect(){try{sessionStorage.setItem('mg_g','1')}catch(e){}$('sp').style.display='block';$('ui').style.display='none';
+  auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());}
+function go(){
+  $('sp').style.display='block';$('ui').style.display='none';
+  auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(r){
+    if(r&&r.user)done(r.user);else ui('Connexion impossible. Code: popup-no-user');
+  }).catch(function(e){
+    var c=e&&e.code||'';
+    if(c=='auth/popup-blocked'||c=='auth/operation-not-supported-in-this-environment'||c=='auth/web-storage-unsupported'){viaRedirect();return}
+    ui(c=='auth/unauthorized-domain'?'Domaine non autorisé dans Firebase (Authentication > Paramètres > Domaines autorisés).':'Connexion impossible. Code: '+(c||e));
+    $('go').textContent='Réessayer avec Google';
+  });
+}
 $('go').onclick=go;
 auth.getRedirectResult().then(function(r){
   if(r&&r.user){done(r.user);return}
   var tried='';try{tried=sessionStorage.getItem('mg_g')||''}catch(e){}
-  if(!tried){go();return}
   try{sessionStorage.removeItem('mg_g')}catch(e){}
-  ui('Connexion impossible (aucun résultat). Code: no-result');$('go').textContent='Réessayer avec Google';
+  ui(tried?'Connexion impossible (aucun résultat). Code: no-result':'Appuyez pour continuer avec Google.');
+  $('go').textContent=tried?'Réessayer avec Google':'Continuer avec Google';
 }).catch(function(e){ui(e&&e.code=='auth/unauthorized-domain'?'Domaine non autorisé dans Firebase (Authentication > Paramètres > Domaines autorisés).':'Connexion impossible. Code: '+(e&&e.code||e));$('go').textContent='Réessayer avec Google'});
 </script></body></html>
