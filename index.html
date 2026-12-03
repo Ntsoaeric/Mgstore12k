@@ -1017,7 +1017,7 @@ loadSold();setInterval(loadSold,5000);
 function packNums(n){var m=String(n).replace(/[\u200B-\u200F\u2060\uFEFF\u00A0]/g,' ').match(/^\D*?(\d+)\s*[+\uFF0B]\s*(\d+)\D*$/);return m}
 function pkClean(n){return String(n).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/gu,'').replace(/\s{2,}/g,' ').trim()}
 function pkDur(n){if(sel!='Free Fire'||String(cat).toUpperCase()!='ABONNEMENT')return '';var t=String(n).toUpperCase();return /MONTH|MENSUEL/.test(t)?'<span class="pkDur">30 jours</span>':(/WEEK|HEBDO/.test(t)?'<span class="pkDur">7 jours</span>':'')}
-function packTitle(n){var m=packNums(n);if(!m)return '<b>'+esc(pkClean(n))+'</b>';var t=(+m[1])+(+m[2]);return '<b style="display:none">'+esc(n)+'</b><div class="pt"><span class="pn">'+t.toLocaleString()+'</span></div><div class="pb">('+m[1]+' + '+m[2]+')</div>'}
+function packTitle(n){var m=packNums(n);if(!m){var lv=(sel=='Free Fire'&&String(cat).toUpperCase()=='LEVEL UP')?pkClean(n).match(/^(.*?)\s*[-\u2013\u2014]\s*(\d[\d\s.,]*)$/):null;if(lv&&lv[1])return '<b>'+esc(lv[1])+'</b><div class="pb">('+esc(lv[2].trim())+')</div>';return '<b>'+esc(pkClean(n))+'</b>'}var t=(+m[1])+(+m[2]);return '<b style="display:none">'+esc(n)+'</b><div class="pt"><span class="pn">'+t.toLocaleString()+'</span></div><div class="pb">('+m[1]+' + '+m[2]+')</div>'}
 var VW='l';try{VW=localStorage.getItem('mg_view')||'l'}catch(e){}
 function applyView(){var p=$('packs');if(p)p.className='g'+(VW=='l'?' L':'');var a=$('vwG'),b=$('vwL');if(a)a.className=VW=='g'?'on':'';if(b)b.className=VW=='l'?'on':''}
 function setView(v){VW=v;try{localStorage.setItem('mg_view',v)}catch(e){}applyView()}
