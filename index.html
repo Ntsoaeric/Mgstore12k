@@ -164,8 +164,8 @@ h2{font-family:var(--fd);font-size:22px;font-weight:800;letter-spacing:-.5px;mar
 .g{gap:14px}
 .c{border-radius:22px}
 .c .img{height:142px}
-.popBadge{position:absolute;top:10px;left:10px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border-radius:999px;background:linear-gradient(135deg,#ff5a1f,#ef2d2d);color:#fff;font-weight:800;font-size:13px;letter-spacing:.02em;text-transform:uppercase;box-shadow:0 4px 12px rgba(239,45,45,.45)}
-.popBadge svg{width:15px;height:15px;flex:none}
+.popBadge{position:absolute;top:8px;left:8px;z-index:3;display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 6px;border-radius:999px;background:linear-gradient(135deg,#ff5a1f,#ef2d2d);color:#fff;font-weight:800;font-size:10px;letter-spacing:.02em;text-transform:uppercase;box-shadow:0 3px 8px rgba(239,45,45,.4)}
+.popBadge svg{width:11px;height:11px;flex:none}
 .c .img::after{content:"";position:absolute;top:auto;right:0;bottom:0;left:0;height:42%;background:linear-gradient(transparent,rgba(0,0,0,.3))}
 .c .tx{padding:13px 14px 15px}
 .c b{font-family:var(--fd);font-size:16.5px;font-weight:700;letter-spacing:-.2px}
@@ -788,6 +788,7 @@ html,body{overflow-x:hidden}
 <div class="wPend" id="wPend" style="display:none"><span>⏳ </span><b id="wPendN"></b><span> Ar · en attente de validation</span></div>
 <div class="wBtns"><div class="wb w1" onclick="openRech()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Recharger</div><div class="wb" onclick="openRetrait()"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2"/><path d="M7 12h.01M17 12h.01"/></svg>Retrait</div><div class="wb" onclick="openActivity()"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>Activité</div></div></div>
 <div class="accStats" style="margin-top:12px"><div><b id="accCmd">0</b><span>Commandes</span></div><div><b id="accTot">0 Ar</b><span>Total livré</span></div></div>
+<div class="accSet" id="accSince" style="margin:10px 0 0;display:none;cursor:default"><span>&#128197; Compte créé le<small id="accSinceV" style="display:block;font-weight:600;color:var(--sub);margin-top:3px">-</small></span></div>
 <h2 class="supH">Paramètres</h2>
 <div class="accSet" style="margin:0 0 10px" onclick="openTel()"><span>&#128222; Numéro de téléphone<small id="accTelV" style="display:block;font-weight:600;color:var(--sub);margin-top:3px">-</small></span><span style="color:#ff5a66;font-size:13px;font-weight:800">Modifier</span></div>
 <div class="ord"><div class="kv" style="padding-top:0">Langue</div><div class="langRow"><div data-l="mg" onclick="setLang('mg')">Malagasy</div><div data-l="fr" onclick="setLang('fr')">Français</div></div></div>
@@ -1148,12 +1149,12 @@ function authResolve(v){if(v.indexOf('@')>-1)return Promise.resolve(v);var d=aut
 function authLogin(){var raw=$('lEmail').value.trim().toLowerCase(),pw=$('lPass').value;if(!raw){authErr('lErr','Adresse email invalide');return}if(raw.indexOf('@')>-1&&!/^\S+@\S+\.\S+$/.test(raw)){authErr('lErr','Adresse email invalide');return}if(raw.indexOf('@')<0&&authTel(raw).length<9){authErr('lErr','Numéro de téléphone invalide');return}if(!pw){authErr('lErr','Entrez votre mot de passe');return}
 $('lBtn').disabled=true;authErr('lErr','');
 authResolve(raw).then(function(email){if(!email){$('lBtn').disabled=false;authErr('lErr','Email ou mot de passe incorrect');return}
-return Promise.all([authKey(email),authHash(email+':'+pw)]).then(function(r){return fetch(DB+'/users/'+r[0]+'.json').then(function(x){return x.json()}).then(function(u){$('lBtn').disabled=false;if(!u||u.pw!=r[1]){authErr('lErr','Email ou mot de passe incorrect');return}authApply({id:r[0],nom:u.nom,prenom:u.prenom,email:u.email,tel:u.tel,photo:u.photo||''})})})}).catch(function(){$('lBtn').disabled=false;authErr('lErr','Erreur de connexion')})}
+return Promise.all([authKey(email),authHash(email+':'+pw)]).then(function(r){return fetch(DB+'/users/'+r[0]+'.json').then(function(x){return x.json()}).then(function(u){$('lBtn').disabled=false;if(!u||u.pw!=r[1]){authErr('lErr','Email ou mot de passe incorrect');return}authApply({id:r[0],nom:u.nom,prenom:u.prenom,email:u.email,tel:u.tel,photo:u.photo||'',ts:u.ts})})})}).catch(function(){$('lBtn').disabled=false;authErr('lErr','Erreur de connexion')})}
 function authRegister(){var nom=$('rNom').value.trim(),pre=$('rPre').value.trim(),email=$('rEmail').value.trim().toLowerCase(),tel=$('rTel').value.trim(),pw=$('rPass').value;
 if(!nom||!pre){authErr('rErr','Entrez votre nom et prénom');return}if(!/^\S+@\S+\.\S+$/.test(email)){authErr('rErr','Adresse email invalide');return}if(tel.replace(/\D/g,'').length<9){authErr('rErr','Numéro de téléphone invalide');return}if(pw.length<6){authErr('rErr','6 caractères minimum');return}
 $('rBtn').disabled=true;authErr('rErr','');
 Promise.all([authKey(email),authHash(email+':'+pw)]).then(function(r){return fetch(DB+'/users/'+r[0]+'.json').then(function(x){return x.json()}).then(function(ex){if(ex){$('rBtn').disabled=false;authErr('rErr','Cet email a déjà un compte');return}
-var u={nom:nom,prenom:pre,email:email,tel:tel,pw:r[1],ts:Date.now()};u.tel=authTel(tel);return fetch(DB+'/users/'+r[0]+'.json',{method:'PUT',body:JSON.stringify(u)}).then(function(){return authTelKey(u.tel).then(function(tk){return fetch(DB+'/users/'+tk+'.json',{method:'PUT',body:JSON.stringify({email:email})}).catch(function(){})})}).then(function(){$('rBtn').disabled=false;authApply({id:r[0],nom:nom,prenom:pre,email:email,tel:tel})})})}).catch(function(){$('rBtn').disabled=false;authErr('rErr','Erreur de connexion')})}
+var u={nom:nom,prenom:pre,email:email,tel:tel,pw:r[1],ts:Date.now()};u.tel=authTel(tel);return fetch(DB+'/users/'+r[0]+'.json',{method:'PUT',body:JSON.stringify(u)}).then(function(){return authTelKey(u.tel).then(function(tk){return fetch(DB+'/users/'+tk+'.json',{method:'PUT',body:JSON.stringify({email:email})}).catch(function(){})})}).then(function(){$('rBtn').disabled=false;authApply({id:r[0],nom:nom,prenom:pre,email:email,tel:tel,ts:u.ts})})})}).catch(function(){$('rBtn').disabled=false;authErr('rErr','Erreur de connexion')})}
 
 /* Google (Firebase Auth) : renseignez apiKey ci-dessous */
 var FB_CFG={apiKey:'AIzaSyAYDg3sVbWa5fP7iKqcdnYTHe-yaRkya30',authDomain:'mg-store-882.firebaseapp.com',databaseURL:'https://mg-store-882-default-rtdb.firebaseio.com',projectId:'mg-store-882',storageBucket:'mg-store-882.firebasestorage.app',messagingSenderId:'832203923001',appId:'1:832203923001:web:40291eb9e981dd0ec1b7e8'};
@@ -1223,6 +1224,7 @@ Promise.all([authTelKey(d),u.tel?authTelKey(authTel(u.tel)):Promise.resolve('')]
 }).catch(function(){fin();er.textContent='Erreur de connexion'})}
 function accLoad(){var u=authSession();if(!u)return;var nm=((u.prenom||'')+' '+(u.nom||'')).trim()||'Mon compte';
 avSet($('accAv'),u,(nm.charAt(0)||'M').toUpperCase());$('accNm').textContent=nm;$('accEm').textContent=u.email||'';try{accTelPaint()}catch(e){}
+try{var sb=$('accSince'),sv=$('accSinceV'),fmtD=function(ts){var d=new Date(Number(ts));if(isNaN(d))return;var x=d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});sv.textContent=x;sb.style.display='flex'};sb.style.display='none';if(u.ts)fmtD(u.ts);else fetch(DB+'/users/'+u.id+'/ts.json').then(function(r){return r.json()}).then(function(ts){if(ts){fmtD(ts);try{u.ts=ts;localStorage.setItem('mg_user',JSON.stringify(u))}catch(e){}}}).catch(function(){})}catch(e){}
 var c=$('accCmd'),t=$('accTot');c.textContent='…';t.textContent='…';
 fetch(DB+'/commandes.json').then(function(r){return r.json()}).then(function(val){var all=val?Object.values(val):[];
 var mine=all.filter(function(o){return o&&!o.annule&&(o.uid?o.uid===u.id:(u.tel&&norm(o.tel)&&norm(o.tel)===norm(u.tel)))});
