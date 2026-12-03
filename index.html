@@ -466,6 +466,23 @@ html,body{overflow-x:hidden}
 .nfI.un b:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:6px}
 .nfI .nfIc.ok{background:rgba(34,197,94,.15);color:#22C55E}.nfI .nfIc.er{background:rgba(239,68,68,.15);color:#EF4444}
 .nfH{font-size:11.5px;font-weight:800;letter-spacing:.08em;opacity:.55;padding:14px 4px 2px}
+
+/* ===== Notifications — mise en page propre (pas de chevauchement) ===== */
+#nfModal .nfBar{display:flex;flex-wrap:wrap;gap:10px;padding:2px 0 14px;border-bottom:1px solid var(--border)}
+#nfModal .nfBar span{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:14px;font-weight:700;font-size:13.5px;line-height:1.2;background:rgba(255,255,255,.05);cursor:pointer;white-space:nowrap}
+#nfModal .nfBar .nfRd{color:var(--accent);flex:1 1 auto;justify-content:center}
+#nfModal .nfBar .nfCl{color:#EF4444;flex:none}
+#nfList{padding-top:4px!important}
+#nfList .nfH{display:block;padding:18px 6px 8px;font-size:11.5px;font-weight:800;letter-spacing:.1em;line-height:1.2;opacity:.55}
+#nfList .nfI{display:flex!important;align-items:flex-start;gap:14px;padding:14px 12px;margin:0 0 8px;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.03);position:relative;overflow:hidden}
+#nfList .nfI.un{background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.28)}
+#nfList .nfI .nfIc{flex:none;width:44px;height:44px;margin:0}
+#nfList .nfI .nfT{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+#nfList .nfI .nfTop{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#nfList .nfI b{display:block;margin:0;font-size:15px;font-weight:800;line-height:1.3}
+#nfList .nfI p{margin:0;font-size:13.5px;line-height:1.45;opacity:.8;word-break:break-word}
+#nfList .nfI small{display:block;flex:none;margin:0;font-size:11.5px;line-height:1.3;opacity:.55;white-space:nowrap}
+#nfList .nfI.un b:before{width:8px;height:8px;margin-right:7px;vertical-align:middle}
 </style>
 <style>
 #histModal .sht b{text-transform:uppercase;letter-spacing:.12em}
@@ -758,7 +775,7 @@ html,body{overflow-x:hidden}
 
 <div class="mo" id="nfModal"><div class="sh">
 <div class="sht"><b>Notifications</b><div class="ic" onclick="closeModal('nfModal')"><svg class="i"><use href="#x"/></svg></div></div>
-<div style="display:flex;justify-content:space-between;gap:10px;padding:4px 2px 10px;border-bottom:1px solid var(--border);font-weight:700;font-size:13.5px"><span style="color:var(--accent);cursor:pointer" onclick="nfReadAll()">✓ Tout marquer comme lu</span><span style="color:#EF4444;cursor:pointer" onclick="nfClear()">🗑 Vider</span></div>
+<div class="nfBar"><span class="nfRd" onclick="nfReadAll()">✓ Tout marquer comme lu</span><span class="nfCl" onclick="nfClear()">🗑 Vider</span></div>
 <div id="nfList" style="padding-top:6px"></div>
 </div></div>
 <div class="mo" id="accModal"><div class="sh">
@@ -1736,7 +1753,7 @@ return '<div class="nfIc'+k+'">'+c+'</div>'}
 function nfRender(){var L=$('nfList');if(!NF.list.length){L.innerHTML='<div style="text-align:center;opacity:.6;padding:30px 0">Aucune notification</div>';return}
 var t0=new Date();t0.setHours(0,0,0,0);var y0=t0.getTime()-864e5,h='',cur='';
 NF.list.forEach(function(n){var g=n.ts>=t0.getTime()?"AUJOURD'HUI":(n.ts>=y0?'HIER':'PLUS ANCIEN');if(g!==cur){cur=g;h+='<div class="nfH">'+g+'</div>'}
-h+='<div class="nfI'+(NF.read[n.k]?'':' un')+'" onclick="nfTap(\''+n.k+'\')">'+nfIcon(n.type)+'<div style="min-width:0"><b>'+esc(n.title)+'</b><p>'+esc(n.body||'')+'</p><small>'+nfAgo(n.ts)+'</small></div></div>'});L.innerHTML=h}
+h+='<div class="nfI'+(NF.read[n.k]?'':' un')+'" onclick="nfTap(\''+n.k+'\')">'+nfIcon(n.type)+'<div class="nfT"><div class="nfTop"><b>'+esc(n.title)+'</b><small>'+nfAgo(n.ts)+'</small></div><p>'+esc(n.body||'')+'</p></div></div>'});L.innerHTML=h}
 function nfTap(k){NF.read[k]=1;nfSave();nfBadge();nfRender()}
 function nfReadAll(){NF.list.forEach(function(n){NF.read[n.k]=1});nfSave();nfBadge();nfRender()}
 function nfClear(){NF.clr=Date.now();NF.list=[];nfSave();nfBadge();nfRender()}
