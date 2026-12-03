@@ -47,6 +47,10 @@ header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-betwe
 .heroGames{display:flex;gap:6px;margin-top:2px}
 .hg{display:flex;align-items:center;gap:6px;padding:5px 9px 5px 5px;border-radius:12px;background:linear-gradient(110deg,#ff1f2d 0%,#16060a 30%,#ff1f2d 55%,#16060a 80%,#ff1f2d 100%);background-size:300% 100%;animation:heroFlow 4.5s linear infinite;border:1px solid rgba(255,70,80,.55);box-shadow:0 4px 14px rgba(255,31,45,.35);cursor:pointer}
 .hg:active{transform:scale(.96)}
+.heroL{right:10px;max-width:none;pointer-events:none}
+.heroL .chooseBtn,.heroL .hg{pointer-events:auto}
+.heroL .heroTrust{position:absolute;top:0;right:70px;transform:translateX(50%);white-space:nowrap}
+
 @keyframes yFlow{0%{color:#fff176}25%{color:#ffd400}50%{color:#ffa200}75%{color:#ffd400}100%{color:#fff176}}
 .chooseBtn,.heroTrust,.hg b{animation:heroFlow 4.5s linear infinite,yFlow 2s linear infinite!important;color:#ffd400;text-shadow:0 1px 3px rgba(0,0,0,.7)}
 .hg b{animation:yFlow 2s linear infinite!important}
