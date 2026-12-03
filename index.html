@@ -1329,7 +1329,7 @@ function closeModal(i){$(i).classList.remove('open');if(i=='supportModal')supSto
 <style id="listBig">
 #packs.L .pk{grid-template-columns:62px minmax(0,1fr) auto!important;grid-template-areas:"pi tt btn" "pi pb btn" "pi pr btn" "pi cd btn"!important;align-content:center!important;column-gap:10px!important;row-gap:2px!important;padding:8px 10px!important;border-radius:16px!important;min-height:0!important}
 #packs.L .pk .pi{width:62px!important;height:62px!important;min-height:0!important;max-height:62px!important;border-radius:12px!important;margin:0!important;grid-row:1/-1;align-self:center}
-#packs.L .pk .pi img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:12px!important}
+#packs.L .pk .pi img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:12px!important}
 #packs.L .pk .pt,#packs.L .pk .pb,#packs.L .pk>b,#packs.L .pk .pr{justify-self:start;text-align:left}
 #packs.L .pk .pn{font-size:19px!important}
 #packs.L .pk .pb{font-size:10.5px!important;padding:1px 8px!important}
@@ -1362,7 +1362,7 @@ function hideBadge(){
 }
 setInterval(hideBadge,300);
 new MutationObserver(hideBadge).observe(document.documentElement,{childList:true,subtree:true});
-function fixIcon(){document.querySelectorAll('.pi img').forEach(im=>{let card=im.parentElement?im.parentElement.parentElement:null;if(!card)return;let t=(card.textContent||'').toUpperCase();let pi=im.parentElement;function fill(url,code,fit){if(url && !im.src.includes(code))im.src=url;im.style.width='100%';im.style.height='100%';im.style.objectFit=fit;im.style.objectPosition='center';im.style.borderRadius='12px';im.style.display='block';im.style.background='#0f1626';im.style.maxWidth='none';im.style.maxHeight='none';if(pi){pi.style.width='100%';pi.style.height='110px';pi.style.minHeight='110px';pi.style.overflow='hidden';pi.style.borderRadius='12px';pi.style.display='block';pi.style.marginBottom='10px';pi.style.background='#0f1626';pi.style.flex='none'}}
+function fixIcon(){document.querySelectorAll('.pi img').forEach(im=>{let card=im.parentElement?im.parentElement.parentElement:null;if(!card)return;let t=(card.textContent||'').toUpperCase();let pi=im.parentElement;function fill(url,code,fit){if(url && !im.src.includes(code))im.src=url;im.style.width='100%';im.style.height='100%';im.style.objectFit='contain';im.style.objectPosition='center';im.style.borderRadius='12px';im.style.display='block';im.style.background='#0f1626';im.style.maxWidth='none';im.style.maxHeight='none';if(pi){pi.style.width='100%';pi.style.height='110px';pi.style.minHeight='110px';pi.style.overflow='hidden';pi.style.borderRadius='12px';pi.style.display='block';pi.style.marginBottom='10px';pi.style.background='#0f1626';pi.style.flex='none'}}
 card.querySelectorAll('*').forEach(el=>{if(el.childNodes.length==1 && el.childNodes[0].nodeType==3 && el.textContent.includes('💎')){el.textContent=el.textContent.split('💎').join('').trim()}});
 let page=(document.body.innerText||'').toUpperCase();
 let isFFPage = page.includes('FREE FIRE');
@@ -1869,7 +1869,7 @@ if(document.body)chk();else document.addEventListener('DOMContentLoaded',functio
 </script>
 <div class="mo" id="setModal"><div class="sh">
 <div class="sht"><div class="ic" onclick="closeModal('setModal')"><svg class="i"><use href="#back"/></svg></div><b style="flex:1;margin-left:10px">Paramètres généraux</b><div class="ic" onclick="closeModal('setModal')"><svg class="i"><use href="#x"/></svg></div></div>
-<div class="sg"><h3>Taille de l'interface<span id="szV">100 %</span></h3><div class="sr"><div class="sb" onclick="setSz(-5)">&minus;</div><input id="szR" type="range" min="70" max="130" step="5" value="100" oninput="setSz(0,+this.value)"><div class="sb" onclick="setSz(5)">+</div></div><div class="sp">Agrandit ou réduit les textes et les boutons sur tout le site.</div></div>
+<div class="sg"><h3>Taille de l'interface<span id="szV">80 %</span></h3><div class="sr"><div class="sb" onclick="setSz(-5)">&minus;</div><input id="szR" type="range" min="70" max="130" step="5" value="80" oninput="setSz(0,+this.value)"><div class="sb" onclick="setSz(5)">+</div></div><div class="sp">Agrandit ou réduit les textes et les boutons sur tout le site.</div></div>
 <div class="sg"><h3>Thème</h3><div class="sk" id="thK"><div data-t="auto" onclick="setTh('auto')">Auto</div><div data-t="dark" onclick="setTh('dark')">Sombre</div><div data-t="light" onclick="setTh('light')">Clair</div></div><div class="sp">« Auto » suit le mode clair ou sombre de votre téléphone.</div></div>
 <div class="sf"><b onclick="setReset()">Réinitialiser</b><span>MG STORE · v1.0</span></div>
 </div></div>
@@ -1900,12 +1900,21 @@ setInterval(nvSync,500);nvSync();
 })();
 </script>
 <script>
-(function(){var SZ=100;try{SZ=+localStorage.getItem('mg_scale')||100}catch(e){}
-function ap(){document.body.style.zoom=SZ/100;$('szV').textContent=SZ+' %';$('szR').value=SZ}
+(function(){var SZ=80;try{SZ=+localStorage.getItem('mg_scale')||80}catch(e){}
+var zT=null;
+function fixZ(){var z=SZ/100,K=document.body.children,i,k;
+for(i=0;i<K.length;i++){k=K[i];if(k._zf){k.style.zoom='';k._zf=0}}
+if(z===1)return;
+var pr=document.createElement('div');pr.id='zProbe';pr.style.cssText='position:fixed;left:0;top:0;width:100%;height:1px;visibility:hidden;pointer-events:none';document.body.appendChild(pr);var w=pr.getBoundingClientRect().width;document.body.removeChild(pr);
+if(Math.abs(w-innerWidth)<2)return;
+for(i=0;i<K.length;i++){k=K[i];if(k.tagName!=='SCRIPT'&&k.tagName!=='STYLE'&&getComputedStyle(k).position==='fixed'){k.style.zoom=1/z;k._zf=1}}}
+function fixZs(){clearTimeout(zT);zT=setTimeout(fixZ,80)}
+function ap(){document.body.style.zoom=SZ/100;$('szV').textContent=SZ+' %';$('szR').value=SZ;fixZ()}
+addEventListener('resize',fixZs);try{new MutationObserver(function(m){for(var i=0;i<m.length;i++)if(m[i].addedNodes.length&&m[i].addedNodes[0].id!=='zProbe'){fixZs();break}}).observe(document.body,{childList:true})}catch(e){}
 window.setSz=function(d,v){SZ=Math.max(70,Math.min(130,v||SZ+d));try{localStorage.setItem('mg_scale',SZ)}catch(e){}ap()};
 function th(){var m='';try{m=localStorage.getItem('mg_theme_mode')||''}catch(e){}if(!m)m=document.documentElement.getAttribute('data-theme')||'dark';Array.prototype.forEach.call(document.querySelectorAll('#thK div'),function(d){d.classList.toggle('on',d.dataset.t==m)})}
 window.setTh=function(t){try{localStorage.setItem('mg_theme_mode',t)}catch(e){}applyTheme(t);th()};
-window.setReset=function(){SZ=100;try{localStorage.removeItem('mg_scale');localStorage.removeItem('mg_theme_mode')}catch(e){}ap();applyTheme('dark');th()};
+window.setReset=function(){SZ=80;try{localStorage.removeItem('mg_scale');localStorage.removeItem('mg_theme_mode')}catch(e){}ap();applyTheme('dark');th()};
 ap();th()})();
 </script>
 <script>
