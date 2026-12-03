@@ -164,6 +164,8 @@ h2{font-family:var(--fd);font-size:22px;font-weight:800;letter-spacing:-.5px;mar
 .g{gap:14px}
 .c{border-radius:22px}
 .c .img{height:142px}
+.pk .pi{position:relative}
+.pkDur{position:absolute;top:3px;left:3px;z-index:4;padding:2px 6px;border-radius:999px;background:linear-gradient(135deg,#ff5a1f,#ef2d2d);color:#fff;font-weight:800;font-size:9px;line-height:1.2;letter-spacing:.02em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .popBadge{position:absolute;top:8px;left:8px;z-index:3;display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 6px;border-radius:999px;background:linear-gradient(135deg,#ff5a1f,#ef2d2d);color:#fff;font-weight:800;font-size:10px;letter-spacing:.02em;text-transform:uppercase;box-shadow:0 3px 8px rgba(239,45,45,.4)}
 .popBadge svg{width:11px;height:11px;flex:none}
 .c .img::after{content:"";position:absolute;top:auto;right:0;bottom:0;left:0;height:42%;background:linear-gradient(transparent,rgba(0,0,0,.3))}
@@ -1013,11 +1015,13 @@ var SOLD={};function soK(a){return (sel+'|'+cat+'|'+a).replace(/[.#$\[\]\/]/g,'_
 function loadSold(){fetch(DB+'/soldout.json').then(function(r){return r.json()}).then(function(v){var sg=JSON.stringify(v||{});if(sg===window._soSig)return;window._soSig=sg;SOLD=v||{};if($('pageGame').style.display=='block')renderPacks()}).catch(function(){})}
 loadSold();setInterval(loadSold,5000);
 function packNums(n){var m=String(n).replace(/[\u200B-\u200F\u2060\uFEFF\u00A0]/g,' ').match(/^\D*?(\d+)\s*[+\uFF0B]\s*(\d+)\D*$/);return m}
-function packTitle(n){var m=packNums(n);if(!m)return '<b>'+esc(n)+'</b>';var t=(+m[1])+(+m[2]);return '<b style="display:none">'+esc(n)+'</b><div class="pt"><span class="pn">'+t.toLocaleString()+'</span></div><div class="pb">('+m[1]+' + '+m[2]+')</div>'}
-var VW='g';try{VW=localStorage.getItem('mg_view')||'g'}catch(e){}
+function pkClean(n){return String(n).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/gu,'').replace(/\s{2,}/g,' ').trim()}
+function pkDur(n){if(sel!='Free Fire'||String(cat).toUpperCase()!='ABONNEMENT')return '';var t=String(n).toUpperCase();return /MONTH|MENSUEL/.test(t)?'<span class="pkDur">30 jours</span>':(/WEEK|HEBDO/.test(t)?'<span class="pkDur">7 jours</span>':'')}
+function packTitle(n){var m=packNums(n);if(!m)return '<b>'+esc(pkClean(n))+'</b>';var t=(+m[1])+(+m[2]);return '<b style="display:none">'+esc(n)+'</b><div class="pt"><span class="pn">'+t.toLocaleString()+'</span></div><div class="pb">('+m[1]+' + '+m[2]+')</div>'}
+var VW='l';try{VW=localStorage.getItem('mg_view')||'l'}catch(e){}
 function applyView(){var p=$('packs');if(p)p.className='g'+(VW=='l'?' L':'');var a=$('vwG'),b=$('vwL');if(a)a.className=VW=='g'?'on':'';if(b)b.className=VW=='l'?'on':''}
 function setView(v){VW=v;try{localStorage.setItem('mg_view',v)}catch(e){}applyView()}
-function renderPacks(){applyView();var box=$('packs');if(!DATA[sel]||!DATA[sel][cat]){box.innerHTML='<div class="empty" style="grid-column:1/-1">'+ic('box','l')+'<br>Aucun pack disponible.</div>';return}curList=DATA[sel][cat];if(curList.length&&curList.every(function(p){return packNums(p[0])})){curList=curList.slice().sort(function(x,y){return (x[1]-y[1])})}var h='';curList.forEach(function(a,i){var so=!!SOLD[soK(a[0])];h+='<div class="pk'+(so?' so':'')+'">'+(so?'<span class="pct" style="background:#64748b">ÉPUISÉ</span>':(a[2]?'<span class="pct">-'+(a[4]||Math.round((1-a[1]/a[2])*100))+'%</span>':''))+'<div class="pi">'+ic('gem','')+'</div>'+packTitle(a[0])+'<div class="pr">'+a[1].toLocaleString()+' Ar'+(a[2]?'<s class="old">'+a[2].toLocaleString()+' Ar</s>':'')+'</div>'+(a[3]?'<div class="cd" data-end="'+a[3]+'">'+fmtCd(a[3])+'</div>':'')+''+(so?'<div class="btn dis">Épuisé</div>':'<div class="btn" onclick="addIdx('+i+',this)">Ajouter</div>')+'</div>'});box.innerHTML=h}
+function renderPacks(){applyView();var box=$('packs');if(!DATA[sel]||!DATA[sel][cat]){box.innerHTML='<div class="empty" style="grid-column:1/-1">'+ic('box','l')+'<br>Aucun pack disponible.</div>';return}curList=DATA[sel][cat];if(curList.length&&curList.every(function(p){return packNums(p[0])})){curList=curList.slice().sort(function(x,y){return (x[1]-y[1])})}var h='';curList.forEach(function(a,i){var so=!!SOLD[soK(a[0])];h+='<div class="pk'+(so?' so':'')+'">'+(so?'<span class="pct" style="background:#64748b">ÉPUISÉ</span>':(a[2]?'<span class="pct">-'+(a[4]||Math.round((1-a[1]/a[2])*100))+'%</span>':''))+'<div class="pi">'+ic('gem','')+pkDur(a[0])+'</div>'+packTitle(a[0])+'<div class="pr">'+a[1].toLocaleString()+' Ar'+(a[2]?'<s class="old">'+a[2].toLocaleString()+' Ar</s>':'')+'</div>'+(a[3]?'<div class="cd" data-end="'+a[3]+'">'+fmtCd(a[3])+'</div>':'')+''+(so?'<div class="btn dis">Épuisé</div>':'<div class="btn" onclick="addIdx('+i+',this)">Ajouter</div>')+'</div>'});box.innerHTML=h}
 function addIdx(i,el){var a=curList[i];if(SOLD[soK(a[0])]){toast('Pack épuisé','err');return}var c=el&&el.closest?el.closest('.pk'):null,im=c&&c.querySelector('img');pkImg=im?im.src:'';add(a[0],a[1])}
 function add(n,pr){if(authNeed())return;n=String(n).replace(/💎/g,'').trim();var go=function(){var x=null;CART.forEach(function(y){if(y.g===sel&&y.c===cat&&y.n===n&&y.pr===pr)x=y});if(x){x.q++;toast('Quantité : x'+x.q,'ok')}else CART.push({g:sel,c:cat,n:n,pr:pr,q:1,img:pkImg||''});pkImg='';cartSave();refreshOrder();cbar()};
 if(CART.length&&CART[0].g!==sel){mgConfirm('!','Autre jeu','Le panier est pour un seul jeu. Vider le panier et commencer avec '+sel+' ?','Oui','Non',function(){CART=[];go()});return}go()}
@@ -1346,7 +1350,7 @@ function closeModal(i){$(i).classList.remove('open');if(i=='supportModal')supSto
 .gBan{height:130px!important}
 .gRow{margin-top:-24px!important}
 .gIc{width:76px!important;height:76px!important;border-radius:18px!important}
-.gTag{position:absolute;top:10px;right:10px;z-index:3;background:rgba(10,12,22,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
+.gTag{position:absolute;top:10px;left:10px;right:auto;z-index:3;background:rgba(10,12,22,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
 </style>
 <style>
 a[href*="netlify.com"]{display:none!important}
