@@ -47,6 +47,10 @@ header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-betwe
 .heroGames{display:flex;gap:6px;margin-top:2px}
 .hg{display:flex;align-items:center;gap:6px;padding:5px 9px 5px 5px;border-radius:12px;background:linear-gradient(110deg,#ff1f2d 0%,#16060a 30%,#ff1f2d 55%,#16060a 80%,#ff1f2d 100%);background-size:300% 100%;animation:heroFlow 4.5s linear infinite;border:1px solid rgba(255,70,80,.55);box-shadow:0 4px 14px rgba(255,31,45,.35);cursor:pointer}
 .hg:active{transform:scale(.96)}
+.ci .cx{display:flex;align-items:center;gap:6px;margin:3px 0 2px;flex-wrap:wrap}
+.ci .cG{color:#22e07a;border:1px solid rgba(34,224,122,.5);background:rgba(34,224,122,.1);border-radius:999px;padding:1px 9px;font-weight:800;font-size:11.5px}
+.ci .cDur{padding:2px 8px;border-radius:999px;background:linear-gradient(135deg,#ff5a1f,#ef2d2d);color:#fff;font-weight:800;font-size:10px;line-height:1.2;white-space:nowrap}
+
 #botModal{left:0!important;right:0!important;width:auto!important;max-width:none!important;overflow:hidden!important;padding:0 8px;box-sizing:border-box}
 #botModal .sh{width:100%!important;max-width:464px!important;box-sizing:border-box!important;margin:0 auto;min-width:0}
 #botModal .botHd{padding:12px 10px!important;gap:6px!important;min-width:0;box-sizing:border-box}
@@ -994,6 +998,7 @@ function norm(s){return (s||'').toString().toUpperCase().replace(/[^A-Z0-9]/g,''
 function fmt(n){return n.toLocaleString()+' Ar'}
 var pkImg='';
 var CART=[];try{CART=JSON.parse(localStorage.getItem('mg_cart')||'[]')||[]}catch(e){CART=[]}
+CART.forEach(function(x){if(x&&x.n)x.n=String(x.n).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/gu,'').replace(/\s{2,}/g,' ').trim()});
 function cartSave(){try{localStorage.setItem('mg_cart',JSON.stringify(CART))}catch(e){}}
 function cartTotal(){return CART.reduce(function(a,x){return a+x.pr*x.q},0)}
 function cartQty(){return CART.reduce(function(a,x){return a+x.q},0)}
@@ -1002,7 +1007,7 @@ function cartUniq(k){var r=[];CART.forEach(function(x){if(r.indexOf(x[k])<0)r.pu
 function cartClear(){CART=[];try{localStorage.removeItem('mg_draft')}catch(e){}cartSave();refreshOrder()}
 function cartQ(i,d){var x=CART[i];if(!x)return;x.q+=d;if(x.q<1)CART.splice(i,1);cartSave();refreshOrder();if(!CART.length)closeModal('panierModal')}
 function cartDel(i){CART.splice(i,1);cartSave();refreshOrder();if(!CART.length)closeModal('panierModal')}
-function refreshOrder(){window.pkChosen=CART.length?1:0;cartBadge();var L=$('cartList');if(L){L.innerHTML=CART.map(function(x,i){return '<div class="ord ci">'+(x.img?'<img src="'+esc(x.img)+'" alt="">':'')+'<div class="cm"><b>'+esc(x.n)+'</b><small>'+esc(x.g+' - '+x.c)+'</small><div class="cp">'+fmt(x.pr*x.q)+'</div></div><div class="cq"><div class="ic" role="button" onclick="cartQ('+i+',-1)"><svg class="i"><use href="#minus"/></svg></div><b>'+x.q+'</b><div class="ic" role="button" onclick="cartQ('+i+',1)"><svg class="i"><use href="#plus"/></svg></div><div class="ic" role="button" aria-label="Retirer" style="color:#E11D2E" onclick="cartDel('+i+')"><svg class="i"><use href="#trash"/></svg></div></div></div>'}).join('')}
+function refreshOrder(){window.pkChosen=CART.length?1:0;cartBadge();var L=$('cartList');if(L){L.innerHTML=CART.map(function(x,i){return '<div class="ord ci">'+(x.img?'<img src="'+esc(x.img)+'" alt="">':'')+'<div class="cm"><b>'+esc(cartX(x).n)+'</b>'+cartX(x).x+'<small>'+esc(x.g+' - '+x.c)+'</small><div class="cp">'+fmt(x.pr*x.q)+'</div></div><div class="cq"><div class="ic" role="button" onclick="cartQ('+i+',-1)"><svg class="i"><use href="#minus"/></svg></div><b>'+x.q+'</b><div class="ic" role="button" onclick="cartQ('+i+',1)"><svg class="i"><use href="#plus"/></svg></div><div class="ic" role="button" aria-label="Retirer" style="color:#E11D2E" onclick="cartDel('+i+')"><svg class="i"><use href="#trash"/></svg></div></div></div>'}).join('')}
 var t=fmt(cartTotal());$('totalPay').textContent=t;$('rTotal').textContent=t;$('payMontant').textContent=t;try{$('pSoldeBal').textContent='Disponible : '+Math.max(0,wCalc(wTx).avail).toLocaleString()+' Ar'}catch(e){}}
 function avImg(el,src){var im=new Image();im.alt='';im.referrerPolicy='no-referrer';im.onload=function(){el.textContent='';el.appendChild(im)};im.src=src}
 function savePhoto(u,url){if(!u||!u.id||!url)return;var key='mg_ph_'+u.id;try{if(sessionStorage.getItem(key)===url)return;sessionStorage.setItem(key,url)}catch(e){}fetch(DB+'/users/'+u.id+'.json',{method:'PATCH',body:JSON.stringify({photo:url})}).catch(function(){})}
@@ -1061,7 +1066,9 @@ function loadSold(){fetch(DB+'/soldout.json').then(function(r){return r.json()})
 loadSold();setInterval(loadSold,5000);
 function packNums(n){var m=String(n).replace(/[\u200B-\u200F\u2060\uFEFF\u00A0]/g,' ').match(/^\D*?(\d+)\s*[+\uFF0B]\s*(\d+)\D*$/);return m}
 function pkClean(n){return String(n).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/gu,'').replace(/\s{2,}/g,' ').trim()}
-function pkDur(n){if(sel!='Free Fire'||String(cat).toUpperCase()!='ABONNEMENT')return '';var t=String(n).toUpperCase();return /MONTH|MENSUEL/.test(t)?'<span class="pkDur">30 jours</span>':(/WEEK|HEBDO/.test(t)?'<span class="pkDur">7 jours</span>':'')}
+function durTxt(g,c,n){if(g!='Free Fire')return '';var C=String(c).toUpperCase(),t=String(n).toUpperCase();if(C=='LEVEL UP')return '10 min';if(C=='ABONNEMENT')return /MONTH|MENSUEL/.test(t)?'30 jours':(/WEEK|HEBDO/.test(t)?'7 jours':'');return ''}
+function pkDur(n){var d=durTxt(sel,cat,n);return d?'<span class="pkDur">'+d+'</span>':''}
+function cartX(x){var n=String(x.n).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/gu,'').replace(/\s{2,}/g,' ').trim(),g='',C=String(x.c).toUpperCase();if(x.g=='Free Fire'&&C=='LEVEL UP'){var m=n.match(/^(.*?)\s*[-\u2013\u2014]\s*(\d[\d\s.,]*)$/);if(m&&m[1]){n=m[1];g=m[2].trim()}}var d=durTxt(x.g,x.c,x.n);return {n:n,x:(g||d)?'<div class="cx">'+(g?'<span class="cG">('+esc(g)+')</span>':'')+(d?'<span class="cDur">'+d+'</span>':'')+'</div>':''}}
 function hgIcons(){try{var f=document.getElementById('hgFF'),p=document.getElementById('hgPUBG');if(f&&IMG['Free Fire'])f.src=IMG['Free Fire'];if(p&&IMG['PUBG Mobile'])p.src=IMG['PUBG Mobile']}catch(e){}}
 setTimeout(hgIcons,800);setTimeout(hgIcons,3000);
 function chooseGame(){var e=document.getElementById('gamesHome');if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'start'})}
@@ -1071,7 +1078,7 @@ function applyView(){var p=$('packs');if(p)p.className='g'+(VW=='l'?' L':'');var
 function setView(v){VW=v;try{localStorage.setItem('mg_view',v)}catch(e){}applyView()}
 function renderPacks(){applyView();var box=$('packs');if(!DATA[sel]||!DATA[sel][cat]){box.innerHTML='<div class="empty" style="grid-column:1/-1">'+ic('box','l')+'<br>Aucun pack disponible.</div>';return}curList=DATA[sel][cat];if(curList.length&&curList.every(function(p){return packNums(p[0])})){curList=curList.slice().sort(function(x,y){return (x[1]-y[1])})}var h='';curList.forEach(function(a,i){var so=!!SOLD[soK(a[0])];h+='<div class="pk'+(so?' so':'')+'">'+(so?'<span class="pct" style="background:#64748b">ÉPUISÉ</span>':(a[2]?'<span class="pct">-'+(a[4]||Math.round((1-a[1]/a[2])*100))+'%</span>':''))+'<div class="pi">'+ic('gem','')+pkDur(a[0])+'</div>'+packTitle(a[0])+'<div class="pr">'+a[1].toLocaleString()+' Ar'+(a[2]?'<s class="old">'+a[2].toLocaleString()+' Ar</s>':'')+'</div>'+(a[3]?'<div class="cd" data-end="'+a[3]+'">'+fmtCd(a[3])+'</div>':'')+''+(so?'<div class="btn dis">Épuisé</div>':'<div class="btn" onclick="addIdx('+i+',this)">Ajouter</div>')+'</div>'});box.innerHTML=h}
 function addIdx(i,el){var a=curList[i];if(SOLD[soK(a[0])]){toast('Pack épuisé','err');return}var c=el&&el.closest?el.closest('.pk'):null,im=c&&c.querySelector('img');pkImg=im?im.src:'';add(a[0],a[1])}
-function add(n,pr){if(authNeed())return;n=String(n).replace(/💎/g,'').trim();var go=function(){var x=null;CART.forEach(function(y){if(y.g===sel&&y.c===cat&&y.n===n&&y.pr===pr)x=y});if(x){x.q++;toast('Quantité : x'+x.q,'ok')}else CART.push({g:sel,c:cat,n:n,pr:pr,q:1,img:pkImg||''});pkImg='';cartSave();refreshOrder();cbar()};
+function add(n,pr){if(authNeed())return;n=String(n).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/gu,'').replace(/\s{2,}/g,' ').trim();var go=function(){var x=null;CART.forEach(function(y){if(y.g===sel&&y.c===cat&&y.n===n&&y.pr===pr)x=y});if(x){x.q++;toast('Quantité : x'+x.q,'ok')}else CART.push({g:sel,c:cat,n:n,pr:pr,q:1,img:pkImg||''});pkImg='';cartSave();refreshOrder();cbar()};
 if(CART.length&&CART[0].g!==sel){mgConfirm('!','Autre jeu','Le panier est pour un seul jeu. Vider le panier et commencer avec '+sel+' ?','Oui','Non',function(){CART=[];go()});return}go()}
 function setPay(m){payMeth=m;['MVOLA','ORANGE','SOLDE'].forEach(function(x){var e=$('p'+x);if(e)e.classList.toggle('on',x==m)});if(m==='SOLDE'){$('rPay').textContent='SOLDE';return}var d=D[m];$('payName').textContent=d.nm;$('payNum').innerHTML=esc(d.n)+'<span onclick="copyNum()">'+ic('copy','')+'</span>';$('payVia').textContent=d.label;$('rPay').textContent=d.label;$('payImg').src=d.img}
 /* Validation numéro Madagascar + référence */
