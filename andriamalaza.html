@@ -211,6 +211,32 @@ header b{font-size:26px}
 #mgExpView .sc{flex:1;overflow:auto;padding:calc(64px + env(safe-area-inset-top,0px)) 12px 84px;-webkit-overflow-scrolling:touch}
 #mgExpView img{display:block;width:100%;max-width:560px;margin:0 auto 14px;border-radius:12px}
 #mgExpView .dl{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:13px 26px;border-radius:24px;background:#16A34A;color:#fff;font:800 14px system-ui,sans-serif;cursor:pointer;z-index:3}
+/* ===== Animation d'entrée admin ===== */
+@keyframes mgDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes mgUp{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes mgFade{from{opacity:0}to{opacity:1}}
+#adminContent.enter header{animation:mgDown .5s cubic-bezier(.2,.8,.2,1) both}
+#adminContent.enter .tabs{animation:mgFade .6s .12s both}
+#adminContent.enter .card{animation:mgUp .6s cubic-bezier(.2,.8,.2,1) both}
+#adminContent.enter .card:nth-child(1){animation-delay:.15s}
+#adminContent.enter .card:nth-child(2){animation-delay:.25s}
+#adminContent.enter .card:nth-child(3){animation-delay:.35s}
+#adminContent.enter .card:nth-child(n+4){animation-delay:.45s}
+#bottomBar.enter{animation:mgFade .7s .3s both}
+@media (prefers-reduced-motion:reduce){#adminContent.enter *,#bottomBar.enter{animation:none!important}}
+/* ===== Onglet Sary : soratra ihany, tsy aseho ny sary ===== */
+#tab-images .carouselSlide img,#tab-images .slideCard img{display:none!important}
+#tab-images .carouselSlide{height:auto;min-height:0;flex:0 0 88%;background:#0F172A}
+#tab-images .carouselSlide .cap{position:static;background:none;padding:10px 12px}
+#tab-images .carouselSlide .cap b{font-size:12px}
+#tab-images .carouselSlide .cap span{font-size:10px}
+#tab-images .slideCard{padding:10px}
+#tab-images .slideCard b{font-size:12px}
+#tab-images .slideCard label{font-size:11px}
+#tab-images .slideCard input{font-size:12px;padding:8px 10px;margin-top:4px}
+#tab-images .slideCard .chip{font-size:11px;padding:6px 10px}
+#tab-images .card h3{font-size:15px}
+#tab-images .card>p{font-size:12px}
 </style>
 </head><body>
 <div id=loginScreen>
@@ -414,7 +440,7 @@ var n=type=='done'?{title:'Commande terminée ',body:nom+' : votre commande a é
 n.ts=Date.now();fetch(DB+'/unotifs/'+encodeURIComponent(uid)+'.json',{method:'POST',body:JSON.stringify(n)}).catch(function(){})}catch(e){}}
 function toggleEye(){var i=document.getElementById('passInput');i.type=i.type==='password'?'text':'password';}
 function resetLogin(){try{sessionStorage.removeItem('mg_admin_ok');localStorage.removeItem('mg_admin_ok');localStorage.removeItem('mg_adm_rt');}catch(e){}location.reload();}
-function openAdmin(){document.getElementById('loginScreen').style.display='none';document.getElementById('adminContent').style.display='block';document.getElementById('bottomBar').style.display='flex';askNotif();loadOrders();loadTarifsAdmin();loadImagesAdmin();loadCarouselAdmin();loadGameCardsAdmin();renderTarifChips();}
+function openAdmin(){document.getElementById('loginScreen').style.display='none';var _ac=document.getElementById('adminContent'),_bb=document.getElementById('bottomBar');_ac.style.display='block';_bb.style.display='flex';_ac.classList.add('enter');_bb.classList.add('enter');setTimeout(function(){_ac.classList.remove('enter');_bb.classList.remove('enter')},1400);askNotif();loadOrders();loadTarifsAdmin();loadImagesAdmin();loadCarouselAdmin();loadGameCardsAdmin();renderTarifChips();}
 function checkPass(){var em=document.getElementById('emailInput').value.trim(),v=document.getElementById('passInput').value,er=document.getElementById('loginErr');if(!em||!v){er.style.display='block';return}authLogin(em,v).then(function(){er.style.display='none';document.getElementById('passInput').value='';openAdmin();}).catch(function(){er.style.display='block';document.getElementById('passInput').value='';document.getElementById('passInput').focus();});}
 function logout(){try{sessionStorage.removeItem('mg_admin_ok');localStorage.removeItem('mg_admin_ok');localStorage.removeItem('mg_adm_rt');}catch(e){}AUTH={idt:'',rt:'',exp:0};location.reload();}
 try{try{localStorage.removeItem('mg_admin_ok');sessionStorage.removeItem('mg_admin_ok')}catch(e){}var rt='';try{rt=localStorage.getItem('mg_adm_rt')||''}catch(e){}if(rt){AUTH.rt=rt;authRefresh().then(function(){openAdmin()}).catch(function(){AUTH.rt='';try{localStorage.removeItem('mg_adm_rt')}catch(e){}})}}catch(e){}
@@ -806,17 +832,20 @@ var VAPID="BG0e7BIPfpO-VmQS-ve16k9C0Lk0QXzWimycgUpSYFuXeCtddZS-zrcK3V_4EmZj4r2s-
 function u8(b){var s=atob((b+'='.repeat((4-b.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
 function hex(buf){return Array.from(new Uint8Array(buf)).map(function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
 function st(t){var e=document.getElementById('pushStatus');if(e)e.textContent=t}
+function inApp(){try{return /MGStoreApp/.test(navigator.userAgent)||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
+function hideCard(){var c=document.getElementById('pushCard');if(c)c.style.display='none'}
+function showCard(){var c=document.getElementById('pushCard');if(c&&!inApp())c.style.display=''}
 window.enablePush=function(){
 if(!('serviceWorker' in navigator)||!('PushManager' in window)||!window.crypto||!crypto.subtle){toast('Navigateur non compatible',true);return}
 Notification.requestPermission().then(function(p){if(p!=='granted')throw new Error('perm');return navigator.serviceWorker.register('sw.js')}).then(function(){return navigator.serviceWorker.ready})
 .then(function(reg){return reg.pushManager.getSubscription().then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)})})})
 .then(function(sub){var j=sub.toJSON();return crypto.subtle.digest('SHA-256',new TextEncoder().encode(j.endpoint)).then(function(h){return fetch(DB+'/push/'+hex(h).slice(0,32)+'.json',{method:'PUT',body:JSON.stringify({endpoint:j.endpoint,keys:j.keys,ts:Date.now()})})})})
-.then(function(){st('Actif sur cet appareil.');toast('Notifications en arrière-plan activées')})
+.then(function(){st('Actif sur cet appareil.');hideCard();toast('Notifications en arrière-plan activées')})
 .catch(function(e){toast(e&&e.message=='perm'?'Notification refusée':'Activation impossible (site en https ?)',true)})};
 var t=document.getElementById('tab-stats');if(t){
 window.mgTestPing=function(){try{fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:'mgstore-62d2e19b3bed',title:'Test MG STORE',message:'Miasa tsara ! Notification + sonnerie OK.',priority:5,tags:['bell']})}).then(function(){toast('Test envoyé','ok')}).catch(function(){toast('Erreur',true)})}catch(e){toast('Erreur',true)}};
-t.insertAdjacentHTML('afterbegin','<div class=card><h3>Notifications en arrière-plan</h3><p id=pushStatus>Recevez une notification sur ce téléphone à chaque nouvelle commande, même si Chrome est fermé.</p><div class=bb style="margin-top:10px" onclick="enablePush()">Activer sur cet appareil</div></div>');
-if('serviceWorker' in navigator&&'PushManager' in window){navigator.serviceWorker.getRegistration('sw.js').then(function(r){return r&&r.pushManager.getSubscription()}).then(function(s){if(s)st('Actif sur cet appareil.')}).catch(function(){})}}
+t.insertAdjacentHTML('afterbegin','<div class=card id=pushCard style="display:none"><h3>Notifications en arrière-plan</h3><p id=pushStatus>Recevez une notification sur ce téléphone à chaque nouvelle commande, même si Chrome est fermé.</p><div class=bb style="margin-top:10px" onclick="enablePush()">Activer sur cet appareil</div></div>');
+if(inApp()){hideCard()}else if('serviceWorker' in navigator&&'PushManager' in window){navigator.serviceWorker.getRegistration('sw.js').then(function(r){return r&&r.pushManager.getSubscription()}).then(function(s){if(s){st('Actif sur cet appareil.');hideCard()}else showCard()}).catch(function(){showCard()})}else showCard()}
 })();
 </script>
 <script>
