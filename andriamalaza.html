@@ -219,11 +219,9 @@ header b{font-size:26px}
 <h1>MG <span>STORE</span></h1>
 <p>Admin - Connexion sécurisée</p>
 <input type=email id=emailInput placeholder="Email admin" autocomplete="username" style="margin-bottom:10px;letter-spacing:0;font-size:16px">
-<div style="position:relative"><input type=password id=passInput placeholder="Mot de passe" autocomplete="current-password" onkeydown="if(event.key==='Enter')checkPass()"><button class=eyeBtn onclick="toggleEye()"></button></div>
+<div style="position:relative"><input type=password id=passInput placeholder="Mot de passe" autocomplete="current-password" onkeydown="if(event.key==='Enter')checkPass()"><button class=eyeBtn onclick="toggleEye()" aria-label="Afficher le mot de passe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 <div class=loginErr id=loginErr>Email ou mot de passe incorrect.</div>
-<div class=bb style="margin-top:14px" onclick="checkPass()">Se Connecter →</div>
-<div id="admInst" class="yb" style="margin-top:12px;display:none" onclick="installAdmin()">Installer l'application Admin</div>
-<div style="margin-top:12px;font-size:11px;color:#64748B;cursor:pointer;text-decoration:underline" onclick="resetLogin()">Problème de connexion ? Cliquez ici</div>
+<div class=bb style="margin-top:14px;background:#1877F2;border-color:#1877F2;color:#fff" onclick="checkPass()">Se Connecter →</div>
 </div>
 </div>
 <div id=modalOverlay onclick="if(event.target===this)closeModal()">
@@ -255,13 +253,13 @@ header b{font-size:26px}
 </div>
 <div id=tab-commandes>
 <div class=stat><div><b id=stTotal>0</b><span>Total</span></div><div><b id=stWait style="color:#EAB308">0</b><span>En Attente</span></div><div><b id=stDone style="color:#16A34A">0</b><span>Validées</span></div></div>
-<div class=flex><input id=searchOrd placeholder="Ref / Pseudo / Tel / UID..."><div class=gb style="flex:0 0 70px" onclick="loadOrders()"></div></div>
+<div class=flex><input id=searchOrd placeholder="Ref / Pseudo / Tel / UID..."><div class=gb style="flex:0 0 96px;font-size:12px" onclick="loadOrders()">Chercher</div></div>
 <div class="segf" id="segFil"><div class="act" data-f="all" onclick="setFil('all')">Tout</div><div data-f="wait" onclick="setFil('wait')">Attente</div><div data-f="done" onclick="setFil('done')">Validée</div><div data-f="cancel" onclick="setFil('cancel')">Annulée</div></div>
 <div class="segf"><div class="sgExp" onclick="exportOrders()">Exporter</div><div class="sgDel" onclick="askDeleteAllOrders()">Tout Effacer</div></div>
 <div id=ordersList style="margin-top:12px">Chargement...</div>
 </div>
 <div id=tab-messages style="display:none">
-<div class=flex><input id=searchMsg placeholder="Tel / Pseudo..."><div class=gb style="flex:0 0 70px" onclick="loadMsgs()"></div></div>
+<div class=flex><input id=searchMsg placeholder="Tel / Pseudo..."><div class=gb style="flex:0 0 96px;font-size:12px" onclick="loadMsgs()">Chercher</div></div>
 <div id=msgsList style="margin-top:12px">Chargement...</div>
 </div>
 <div id=tab-tarifs style="display:none">
@@ -274,7 +272,6 @@ header b{font-size:26px}
 <div class=gb style="margin-top:8px" onclick="addPack()">Ajouter ce Pack</div>
 <div class=bb style="margin-top:8px" onclick="saveTarifs()">Sauvegarder TOUS les Tarifs</div>
 </div>
-<div class=card><h3>Nouvelle Categorie</h3><label>Nom Categorie</label><input id=newCatName placeholder="Ex: NOUVEAU"><div class=gb style="margin-top:8px" onclick="addCat()">Ajouter Categorie</div></div>
 </div>
 <div id=tab-images style="display:none">
 <div class=card><h3>Carousel / Bannière - Aperçu HOTRIN'NY CLIENT!</h3><p>Carousel ambony @ Accueil - 88% + sisiny - Miova isaky ny 3 sec!</p>
@@ -326,7 +323,7 @@ header b{font-size:26px}
 <h3 style="margin:16px 0 8px;font-size:15px">Historique</h3><div id=walHist></div>
 </div>
 <div id=tab-installs style="display:none">
-<div class=flex><input id=searchIns placeholder="Nom / Email / Modèle..." oninput="renderInstalls()"><div class=gb style="flex:0 0 70px" onclick="loadInstalls()"></div></div>
+<div class=flex><input id=searchIns placeholder="Nom / Email / Modèle..." oninput="renderInstalls()"><div class=gb style="flex:0 0 96px;font-size:12px" onclick="loadInstalls()">Actualiser</div></div>
 <div id=insSum style="margin-top:12px"></div>
 <div id=insList style="margin-top:12px">Chargement...</div>
 </div>
@@ -339,7 +336,7 @@ header b{font-size:26px}
 <div id=nfL style="margin-top:12px">Chargement...</div>
 </div>
 <div id=tab-clients style="display:none">
-<div class=flex><input id=searchCli placeholder="Nom / Email / Tel..." oninput="renderClients()"><div class=gb style="flex:0 0 70px" onclick="loadClients()"></div></div>
+<div class=flex><input id=searchCli placeholder="Nom / Email / Tel..." oninput="renderClients()"><div class=gb style="flex:0 0 96px;font-size:12px" onclick="loadClients()">Actualiser</div></div>
 <div id=cliSum class=cls style="margin-top:12px"></div>
 <div id=cliList style="margin-top:12px">Chargement...</div>
 </div>
@@ -437,7 +434,7 @@ var DATA={'Free Fire':{'TOP-UP':[['100 + 10',4900],['210 + 21',9800],['310 + 31'
 function renderAdminCar(){
   var d=document.getElementById('listCarousel'); if(!d) return;
   d.innerHTML=ADMIN_CAR.map(function(c,i){
-    return '<div style="display:flex;gap:8px;align-items:center;border:1px solid #eee;padding:6px;border-radius:8px;margin:4px 0"><img src="'+c.img+'" style="width:60px;height:40px;object-fit:cover;border-radius:6px"><div style="flex:1;font-size:12px"><b>'+c.t+'</b><br>'+c.s+'</div><button onclick="delCar('+i+')" style="background:#EF4444;color:#fff;border:0;padding:6px 10px;border-radius:6px"></button></div>'
+    return '<div style="display:flex;gap:8px;align-items:center;border:1px solid #eee;padding:6px;border-radius:8px;margin:4px 0"><img src="'+c.img+'" style="width:60px;height:40px;object-fit:cover;border-radius:6px"><div style="flex:1;font-size:12px"><b>'+c.t+'</b><br>'+c.s+'</div><button onclick="delCar('+i+')" style="background:#EF4444;color:#fff;border:0;padding:6px 10px;border-radius:6px">Supprimer</button></div>'
   }).join('') || '<small style="color:#888">Tsy misy carousel - Ajouteo</small>';
 }
 function addCarousel(){
@@ -491,7 +488,7 @@ function renderCarousel(){
 var ed=document.getElementById('carouselEditor');if(!ed)return;
 var h='';
 carouselData.forEach(function(s,i){
-h+='<div class=slideCard><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>Slide '+(i+1)+' - '+(s.jeu||'')+'</b><div style="display:flex;gap:6px"><div class=yb style="padding:8px 10px;font-size:11px" onclick="moveSlide('+i+',-1)"></div><div class=yb style="padding:8px 10px;font-size:11px" onclick="moveSlide('+i+',1)"></div><div class=bb style="padding:8px 10px;font-size:11px" onclick="delSlide('+i+')"></div></div></div>';
+h+='<div class=slideCard><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>Slide '+(i+1)+' - '+(s.jeu||'')+'</b><div style="display:flex;gap:6px"><div class=yb style="padding:8px 10px;font-size:11px" onclick="moveSlide('+i+',-1)">Haut</div><div class=yb style="padding:8px 10px;font-size:11px" onclick="moveSlide('+i+',1)">Bas</div><div class=bb style="padding:8px 10px;font-size:11px" onclick="delSlide('+i+')">Supprimer</div></div></div>';
 h+='<img src="'+s.img+'" onerror="this.src=\'https://i.postimg.cc/hj7DfByP/FB-IMG-17944707606484175.jpg\'">';
 h+='<label>Sary URL</label><input value="'+s.img+'" oninput="carouselData['+i+'].img=this.value;renderPreview();this.parentElement.querySelector(\'img\').src=this.value">';
 h+='<label>Titre</label><input value="'+(s.title||'')+'" oninput="carouselData['+i+'].title=this.value;renderPreview()">';
@@ -629,7 +626,7 @@ if(m.reply)th+='<div class="cvb ad"><b>MG STORE</b><span>'+escH(m.reply)+'</span
 var n=g.items.filter(function(it){return String(it.m.message||'').replace(/^\[SUPPORT\]\s*/,'')}).length;
 h+='<div class="cvc"><div class="cvh">'+admAv(admPhotoByEmail(g.tel),(g.pseudo.charAt(0)||'C').toUpperCase())+'<div class="cvn"><b>'+escH(g.pseudo)+'</b><small>'+escH(g.tel)+' · '+n+' message'+(n>1?'s':'')+'</small></div><span class="cvs '+(g.waiting?'w':'d')+'">'+(g.waiting?'À répondre':'Répondu')+'</span></div>'
 +'<div class="cvt" data-g="'+escH(g.id)+'">'+th+'</div>'
-+'<div class="cvr"><textarea id="cvr_'+gi+'" data-g="'+escH(g.id)+'" rows="1" placeholder="Répondre en tant que MG STORE..."></textarea><div class="cvsend" onclick="replyGroup('+gi+')"></div></div>'
++'<div class="cvr"><textarea id="cvr_'+gi+'" data-g="'+escH(g.id)+'" rows="1" placeholder="Répondre en tant que MG STORE..."></textarea><div class="cvsend" onclick="replyGroup('+gi+')">Envoyer</div></div>'
 +'<div class="cvx" onclick="askDeleteConv(\''+escH(g.id).replace(/\\/g,'\\\\').replace(/'/g,"\\'")+'\')">Supprimer la conversation</div></div>'});
 if(h===lastMsgsSig)return;lastMsgsSig=h;
 var drafts={},scr={};
@@ -903,7 +900,7 @@ if(row)[].forEach.call(row.children,function(b,i){if(i==0)b.classList.add('sel')
 (function(){
 var K='mgadm_ver';
 function card(){var t=document.getElementById('tab-notifs');if(!t||document.getElementById('updCard'))return;
-t.insertAdjacentHTML('afterbegin','<div class=card id=updCard><h3>Mise à jour application</h3><p>Rehefa vita ny fanovana vaovao dia tsindrio eto: hiseho ny « Mise à jour disponible » any amin\'ny client sy admin. Mivantana ao anaty app ny update (tsy mila lien na APK vaovao raha ny html ihany no niova): alefaso aloha ny html vaovao ao amin\'ny GitHub Pages, dia tsindrio eto.</p><label>Hafatra (tsy voatery)</label><input id=upMsg placeholder="Une nouvelle version de MG STORE est prête."><label>Lien APK client (tsy voatery)</label><input id=upUrl placeholder="https://github.com/.../MG_STORE.apk"><label>Lien APK admin (tsy voatery)</label><input id=upUrlA placeholder="https://github.com/.../MG_ADMIN.apk"><div class=bb style="margin-top:10px" onclick="publishUpdate()">Publier la mise à jour</div></div>');
+t.insertAdjacentHTML('afterbegin','<div class=card id=updCard><h3>Mise à jour application</h3><input style=display:none id=upMsg placeholder="Une nouvelle version de MG STORE est prête."><input style=display:none id=upUrl placeholder="https://github.com/.../MG_STORE.apk"><input style=display:none id=upUrlA placeholder="https://github.com/.../MG_ADMIN.apk"><div class=bb style="margin-top:6px" onclick="publishUpdate()">Publier la mise à jour</div></div>');
 fetch(DB+'/appupdate.json').then(function(r){return r.json()}).then(function(u){if(!u)return;if(u.msg)document.getElementById('upMsg').value=u.msg;if(u.url)document.getElementById('upUrl').value=u.url;if(u.urlAdmin)document.getElementById('upUrlA').value=u.urlAdmin}).catch(function(){})}
 window.publishUpdate=function(){var o={v:Date.now(),msg:document.getElementById('upMsg').value.trim(),url:document.getElementById('upUrl').value.trim(),urlAdmin:document.getElementById('upUrlA').value.trim()};
 fetch(DB+'/appupdate.json',{method:'PUT',body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw 0;try{localStorage.setItem(K,String(o.v))}catch(e){}toast('Mise à jour publiée : le client la voit')}).catch(function(){toast('Erreur de connexion',true)})};
@@ -950,7 +947,7 @@ if(document.body)chk();else document.addEventListener('DOMContentLoaded',functio
 var NEWP=[['630 + 63',30000],['740 + 74',35000],['840 + 84',40000],['1290 + 129',50000],['1500 + 150',66000],['2730 + 273',119000],['3810 + 381',165000],['4930 + 493',210000],['5480 + 548',230000],['9220 + 922',386000],['22000 + 2200',890000],['92400 + 9240',3622000]];
 function tot(n){var m=String(n).match(/^\s*(\d+)\s*\+\s*(\d+)\s*$/);return m?(+m[1])+(+m[2]):0}
 function card(){var t=document.getElementById('tab-notifs');if(!t||document.getElementById('ffCard'))return;
-t.insertAdjacentHTML('afterbegin','<div class=card id=ffCard><h3>Tarifs Free Fire TOP-UP</h3><p>Manampy ny pack tsy mbola ao (630+63 ... 92400+9240) ary mandamina ny lisitra araka ny vidiny. Tsy mamafa na manova ny pack efa ao.</p><div class=bb onclick="importFF()">Ampiana + alamina ny TOP-UP Free Fire</div></div>')}
+}
 setInterval(card,1500);
 setTimeout(function(){fetch(DB+'/tarifsSeed.json').then(function(r){return r.json()}).then(function(v){if(v==='ff3')return;if(window.importFF)importFF()}).catch(function(){})},5000);
 window.importFF=function(){fetch(DB+'/tarifs.json').then(function(r){return r.json()}).then(function(v){
