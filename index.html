@@ -1372,7 +1372,7 @@ function supBadge(n){['supBadge','supBadge2'].forEach(function(id){var b=$(id);i
 function supPoll(open){supFetch(function(val){if(val===undefined)return;var list=supList(val),rc=list.filter(function(m){return m.reply}).length,prevRc=supRc;supRc=rc;
 if(open){if(prevRc>=0&&rc>prevRc)mgChime();supRender(list);supSetSeen(rc);supBadge(0);return}
 var sn=supSeen();if(sn<0){supSetSeen(rc);return}
-if(rc>sn){supBadge(rc-sn);if(supBg!==rc){supBg=rc;mgChime();toast('Nouvelle réponse de MG STORE','ok')}}else supBadge(0)})}
+if(rc>sn){supBadge(rc-sn);if(supBg!==rc){supBg=rc;mgChime('Nouvelle réponse de MG STORE','');toast('Nouvelle réponse de MG STORE','ok')}}else supBadge(0)})}
 function supOpen(){supLast='';var b=$('supThread');if(b)delete b.dataset.k;supPoll(true);if(supTimer)clearInterval(supTimer);supTimer=setInterval(function(){supPoll(true)},4000)}
 function supStop(){if(supTimer){clearInterval(supTimer);supTimer=null}}
 function sendSupportMsg(){var txt=$('supMsg').value.trim();if(txt.length<2){toast('Écrivez votre message','err');return}
@@ -1756,11 +1756,23 @@ d.onclick=function(e){if(e.target===d)x()};document.body.appendChild(d)}
 </script>
 <script>
 function mgSpeak(){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Bon travail !');u.lang='fr-FR';u.rate=.95;var v=(speechSynthesis.getVoices()||[]).filter(function(x){return /^fr/i.test(x.lang)})[0];if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
-/* Sonnerie : ilay mp3 omen'ny tompony (tsy novaina). Raha tsy mandeha ihany dia ilay feo taloha no fallback. */
-var MG_SND='XRecorder_Edited_20261115_01.mp3';
-function mgVoice(fb){var d=false,f=function(){if(d)return;d=true;(fb||mgSpeak)()};try{var a=new Audio(MG_SND);a.addEventListener('error',f);var p=a.play();if(p&&p.catch)p.catch(f)}catch(e){f()}}
+/* Sonnerie = feon'ny finday mihintsy (notification système). Raha tsy mahazo alalana : feo synthèse fallback. */
+function mgPhone(t,b){
+ try{
+  if(!('Notification' in window)||Notification.permission!=='granted')return Promise.resolve(false);
+  var o={body:b||'',icon:'icon-192.png',badge:'icon-192.png',tag:'mg-cli',renotify:true,silent:false,vibrate:[250,100,250]};
+  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){
+   return navigator.serviceWorker.getRegistration().then(function(r){
+    if(r&&r.showNotification)return r.showNotification(t,o).then(function(){return true});
+    try{new Notification(t,o);return true}catch(e){return false}
+   }).catch(function(){return false});
+  }
+  new Notification(t,o);return Promise.resolve(true);
+ }catch(e){return Promise.resolve(false)}
+}
 function mgChimeSynth(){try{var C=window.AudioContext||window.webkitAudioContext,c=new C();if(c.resume)c.resume();[[784,0],[1047,.16],[1319,.32]].forEach(function(n){var o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=n[0];o.connect(g);g.connect(c.destination);var t=c.currentTime+n[1];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.start(t);o.stop(t+.32)})}catch(e){}}
-function mgChime(){mgVoice(mgChimeSynth)}
+function mgVoice(fb){mgPhone('MG STORE','').then(function(ok){if(!ok)(fb||mgChimeSynth)()})}
+function mgChime(t,b){mgPhone(t||'MG STORE',b||'').then(function(ok){if(!ok){mgChimeSynth();try{if(navigator.vibrate)navigator.vibrate([250,100,250])}catch(e){}}})}
 (function(){
 var MSG={done:'Commande terminée !',annule:'Commande annulée',payok:'Paiement accepté',refus:'Paiement refusé'};
 function refs(){try{return JSON.parse(localStorage.getItem('mg_my_refs')||'[]')}catch(e){return[]}}
@@ -1771,7 +1783,7 @@ fetch(DB+'/commandes.json?orderBy=%22%24key%22&limitToLast=150').then(function(r
 Object.keys(v).forEach(function(k){var o=v[k];if(!o||R.indexOf(o.r)<0)return;var s=stOf(o),old=m[k];
 var changed=old===undefined?(s!=='wait'&&o.ts&&Date.now()-o.ts<1200000):old!==s;if(changed&&MSG[s])ch=s;m[k]=s});
 try{localStorage.setItem('mg_st',JSON.stringify(m))}catch(e){}
-if(ch){if(ch=='done'||ch=='payok'){mgVoice(function(){mgChime();setTimeout(mgSpeak,700)})}else{mgChime()}try{toast(MSG[ch],'ok')}catch(e){}}}).catch(function(){})}
+if(ch){mgChime(MSG[ch],'MG STORE');try{toast(MSG[ch],'ok')}catch(e){}}}).catch(function(){})}
 setTimeout(chk,3000);setInterval(chk,6000);
 })();
 </script>
@@ -1820,7 +1832,7 @@ var first=NF.seen===null||NF.seen===undefined,seen=+NF.seen||0,mx=l.reduce(funct
 var fresh=first?[]:l.filter(function(n){return (n.ts||0)>seen&&!NF.read[n.k]});
 if(first||mx>seen){NF.seen=String(Math.max(mx,seen));nfSave()}
 NF.list=l;nfBadge();if($('nfModal').classList.contains('open'))nfRender();
-if(fresh.length){try{mgChime()}catch(e){}toast(fresh[0].title,'ok')}})}
+if(fresh.length){try{mgChime(fresh[0].title,'MG STORE')}catch(e){}toast(fresh[0].title,'ok')}})}
 function nfPromos(l){try{var now=NOW();Object.keys(PROMO||{}).forEach(function(k){var p=PROMO[k];if(!p||!(p.pct>0)||(p.end&&p.end<=now))return;var g=p.game||k,tg=p.label||(p.packs&&p.packs.length?(g=='ALL'?'':g+' : ')+p.packs.join(', '):p.cat?g+' - '+p.cat:(g=='ALL'?'Tous les jeux':g));var ts=parseInt(String(k).slice(1),36);if(!(ts>1e12&&ts<2e12))ts=p.ts||(now-60000);if(ts<=NF.clr)return;l.push({title:'Promo -'+Number(p.pct)+'%',body:tg+(p.end?' · jusqu\'au '+fmtOd(p.end):''),type:'promo',ts:ts,k:'pr'+k+'_'+p.pct+'_'+(p.end||0)})})}catch(e){}}
 function nfBadge(){var n=NF.list.filter(function(x){return !NF.read[x.k]}).length,b=$('nfBd');if(!b)return;b.textContent=n>9?'9+':String(n);b.style.display=n?'flex':'none'}
 function nfAgo(ts){var d=Date.now()-ts,h=Math.floor(d/36e5);if(d<6e4)return "à l'instant";if(h<1)return 'il y a '+Math.floor(d/6e4)+' min';if(h<24)return 'il y a '+h+' h';return new Date(ts).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}

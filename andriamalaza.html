@@ -224,12 +224,7 @@ header b{font-size:26px}
 #adminContent.enter .card:nth-child(n+4){animation-delay:.45s}
 #bottomBar.enter{animation:mgFade .7s .3s both}
 @media (prefers-reduced-motion:reduce){#adminContent.enter *,#bottomBar.enter{animation:none!important}}
-/* ===== Onglet Sary : soratra ihany, tsy aseho ny sary ===== */
-#tab-images .carouselSlide img,#tab-images .slideCard img{display:none!important}
-#tab-images .carouselSlide{height:auto;min-height:0;flex:0 0 88%;background:#0F172A}
-#tab-images .carouselSlide .cap{position:static;background:none;padding:10px 12px}
-#tab-images .carouselSlide .cap b{font-size:12px}
-#tab-images .carouselSlide .cap span{font-size:10px}
+/* ===== Onglet Sary : soratra kely ===== */
 #tab-images .slideCard{padding:10px}
 #tab-images .slideCard b{font-size:12px}
 #tab-images .slideCard label{font-size:11px}
@@ -383,7 +378,32 @@ function authRefresh(){if(!AUTH.rt)return Promise.reject(0);return fetch('https:
 var DB='https://mg-store-882-default-rtdb.firebaseio.com';
 var filterOrd='all';
 var MG_SND='XRecorder_Edited_20261115_01.mp3', mgAud=null;
-function mgRing(fb){var d=false,f=function(){if(d)return;d=true;if(fb)fb()};try{if(mgAud){mgAud.pause()}mgAud=new Audio(MG_SND);mgAud.addEventListener('error',f);var p=mgAud.play();if(p&&p.catch)p.catch(f)}catch(e){f()}}
+var mgCtx=null;
+(function(){var un=function(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!mgCtx)mgCtx=new C();if(mgCtx.state==='suspended')mgCtx.resume()}catch(e){}};['click','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,un,{passive:true})})})();
+/* Sonnerie vaovao : feon-kicha mamy (cloche) - mody amin'ny bip raha tsy mandeha ny audio */
+function mgBell(fb){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)throw 0;if(!mgCtx)mgCtx=new C();var c=mgCtx;if(c.state==='suspended')c.resume();
+/* Sonnerie = feon'ny finday mihintsy (notification système) ; cloche = fallback raha tsy mahazo alalana */
+var MG_LAST={t:'MG STORE',b:'Nouvelle alerte'};
+function mgPhoneSound(t,b,tag){
+ try{
+  if(!('Notification' in window)||Notification.permission!=='granted')return Promise.resolve(false);
+  var o={body:b||'',icon:'admin-icon-192.png',badge:'admin-icon-192.png',tag:tag||'mg-main',renotify:true,silent:false,requireInteraction:false,vibrate:[300,100,300,100,500]};
+  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){
+   return navigator.serviceWorker.getRegistration().then(function(r){
+    if(r&&r.showNotification)return r.showNotification(t,o).then(function(){return true});
+    try{new Notification(t,o);return true}catch(e){return false}
+   }).catch(function(){return false});
+  }
+  new Notification(t,o);return Promise.resolve(true);
+ }catch(e){return Promise.resolve(false)}
+}
+function mgRing(fb){setTimeout(function(){mgPhoneSound(MG_LAST.t,MG_LAST.b,'mg-main').then(function(ok){if(!ok)mgBell(fb)})},0)}
+if(mgAud&&mgAud.pause){try{mgAud.pause()}catch(e){}}
+var m=c.createGain();m.gain.value=.85;m.connect(c.destination);var t0=c.currentTime+.05;
+function bell(f,t,d,a){[[1,1],[2.01,.35],[2.76,.18],[4.07,.07]].forEach(function(h){var o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*h[0];o.connect(g);g.connect(m);var amp=a*h[1];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d+(h[0]>1?.1:.9));o.start(t);o.stop(t+d+1)})}
+/* Do-Mi-Sol-Do + "ding" farany */
+[[659.25,0,.35],[830.61,.16,.35],[987.77,.32,.35],[1318.51,.5,.8],[987.77,1.15,.3],[1318.51,1.32,1.1],[1760,1.32,1.1]].forEach(function(n,k){bell(n[0],t0+n[1],n[2],k==6?.12:.32)});
+mgAud={currentTime:0,pause:function(){try{m.gain.cancelScheduledValues(0);m.gain.value=0;m.disconnect()}catch(e){}}}}catch(e){if(fb)fb()}}
 var soundOn=true, alertTimer=null, titleTimer=null, knownOrders={}, firstLoadOrders=true, knownMsgs={}, firstLoadMsgs=true;
 var modalAction=null, modalKey=null;
 var tarifJeuSel='Free Fire', tarifCatSel='TOP-UP';
@@ -451,7 +471,7 @@ function playAlertSound(){if(!soundOn)return;for(var i=0;i<3;i++){playBeep(880,0
 function stopAlert(){try{if(mgAud){mgAud.pause();mgAud.currentTime=0}}catch(e){}if(alertTimer)clearInterval(alertTimer);alertTimer=null;if(titleTimer)clearInterval(titleTimer);titleTimer=null;document.title='MG STORE - ADMIN';try{if(navigator.vibrate)navigator.vibrate(0)}catch(e){}}
 function vibrateAlert(){try{if(navigator.vibrate)navigator.vibrate([300,100,300,100,300,100,500]);}catch(e){}}
 function flashTitle(){var orig='MG STORE - ADMIN';var on=false;if(titleTimer)clearInterval(titleTimer);titleTimer=setInterval(function(){on=!on;document.title=on?'NOUVELLE COMMANDE ! ':orig;},800);setTimeout(function(){if(titleTimer)clearInterval(titleTimer);document.title=orig;},15000);}
-function showNotif(title,body){try{if('Notification' in window && Notification.permission==='granted'){new Notification(title,{body:body,icon:'https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg'});}}catch(e){}}
+function showNotif(title,body){MG_LAST={t:title||'MG STORE',b:body||''};}
 function triggerNewOrderAlert(order){if(!soundOn)return;playAlertSound();vibrateAlert();flashTitle();var bar=document.getElementById('newOrderBar');bar.style.display='block';bar.textContent='NOUVELLE COMMANDE ! '+(order?order.jeu+' - '+order.pack+' - '+order.pr.toLocaleString()+' Ar - '+order.pseudo:'')+' → Cliquez pour voir';showNotif('NOUVELLE COMMANDE MG STORE!',(order?order.jeu+' - '+order.pack+' - '+order.pseudo+' ('+order.id+') - '+order.pr.toLocaleString()+' Ar - Ref: '+order.r:'Nouvelle commande reçue !'));toast('NOUVELLE COMMANDE ! '+(order?order.jeu+' - '+order.pack:''),'ok');}
 function triggerNewMsgAlert(m){if(!soundOn)return;mgRing(function(){playBeep(660,0.3,0)});vibrateAlert();showNotif('Nouveau Message MG STORE!',(m?m.pseudo+' - '+m.message:''));}
 function testAlert(){playAlertSound();vibrateAlert();flashTitle();showNotif('Test MG STORE','Sonnerie + Vibration + Notification - Miasa tsara !');toast('Test - Sonnerie + Vibration !','ok');}
