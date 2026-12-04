@@ -152,7 +152,7 @@ header{flex-wrap:wrap;gap:8px}
 .clm{margin-top:10px;color:var(--mut);font-size:11.5px}
 
 /* ===== VERSION ORDINATEUR (>= 900px) : sidebar + grille ===== */
-@media (min-width:900px){
+@media (min-width:900px) and (min-height:601px){
 body{max-width:none;margin:0;padding:18px 36px 48px 276px}
 #adminContent{max-width:1280px;margin:0 auto}
 header{padding:14px 0 16px;margin-bottom:6px;border-bottom:1px solid var(--bd)}
@@ -232,6 +232,20 @@ header b{font-size:26px}
 #tab-images .slideCard .chip{font-size:11px;padding:6px 10px}
 #tab-images .card h3{font-size:15px}
 #tab-images .card>p{font-size:12px}
+</style>
+<style id="mgLandscape">
+/* Ecran feno rehefa mampiasa rotation (finday mitsivalana) */
+@media (orientation:landscape) and (max-height:600px){
+ body{max-width:none!important;margin:0!important;padding-left:calc(14px + env(safe-area-inset-left,0px))!important;padding-right:calc(14px + env(safe-area-inset-right,0px))!important;padding-bottom:96px!important}
+ #adminContent{max-width:none!important;margin:0!important}
+ #bottomBar{max-width:none!important;width:100%!important}
+ #ordersList,#msgsList,#cliList,#walPend,#walHist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;align-items:start}
+ #ordersList>.ord,#msgsList>*,#cliList>*{margin-bottom:0}
+ #ordersList>:not(.ord){grid-column:1/-1}
+ #tab-tarifs[style*="block"],#tab-images[style*="block"],#tab-stats[style*="block"]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+ #tab-tarifs>.card,#tab-images>.card,#tab-stats>.card{margin-bottom:0}
+ .carouselWrap{max-width:none}
+}
 </style>
 </head><body>
 <div id=loginScreen>

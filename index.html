@@ -722,6 +722,21 @@ html,body{overflow-x:hidden}
 <style>
 #instBtn{border-radius:50%!important;aspect-ratio:1/1;width:42px!important;height:42px!important;min-width:42px;padding:0!important;display:flex;align-items:center;justify-content:center}
 </style>
+<style id="mgLandscape">
+/* Ecran feno rehefa mampiasa rotation (finday mitsivalana) */
+@media (orientation:landscape) and (max-height:600px){
+ body{max-width:none!important;padding-left:calc(16px + env(safe-area-inset-left,0px))!important;padding-right:calc(16px + env(safe-area-inset-right,0px))!important}
+ header{margin:0!important}
+ .g{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important}
+ #packs.L{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .row2,.paym,.pyop{grid-template-columns:1fr 1fr}
+ .bar{width:calc(100% - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))!important;max-width:none!important}
+ #cartBar{left:calc(12px + env(safe-area-inset-left,0px))!important;right:calc(12px + env(safe-area-inset-right,0px))!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+ #updBn{max-width:none!important;width:calc(100% - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))!important}
+ .sh,#botModal .sh{max-width:760px!important;max-height:96vh!important}
+ #authGate .aw{max-width:560px!important}
+}
+</style>
 </head><body><div id="mgSplash"><div class="sp-w"><div class="sp-ring"></div><img src="https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg" alt=""></div><div class="sp-t">MG <span>STORE</span></div><div class="sp-d"><i></i><i></i><i></i></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
