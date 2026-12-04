@@ -1547,7 +1547,7 @@ loadPromo();setInterval(loadPromo,15000);
 <script>
 var CARSIG='';
 function renderCar(arr){var t=$('trackHome'),d=$('dotsHome');if(!t||!d||!arr||!arr.length)return;var sig=JSON.stringify(arr);if(sig===CARSIG)return;CARSIG=sig;
-t.innerHTML=arr.map(function(x){var g=x.jeu||'Free Fire';return '<div class="carouselSlide" data-g="'+esc(g)+'" onclick="go(this.dataset.g)"><img src="'+esc(x.img)+'" alt="'+esc(x.title||g)+'">'+((x.title||x.sub)?'<div class="cap"><div><b>'+esc(x.title)+'</b><span>'+esc(x.sub)+'</span></div></div>':'')+'</div>'}).join('');
+t.innerHTML=arr.map(function(x,i){var g=x.jeu||'Free Fire',nl=(i>0&&!x.jeu);return '<div class="carouselSlide" data-g="'+esc(g)+'"'+(nl?' style="cursor:default"':' onclick="go(this.dataset.g)"')+'><img src="'+esc(x.img)+'" alt="'+esc(x.title||g)+'">'+((x.title||x.sub)?'<div class="cap"><div><b>'+esc(x.title)+'</b><span>'+esc(x.sub)+'</span></div></div>':'')+'</div>'}).join('');
 d.innerHTML=arr.map(function(_,i){return '<span'+(i==slideIdx?' class="on"':'')+' onclick="goSlide('+i+')"></span>'}).join('');
 slideN=arr.length;if(slideIdx>=slideN)slideIdx=0;updateCarousel();restartAuto()}
 function loadCar(){fetch(DB+'/carousel.json').then(function(r){return r.json()}).then(function(v){if(v&&!Array.isArray(v))v=Object.keys(v).map(function(k){return v[k]});if(v&&v.length)renderCar(v.filter(function(x){return x&&x.img}))}).catch(function(){})}
