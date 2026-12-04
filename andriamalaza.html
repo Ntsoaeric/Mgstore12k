@@ -28,7 +28,7 @@ img.prevContain{width:100%;height:90px;object-fit:contain;background:#fff;border
 .slideCard{background:#0F172A;border:1px solid #334155;border-radius:14px;padding:12px;margin-bottom:10px}
 .slideCard img{width:100%;height:110px;object-fit:cover;border-radius:10px;display:block;border:1px solid #334155}
 .slideCard input{margin-top:8px}
-/* 🎮 CARTE JEUX POPULAIRES - PREVIEW HOTRIN'NY CLIENT */
+/* CARTE JEUX POPULAIRES - PREVIEW HOTRIN'NY CLIENT */
 .gameGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 .gameCard{background:#1E293B;border:1px solid #334155;border-radius:16px;overflow:hidden}
 .gameCard .img{height:150px;position:relative;overflow:hidden;background:#334155}
@@ -196,23 +196,39 @@ header b{font-size:26px}
 .tabs div.on .tnb{background:#fff;color:#E11D2E}
 .tabs{padding-top:8px}
 </style>
+<style id="mgAdminTweaks">
+#soundBtn{display:none!important}
+.segf{display:flex;background:#1E293B;border:1px solid #334155;border-radius:20px;padding:2px;margin-top:8px;max-width:100%}
+.segf div{flex:1;text-align:center;padding:10px 6px;border-radius:18px;font-size:12px;font-weight:800;cursor:pointer;color:#94A3B8;white-space:nowrap;user-select:none;-webkit-tap-highlight-color:transparent}
+.segf div.act{background:#2563EB;color:#fff}
+.segf div.act[data-f=wait]{background:#EAB308;color:#1b1400}
+.segf div.act[data-f=done]{background:#16A34A;color:#fff}
+.segf div.act[data-f=cancel]{background:#DC2626;color:#fff}
+.segf .sgExp{color:#4ADE80}.segf .sgDel{color:#F87171}
+.segf div:active{background:rgba(255,255,255,.1)}
+#mgExpView{position:fixed;inset:0;z-index:100003;background:rgba(0,0,0,.94);display:flex;flex-direction:column}
+#mgExpView .xv{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;font:700 22px/42px system-ui,sans-serif;text-align:center;cursor:pointer;z-index:3}
+#mgExpView .sc{flex:1;overflow:auto;padding:calc(64px + env(safe-area-inset-top,0px)) 12px 84px;-webkit-overflow-scrolling:touch}
+#mgExpView img{display:block;width:100%;max-width:560px;margin:0 auto 14px;border-radius:12px}
+#mgExpView .dl{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:13px 26px;border-radius:24px;background:#16A34A;color:#fff;font:800 14px system-ui,sans-serif;cursor:pointer;z-index:3}
+</style>
 </head><body>
 <div id=loginScreen>
 <div class=loginBox>
-<div style="font-size:52px">🔐</div>
+<div style="font-size:52px"></div>
 <h1>MG <span>STORE</span></h1>
 <p>Admin - Connexion sécurisée</p>
 <input type=email id=emailInput placeholder="Email admin" autocomplete="username" style="margin-bottom:10px;letter-spacing:0;font-size:16px">
-<div style="position:relative"><input type=password id=passInput placeholder="Mot de passe" autocomplete="current-password" onkeydown="if(event.key==='Enter')checkPass()"><button class=eyeBtn onclick="toggleEye()">👁️</button></div>
-<div class=loginErr id=loginErr>❌ Email ou mot de passe incorrect.</div>
-<div class=bb style="margin-top:14px" onclick="checkPass()">🔓 Se Connecter →</div>
-<div id="admInst" class="yb" style="margin-top:12px;display:none" onclick="installAdmin()">📲 Installer l'application Admin</div>
+<div style="position:relative"><input type=password id=passInput placeholder="Mot de passe" autocomplete="current-password" onkeydown="if(event.key==='Enter')checkPass()"><button class=eyeBtn onclick="toggleEye()"></button></div>
+<div class=loginErr id=loginErr>Email ou mot de passe incorrect.</div>
+<div class=bb style="margin-top:14px" onclick="checkPass()">Se Connecter →</div>
+<div id="admInst" class="yb" style="margin-top:12px;display:none" onclick="installAdmin()">Installer l'application Admin</div>
 <div style="margin-top:12px;font-size:11px;color:#64748B;cursor:pointer;text-decoration:underline" onclick="resetLogin()">Problème de connexion ? Cliquez ici</div>
 </div>
 </div>
 <div id=modalOverlay onclick="if(event.target===this)closeModal()">
 <div class=modalBox>
-<div class=modalIcon id=modalIcon>🗑️</div>
+<div class=modalIcon id=modalIcon></div>
 <h3 id=modalTitle>Supprimer ?</h3>
 <p id=modalText>Etes-vous sûr ?</p>
 <div class=detail id=modalDetail style="display:none"></div>
@@ -224,8 +240,8 @@ header b{font-size:26px}
 </div>
 </div>
 <div id=adminContent style="display:none">
-<header><div><b>MG <span>STORE</span></b><br><small style="color:#94A3B8">Panneau Admin</small></div><div style="display:flex;gap:6px;align-items:center"><div class=soundBtn on id=soundBtn onclick="toggleSound()">🔔 Son: ON</div><div class="seg"><div id="stAuto" class="act" onclick="setMode('auto')" title="En ligne de 5h à 23h, hors ligne de 23h à 5h (heure de Madagascar)">⏰ Auto</div><div id="stOn" onclick="setMode('on')">● En ligne</div><div id="stOff" onclick="setMode('off')">Hors ligne</div></div><div style="background:#334155;padding:6px 10px;border-radius:20px;font-size:12px;cursor:pointer" onclick="logout()">🚪 Sortir</div></div></header>
-<div id=newOrderBar class=alertBar onclick="showTab('commandes',document.querySelectorAll('.tabs div')[0]);document.getElementById('newOrderBar').style.display='none'">🔔 NOUVELLE COMMANDE ! Cliquez pour voir →</div>
+<header><div><b>MG <span>STORE</span></b><br><small style="color:#94A3B8">Panneau Admin</small></div><div style="display:flex;gap:6px;align-items:center"><div class=soundBtn on id=soundBtn onclick="toggleSound()">Son: ON</div><div class="seg"><div id="stAuto" class="act" onclick="setMode('auto')" title="En ligne de 5h à 23h, hors ligne de 23h à 5h (heure de Madagascar)">Auto</div><div id="stOn" onclick="setMode('on')">● En ligne</div><div id="stOff" onclick="setMode('off')">Hors ligne</div></div><div style="background:#334155;padding:6px 10px;border-radius:20px;font-size:12px;cursor:pointer" onclick="logout()">Sortir</div></div></header>
+<div id=newOrderBar class=alertBar onclick="showTab('commandes',document.querySelectorAll('.tabs div')[0]);document.getElementById('newOrderBar').style.display='none'">NOUVELLE COMMANDE ! Cliquez pour voir →</div>
 <div class=tabs>
 <div class="on" onclick="showTab('commandes',this)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Commandes</span></div>
 <div onclick="showTab('messages',this)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Messages</span></div>
@@ -239,45 +255,45 @@ header b{font-size:26px}
 </div>
 <div id=tab-commandes>
 <div class=stat><div><b id=stTotal>0</b><span>Total</span></div><div><b id=stWait style="color:#EAB308">0</b><span>En Attente</span></div><div><b id=stDone style="color:#16A34A">0</b><span>Validées</span></div></div>
-<div class=flex><input id=searchOrd placeholder="🔍 Ref / Pseudo / Tel / UID..."><div class=gb style="flex:0 0 70px" onclick="loadOrders()">🔍</div></div>
-<div class=flex style="margin-top:8px"><div class=gb onclick="filterOrd='all';loadOrders()">Tout</div><div class=yb onclick="filterOrd='wait';loadOrders()">⏳ Attente</div><div class=gb onclick="filterOrd='done';loadOrders()">✅ Validée</div><div class=bb onclick="filterOrd='cancel';loadOrders()">❌ Annulée</div></div>
-<div class=flex style="margin-top:8px"><div class=gb onclick="exportOrders()">📥 Exporter</div><div class=bb onclick="askDeleteAllOrders()">🗑️ Tout Effacer</div></div>
+<div class=flex><input id=searchOrd placeholder="Ref / Pseudo / Tel / UID..."><div class=gb style="flex:0 0 70px" onclick="loadOrders()"></div></div>
+<div class="segf" id="segFil"><div class="act" data-f="all" onclick="setFil('all')">Tout</div><div data-f="wait" onclick="setFil('wait')">Attente</div><div data-f="done" onclick="setFil('done')">Validée</div><div data-f="cancel" onclick="setFil('cancel')">Annulée</div></div>
+<div class="segf"><div class="sgExp" onclick="exportOrders()">Exporter</div><div class="sgDel" onclick="askDeleteAllOrders()">Tout Effacer</div></div>
 <div id=ordersList style="margin-top:12px">Chargement...</div>
 </div>
 <div id=tab-messages style="display:none">
-<div class=flex><input id=searchMsg placeholder="🔍 Tel / Pseudo..."><div class=gb style="flex:0 0 70px" onclick="loadMsgs()">🔍</div></div>
+<div class=flex><input id=searchMsg placeholder="Tel / Pseudo..."><div class=gb style="flex:0 0 70px" onclick="loadMsgs()"></div></div>
 <div id=msgsList style="margin-top:12px">Chargement...</div>
 </div>
 <div id=tab-tarifs style="display:none">
-<div class=card><h3>💎 Gérer les Tarifs</h3><p>Tsindrio fotsiny ny bouton - TSY misy popup fotsy intsony!</p>
-<label>🎮 Jeu - Tsindrio:</label><div class=chips id=jeuChips></div>
-<label>📂 Categorie - Tsindrio:</label><div class=chips id=catChips></div>
+<div class=card><h3>Gérer les Tarifs</h3><p>Tsindrio fotsiny ny bouton - TSY misy popup fotsy intsony!</p>
+<label>Jeu - Tsindrio:</label><div class=chips id=jeuChips></div>
+<label>Categorie - Tsindrio:</label><div class=chips id=catChips></div>
 <div id=tarifEditor style="margin-top:10px"></div>
-<label>➕ Nouveau Pack (Nom)</label><input id=newPackName placeholder="Ex: 5000 + 500">
+<label>Nouveau Pack (Nom)</label><input id=newPackName placeholder="Ex: 5000 + 500">
 <label>Nouveau Pack (Prix Ar)</label><input id=newPackPrice placeholder="Ex: 250000" type=number>
-<div class=gb style="margin-top:8px" onclick="addPack()">➕ Ajouter ce Pack</div>
-<div class=bb style="margin-top:8px" onclick="saveTarifs()">💾 Sauvegarder TOUS les Tarifs</div>
+<div class=gb style="margin-top:8px" onclick="addPack()">Ajouter ce Pack</div>
+<div class=bb style="margin-top:8px" onclick="saveTarifs()">Sauvegarder TOUS les Tarifs</div>
 </div>
-<div class=card><h3>➕ Nouvelle Categorie</h3><label>Nom Categorie</label><input id=newCatName placeholder="Ex: NOUVEAU"><div class=gb style="margin-top:8px" onclick="addCat()">➕ Ajouter Categorie</div></div>
+<div class=card><h3>Nouvelle Categorie</h3><label>Nom Categorie</label><input id=newCatName placeholder="Ex: NOUVEAU"><div class=gb style="margin-top:8px" onclick="addCat()">Ajouter Categorie</div></div>
 </div>
 <div id=tab-images style="display:none">
-<div class=card><h3>🎠 Carousel / Bannière - Aperçu HOTRIN'NY CLIENT!</h3><p>Carousel ambony @ Accueil - 88% + sisiny - Miova isaky ny 3 sec!</p>
+<div class=card><h3>Carousel / Bannière - Aperçu HOTRIN'NY CLIENT!</h3><p>Carousel ambony @ Accueil - 88% + sisiny - Miova isaky ny 3 sec!</p>
 <div class=carouselWrap><div class=carouselTrack id=previewTrack></div></div>
 <div class=carouselDots id=previewDots></div>
 </div>
-<div class=card><h3>✏️ Ovay ny Carousel - Ajout / Supprimer</h3><p>Isaky ny slide: Sary + Titre + Sous-titre + Jeu</p>
+<div class=card><h3>Ovay ny Carousel - Ajout / Supprimer</h3><p>Isaky ny slide: Sary + Titre + Sous-titre + Jeu</p>
 <div id=carouselEditor style="margin-top:10px"></div>
-<div class=gb onclick="addSlide()">➕ Ajouter une Slide / Sary Vaovao</div>
-<div class=bb style="margin-top:8px" onclick="saveCarousel()">💾 Sauvegarder Carousel → Client miova hoazy!</div>
+<div class=gb onclick="addSlide()">Ajouter une Slide / Sary Vaovao</div>
+<div class=bb style="margin-top:8px" onclick="saveCarousel()">Sauvegarder Carousel → Client miova hoazy!</div>
 </div>
-<!-- 🎮 VAOVAO - CARTE JEUX POPULAIRES - AFAKA OVAINA -->
-<div class=card><h3>🎮 JEUX POPULAIRES - Aperçu HOTRIN'NY CLIENT!</h3><p>Ilay carte 2 @ Accueil - Free Fire + PUBG - Hita @ screenshot-nao!</p>
+<!-- VAOVAO - CARTE JEUX POPULAIRES - AFAKA OVAINA -->
+<div class=card><h3>JEUX POPULAIRES - Aperçu HOTRIN'NY CLIENT!</h3><p>Ilay carte 2 @ Accueil - Free Fire + PUBG - Hita @ screenshot-nao!</p>
 <div class=gameGrid>
 <div class=gameCard><div class=img><img id=gamePreviewFF src="https://i.postimg.cc/hj7DfByP/FB-IMG-17944707606484175.jpg"></div><div class=tx><b id=gameTitleFF>Free Fire</b><br><small id=gameSubFF>TOP-UP • LEVEL UP • ABONNEMENT</small></div></div>
 <div class=gameCard><div class=img><img id=gamePreviewPUBG src="https://i.postimg.cc/VvCJQMQR/FB-IMG-17944710143334718.jpg"></div><div class=tx><b id=gameTitlePUBG>PUBG Mobile</b><br><small id=gameSubPUBG>UC • PRIME • PASS • PACK</small></div></div>
 </div>
 </div>
-<div class=card><h3>✏️ Ovay ny Carte Free Fire</h3>
+<div class=card><h3>Ovay ny Carte Free Fire</h3>
 <div class=gameEdit>
 <img id=gameEditImgFF src="https://i.postimg.cc/hj7DfByP/FB-IMG-17944707606484175.jpg">
 <label>Sary Free Fire - URL</label><input id=gameImgFF value="https://i.postimg.cc/hj7DfByP/FB-IMG-17944707606484175.jpg" oninput="gameCards.ff.img=this.value;document.getElementById('gameEditImgFF').src=this.value;document.getElementById('gamePreviewFF').src=this.value">
@@ -285,7 +301,7 @@ header b{font-size:26px}
 <label>Sous-titre - Ex: TOP-UP • LEVEL UP • ABONNEMENT</label><input id=gameDescFF value="TOP-UP • LEVEL UP • ABONNEMENT" oninput="gameCards.ff.sub=this.value;document.getElementById('gameSubFF').textContent=this.value">
 </div>
 </div>
-<div class=card><h3>✏️ Ovay ny Carte PUBG Mobile</h3>
+<div class=card><h3>Ovay ny Carte PUBG Mobile</h3>
 <div class=gameEdit>
 <img id=gameEditImgPUBG src="https://i.postimg.cc/VvCJQMQR/FB-IMG-17944710143334718.jpg">
 <label>Sary PUBG - URL</label><input id=gameImgPUBG value="https://i.postimg.cc/VvCJQMQR/FB-IMG-17944710143334718.jpg" oninput="gameCards.pubg.img=this.value;document.getElementById('gameEditImgPUBG').src=this.value;document.getElementById('gamePreviewPUBG').src=this.value">
@@ -293,43 +309,42 @@ header b{font-size:26px}
 <label>Sous-titre - Ex: UC • PRIME • PASS • PACK</label><input id=gameDescPUBG value="UC • PRIME • PASS • PACK" oninput="gameCards.pubg.sub=this.value;document.getElementById('gameSubPUBG').textContent=this.value">
 </div>
 </div>
-<div class=bb onclick="saveGameCards()">💾 Sauvegarder Cartes Jeux → Client miova hoazy!</div>
-<div class=card style="margin-top:12px"><h3>🖼️ Logo / Yas / Orange / Support</h3>
+<div class=bb onclick="saveGameCards()">Sauvegarder Cartes Jeux → Client miova hoazy!</div>
+<div class=card style="margin-top:12px"><h3>Logo / Yas / Orange / Support</h3>
 <label>Logo MG STORE</label><input id=img_logo value="https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg" oninput="document.getElementById('p_logo').src=this.value"><img id=p_logo class=prevContain src="https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg">
 <label>Yas / MVOLA</label><input id=img_yas value="https://i.postimg.cc/P5gpy2gH/FB-IMG-17944664593454604.jpg" oninput="document.getElementById('p_yas').src=this.value"><img id=p_yas class=prevContain src="https://i.postimg.cc/P5gpy2gH/FB-IMG-17944664593454604.jpg">
 <label>Orange Money</label><input id=img_orange value="https://i.postimg.cc/sD1MRkyD/FB-IMG-17944664844108804.jpg" oninput="document.getElementById('p_orange').src=this.value"><img id=p_orange class=prevContain src="https://i.postimg.cc/sD1MRkyD/FB-IMG-17944664844108804.jpg">
 <label>Sary Support</label><input id=img_support value="https://i.postimg.cc/hj7DfByP/FB-IMG-17944707606484175.jpg" oninput="document.getElementById('p_support').src=this.value"><img id=p_support class=prev src="https://i.postimg.cc/hj7DfByP/FB-IMG-17944707606484175.jpg">
-<label>🖼️ Grande bannière page Free Fire (sary lehibe eo ambonin'ny pack)</label><input id=img_banff placeholder="https://..." oninput="document.getElementById('p_banff').src=this.value"><img id=p_banff class=prev src="">
-<label>🖼️ Grande bannière page PUBG Mobile</label><input id=img_banpubg placeholder="https://..." oninput="document.getElementById('p_banpubg').src=this.value"><img id=p_banpubg class=prev src="">
-<div class=bb style="margin-top:10px" onclick="saveImages()">💾 Sauvegarder Logo / Yas / Orange / Support / Bannières</div>
+<label>Grande bannière page Free Fire (sary lehibe eo ambonin'ny pack)</label><input id=img_banff placeholder="https://..." oninput="document.getElementById('p_banff').src=this.value"><img id=p_banff class=prev src="">
+<label>Grande bannière page PUBG Mobile</label><input id=img_banpubg placeholder="https://..." oninput="document.getElementById('p_banpubg').src=this.value"><img id=p_banpubg class=prev src="">
+<div class=bb style="margin-top:10px" onclick="saveImages()">Sauvegarder Logo / Yas / Orange / Support / Bannières</div>
 </div>
 </div>
 <div id=tab-wallet style="display:none">
-<div class=gb onclick="loadWallet()">🔄 Actualiser</div>
-<h3 style="margin:16px 0 8px;font-size:15px">⏳ Demandes en attente</h3><div id=walPend>Chargement...</div>
-<h3 style="margin:16px 0 8px;font-size:15px">📜 Historique</h3><div id=walHist></div>
+<div class=gb onclick="loadWallet()">Actualiser</div>
+<h3 style="margin:16px 0 8px;font-size:15px">Demandes en attente</h3><div id=walPend>Chargement...</div>
+<h3 style="margin:16px 0 8px;font-size:15px">Historique</h3><div id=walHist></div>
 </div>
 <div id=tab-installs style="display:none">
-<div class=flex><input id=searchIns placeholder="🔍 Nom / Email / Modèle..." oninput="renderInstalls()"><div class=gb style="flex:0 0 70px" onclick="loadInstalls()">🔄</div></div>
+<div class=flex><input id=searchIns placeholder="Nom / Email / Modèle..." oninput="renderInstalls()"><div class=gb style="flex:0 0 70px" onclick="loadInstalls()"></div></div>
 <div id=insSum style="margin-top:12px"></div>
 <div id=insList style="margin-top:12px">Chargement...</div>
 </div>
 <div id=tab-notifs style="display:none">
-<div class=ord><b>📣 Envoyer une notification à tous les clients</b>
+<div class=ord><b>Envoyer une notification à tous les clients</b>
 <input id=nfT placeholder="Titre (ex: Promotion Freefire)" style="margin-top:8px;width:100%">
 <textarea id=nfB placeholder="Message" rows=3 style="margin-top:8px;width:100%"></textarea>
-<div id=nfYb style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><div class="pill on" onclick="nfPick(this,'promo')">⭐ Promo</div><div class="pill" onclick="nfPick(this,'info')">🔔 Info</div><div class="pill" onclick="nfPick(this,'support')">💬 Support</div></div>
+<div id=nfYb style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><div class="pill on" onclick="nfPick(this,'promo')">Promo</div><div class="pill" onclick="nfPick(this,'info')">Info</div><div class="pill" onclick="nfPick(this,'support')">Support</div></div>
 <div class=gb style="margin-top:10px" onclick="sendNotif()">Envoyer</div></div>
 <div id=nfL style="margin-top:12px">Chargement...</div>
 </div>
 <div id=tab-clients style="display:none">
-<div class=flex><input id=searchCli placeholder="🔍 Nom / Email / Tel..." oninput="renderClients()"><div class=gb style="flex:0 0 70px" onclick="loadClients()">🔄</div></div>
+<div class=flex><input id=searchCli placeholder="Nom / Email / Tel..." oninput="renderClients()"><div class=gb style="flex:0 0 70px" onclick="loadClients()"></div></div>
 <div id=cliSum class=cls style="margin-top:12px"></div>
 <div id=cliList style="margin-top:12px">Chargement...</div>
 </div>
 <div id=tab-stats style="display:none">
-<div class=card><h3>📊 Statistiques</h3><div id=statsBox>Chargement...</div><div class=gb style="margin-top:10px" onclick="loadStats()">🔄 Actualiser</div></div>
-<div class=card><h3>⚙️ Actions</h3><div class=flex><div class=gb onclick="window.open('index.html','_blank')">👁️ Voir Client</div><div class=yb onclick="location.reload()">🔄 Refresh Admin</div></div></div>
+<div class=card><h3>Statistiques</h3><div id=statsBox>Chargement...</div><div class=gb style="margin-top:10px" onclick="loadStats()">Actualiser</div></div>
 </div>
 </div>
 <div id=toast></div>
@@ -350,8 +365,8 @@ var soundOn=true, alertTimer=null, titleTimer=null, knownOrders={}, firstLoadOrd
 var modalAction=null, modalKey=null;
 var tarifJeuSel='Free Fire', tarifCatSel='TOP-UP';
 var carouselData=[
-{img:'https://i.postimg.cc/hj7DfByP/FB-IMG-17944707606484175.jpg',title:'🔥 FREE FIRE - STORM',sub:'TWO WORLDS, ONE ARENA - TOP-UP',jeu:'Free Fire'},
-{img:'https://i.postimg.cc/VvCJQMQR/FB-IMG-17944710143334718.jpg',title:'🎯 PUBG MOBILE',sub:'UC • PRIME • PASS - TOP-UP',jeu:'PUBG Mobile'}
+{img:'https://i.postimg.cc/hj7DfByP/FB-IMG-17944707606484175.jpg',title:'FREE FIRE - STORM',sub:'TWO WORLDS, ONE ARENA - TOP-UP',jeu:'Free Fire'},
+{img:'https://i.postimg.cc/VvCJQMQR/FB-IMG-17944710143334718.jpg',title:'PUBG MOBILE',sub:'UC • PRIME • PASS - TOP-UP',jeu:'PUBG Mobile'}
 ];
 var gameCards={
 ff:{img:'https://i.postimg.cc/hj7DfByP/FB-IMG-17944707606484175.jpg',title:'Free Fire',sub:'TOP-UP • LEVEL UP • ABONNEMENT'},
@@ -383,22 +398,22 @@ if(act==='walNo')doWalSet(k,'refus');
 if(act==='cancelOrder')doCancelOrder(k,val||'Paiement non reçu / Reference incorrecte');
 if(act==='validateOrder')doValidateOrder(k);
 }
-function askDeleteOrder(k,o){openModal('🗑️','Supprimer cette commande ?','Cette action est définitive.','<b>'+o.jeu+' - '+o.pack+'</b><br>Joueur: <b>'+(o.pseudo||'')+' ('+(o.id||'')+')</b><br>Prix: <b>'+o.pr.toLocaleString()+' Ar</b> - Ref: <b>'+o.r+'</b>','🗑️ Oui, Supprimer','btnDanger','', 'deleteOrder',k);}
-function askDeleteAllOrders(){openModal('🗑️','Supprimer TOUTES les commandes ?','⚠️ Toutes les commandes seront effacées !','','🗑️ Oui, Tout Effacer','btnDanger','', 'deleteAllOrders','all');}
-function askDeleteMsg(k,m){openModal('🗑️','Supprimer ce message ?','Le message sera supprimé.','<b>'+(m.pseudo||'Client')+'</b> - '+m.tel+'<br>'+m.message,'🗑️ Oui, Supprimer','btnDanger','', 'deleteMsg',k);}
-function askCancelOrder(k,o){openModal('❌','Annuler cette commande ?','Le client verra que sa commande est annulée. Ecrivez la raison :','<b>'+o.jeu+' - '+o.pack+'</b><br>Joueur: <b>'+(o.pseudo||'')+'</b> - Ref: <b>'+o.r+'</b>','❌ Oui, Annuler','btnDanger',true,'cancelOrder',k);}
-function askValidateOrder(k,o){openModal('✅','Valider cette commande ?','Le client verra que sa commande est validée.','<b>'+o.jeu+' - '+o.pack+'</b><br>Joueur: <b>'+(o.pseudo||'')+' ('+(o.id||'')+')</b><br>Prix: <b>'+o.pr.toLocaleString()+' Ar</b> - Ref: <b>'+o.r+'</b>','✅ Oui, Valider','btnOk','', 'validateOrder',k);}
-function doDeleteOrder(k){fetch(DB+'/commandes/'+k+'.json',{method:'DELETE'}).then(()=>{toast('🗑️ Commande supprimée');loadOrders()})}
-function doDeleteAllOrders(){fetch(DB+'/commandes.json',{method:'DELETE'}).then(()=>{toast('🗑️ Toutes les commandes supprimées');loadOrders()})}
-function doDeleteMsg(k){fetch(DB+'/messages/'+k+'.json',{method:'DELETE'}).then(()=>{toast('🗑️ Message supprimé');loadMsgs()})}
+function askDeleteOrder(k,o){openModal('','Supprimer cette commande ?','Cette action est définitive.','<b>'+o.jeu+' - '+o.pack+'</b><br>Joueur: <b>'+(o.pseudo||'')+' ('+(o.id||'')+')</b><br>Prix: <b>'+o.pr.toLocaleString()+' Ar</b> - Ref: <b>'+o.r+'</b>','Oui, Supprimer','btnDanger','', 'deleteOrder',k);}
+function askDeleteAllOrders(){openModal('','Supprimer TOUTES les commandes ?','Toutes les commandes seront effacées !','','Oui, Tout Effacer','btnDanger','', 'deleteAllOrders','all');}
+function askDeleteMsg(k,m){openModal('','Supprimer ce message ?','Le message sera supprimé.','<b>'+(m.pseudo||'Client')+'</b> - '+m.tel+'<br>'+m.message,'Oui, Supprimer','btnDanger','', 'deleteMsg',k);}
+function askCancelOrder(k,o){openModal('','Annuler cette commande ?','Le client verra que sa commande est annulée. Ecrivez la raison :','<b>'+o.jeu+' - '+o.pack+'</b><br>Joueur: <b>'+(o.pseudo||'')+'</b> - Ref: <b>'+o.r+'</b>','Oui, Annuler','btnDanger',true,'cancelOrder',k);}
+function askValidateOrder(k,o){openModal('','Valider cette commande ?','Le client verra que sa commande est validée.','<b>'+o.jeu+' - '+o.pack+'</b><br>Joueur: <b>'+(o.pseudo||'')+' ('+(o.id||'')+')</b><br>Prix: <b>'+o.pr.toLocaleString()+' Ar</b> - Ref: <b>'+o.r+'</b>','Oui, Valider','btnOk','', 'validateOrder',k);}
+function doDeleteOrder(k){fetch(DB+'/commandes/'+k+'.json',{method:'DELETE'}).then(()=>{toast('Commande supprimée');loadOrders()})}
+function doDeleteAllOrders(){fetch(DB+'/commandes.json',{method:'DELETE'}).then(()=>{toast('Toutes les commandes supprimées');loadOrders()})}
+function doDeleteMsg(k){fetch(DB+'/messages/'+k+'.json',{method:'DELETE'}).then(()=>{toast('Message supprimé');loadMsgs()})}
 function doCancelOrder(k,raison){var ord=null;var patch={annule:true,doneAt:Date.now(),annuleRaison:raison,done:false};
 fetch(DB+'/commandes/'+k+'.json').then(r=>r.json()).then(o=>{
 if(o&&o.meth==='SOLDE'&&o.uid&&!o.refunded){patch.refunded=true;
 return fetch(DB+'/wallet_tx.json',{method:'POST',body:JSON.stringify({type:'remb',amt:Number(o.pr)||0,meth:'SOLDE',ref:o.r||'',uid:o.uid,nom:o.pseudo||'',status:'ok',ts:Date.now(),d:new Date().toLocaleString()})}).then(x=>{if(!x.ok)throw 0})}})
-.then(()=>fetch(DB+'/commandes/'+k+'.json',{method:'PATCH',body:JSON.stringify(patch)})).then(()=>{notifyUser(ord,'cancel',raison);toast(patch.refunded?'❌ Commande annulée - solde remboursé':'❌ Commande annulée');loadOrders()}).catch(()=>toast('Erreur de connexion',true))}
-function doValidateOrder(k){fetch(DB+'/commandes/'+k+'.json').then(r=>r.json()).catch(()=>null).then(o=>fetch(DB+'/commandes/'+k+'.json',{method:'PATCH',body:JSON.stringify({done:true,annule:false,doneAt:Date.now()})}).then(()=>{notifyUser(o,'done');toast('✅ Commande terminée!');loadOrders()}))}
+.then(()=>fetch(DB+'/commandes/'+k+'.json',{method:'PATCH',body:JSON.stringify(patch)})).then(()=>{notifyUser(ord,'cancel',raison);toast(patch.refunded?'Commande annulée - solde remboursé':'Commande annulée');loadOrders()}).catch(()=>toast('Erreur de connexion',true))}
+function doValidateOrder(k){fetch(DB+'/commandes/'+k+'.json').then(r=>r.json()).catch(()=>null).then(o=>fetch(DB+'/commandes/'+k+'.json',{method:'PATCH',body:JSON.stringify({done:true,annule:false,doneAt:Date.now()})}).then(()=>{notifyUser(o,'done');toast('Commande terminée!');loadOrders()}))}
 function notifyUser(o,type,raison){try{if(!o||!o.uid)return;var uid=String(o.uid).replace(/[.#$\[\]\/]/g,'_'),nom=(o.jeu||'')+' — '+(o.pack||'');
-var n=type=='done'?{title:'Commande terminée ✅',body:nom+' : votre commande a été traitée. Merci !',type:'done'}:{title:'Commande annulée ❌',body:nom+' : '+(raison||'contactez le support'),type:'cancel'};
+var n=type=='done'?{title:'Commande terminée ',body:nom+' : votre commande a été traitée. Merci !',type:'done'}:{title:'Commande annulée ',body:nom+' : '+(raison||'contactez le support'),type:'cancel'};
 n.ts=Date.now();fetch(DB+'/unotifs/'+encodeURIComponent(uid)+'.json',{method:'POST',body:JSON.stringify(n)}).catch(function(){})}catch(e){}}
 function toggleEye(){var i=document.getElementById('passInput');i.type=i.type==='password'?'text':'password';}
 function resetLogin(){try{sessionStorage.removeItem('mg_admin_ok');localStorage.removeItem('mg_admin_ok');localStorage.removeItem('mg_adm_rt');}catch(e){}location.reload();}
@@ -407,29 +422,29 @@ function checkPass(){var em=document.getElementById('emailInput').value.trim(),v
 function logout(){try{sessionStorage.removeItem('mg_admin_ok');localStorage.removeItem('mg_admin_ok');localStorage.removeItem('mg_adm_rt');}catch(e){}AUTH={idt:'',rt:'',exp:0};location.reload();}
 try{try{localStorage.removeItem('mg_admin_ok');sessionStorage.removeItem('mg_admin_ok')}catch(e){}var rt='';try{rt=localStorage.getItem('mg_adm_rt')||''}catch(e){}if(rt){AUTH.rt=rt;authRefresh().then(function(){openAdmin()}).catch(function(){AUTH.rt='';try{localStorage.removeItem('mg_adm_rt')}catch(e){}})}}catch(e){}
 function askNotif(){try{if('Notification' in window && Notification.permission==='default'){Notification.requestPermission();}}catch(e){}}
-function toggleSound(){soundOn=!soundOn;var b=document.getElementById('soundBtn');b.textContent=soundOn?'🔔 Son: ON':'🔕 Son: OFF';b.classList.toggle('on',soundOn);if(soundOn)testAlert();}
+function toggleSound(){soundOn=!soundOn;var b=document.getElementById('soundBtn');b.textContent=soundOn?'Son: ON':'Son: OFF';b.classList.toggle('on',soundOn);if(soundOn)testAlert();}
 function playBeep(freq,dur,delay){try{var ctx=new (window.AudioContext||window.webkitAudioContext)();var o=ctx.createOscillator();var g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=freq||880;o.type='sine';g.gain.setValueAtTime(0.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.5,ctx.currentTime+0.02);g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+dur);o.start(ctx.currentTime+delay);o.stop(ctx.currentTime+dur+delay);}catch(e){}}
 function playAlertSound(){if(!soundOn)return;for(var i=0;i<3;i++){playBeep(880,0.35,i*0.45);playBeep(1100,0.35,i*0.45+0.12);}if(alertTimer)clearInterval(alertTimer);var c=0;alertTimer=setInterval(function(){playBeep(880,0.35,0);playBeep(1100,0.35,0.12);c++;if(c>=4){clearInterval(alertTimer);alertTimer=null;}},2500);}
 function stopAlert(){try{if(mgAud){mgAud.pause();mgAud.currentTime=0}}catch(e){}if(alertTimer)clearInterval(alertTimer);alertTimer=null;if(titleTimer)clearInterval(titleTimer);titleTimer=null;document.title='MG STORE - ADMIN';try{if(navigator.vibrate)navigator.vibrate(0)}catch(e){}}
 function vibrateAlert(){try{if(navigator.vibrate)navigator.vibrate([300,100,300,100,300,100,500]);}catch(e){}}
-function flashTitle(){var orig='MG STORE - ADMIN';var on=false;if(titleTimer)clearInterval(titleTimer);titleTimer=setInterval(function(){on=!on;document.title=on?'🔔 NOUVELLE COMMANDE ! 🔔':orig;},800);setTimeout(function(){if(titleTimer)clearInterval(titleTimer);document.title=orig;},15000);}
+function flashTitle(){var orig='MG STORE - ADMIN';var on=false;if(titleTimer)clearInterval(titleTimer);titleTimer=setInterval(function(){on=!on;document.title=on?'NOUVELLE COMMANDE ! ':orig;},800);setTimeout(function(){if(titleTimer)clearInterval(titleTimer);document.title=orig;},15000);}
 function showNotif(title,body){try{if('Notification' in window && Notification.permission==='granted'){new Notification(title,{body:body,icon:'https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg'});}}catch(e){}}
-function triggerNewOrderAlert(order){if(!soundOn)return;playAlertSound();vibrateAlert();flashTitle();var bar=document.getElementById('newOrderBar');bar.style.display='block';bar.textContent='🔔 NOUVELLE COMMANDE ! '+(order?order.jeu+' - '+order.pack+' - '+order.pr.toLocaleString()+' Ar - '+order.pseudo:'')+' → Cliquez pour voir';showNotif('🔔 NOUVELLE COMMANDE MG STORE!',(order?order.jeu+' - '+order.pack+' - '+order.pseudo+' ('+order.id+') - '+order.pr.toLocaleString()+' Ar - Ref: '+order.r:'Nouvelle commande reçue !'));toast('🔔 NOUVELLE COMMANDE ! '+(order?order.jeu+' - '+order.pack:''),'ok');}
-function triggerNewMsgAlert(m){if(!soundOn)return;mgRing(function(){playBeep(660,0.3,0)});vibrateAlert();showNotif('💬 Nouveau Message MG STORE!',(m?m.pseudo+' - '+m.message:''));}
-function testAlert(){playAlertSound();vibrateAlert();flashTitle();showNotif('🔔 Test MG STORE','Sonnerie + Vibration + Notification - Miasa tsara !');toast('🔔 Test - Sonnerie + Vibration !','ok');}
+function triggerNewOrderAlert(order){if(!soundOn)return;playAlertSound();vibrateAlert();flashTitle();var bar=document.getElementById('newOrderBar');bar.style.display='block';bar.textContent='NOUVELLE COMMANDE ! '+(order?order.jeu+' - '+order.pack+' - '+order.pr.toLocaleString()+' Ar - '+order.pseudo:'')+' → Cliquez pour voir';showNotif('NOUVELLE COMMANDE MG STORE!',(order?order.jeu+' - '+order.pack+' - '+order.pseudo+' ('+order.id+') - '+order.pr.toLocaleString()+' Ar - Ref: '+order.r:'Nouvelle commande reçue !'));toast('NOUVELLE COMMANDE ! '+(order?order.jeu+' - '+order.pack:''),'ok');}
+function triggerNewMsgAlert(m){if(!soundOn)return;mgRing(function(){playBeep(660,0.3,0)});vibrateAlert();showNotif('Nouveau Message MG STORE!',(m?m.pseudo+' - '+m.message:''));}
+function testAlert(){playAlertSound();vibrateAlert();flashTitle();showNotif('Test MG STORE','Sonnerie + Vibration + Notification - Miasa tsara !');toast('Test - Sonnerie + Vibration !','ok');}
 var DATA={'Free Fire':{'TOP-UP':[['100 + 10',4900],['210 + 21',9800],['310 + 31',14700],['420 + 42',21500],['530 + 53',25500],['630 + 63',30000],['740 + 74',35000],['840 + 84',40000],['1080 + 108',48000],['1290 + 129',50000],['1500 + 150',66000],['2200 + 220',94000],['2730 + 273',119000],['3810 + 381',165000],['4930 + 493',210000],['5480 + 548',230000],['9220 + 922',386000],['22000 + 2200',890000],['92400 + 9240',3622000]],'LEVEL UP':[['Level Up Niv 6 - 120',3500],['Level Up Niv 10 - 200',4500],['Level Up Niv 15 - 200',4500],['Level Up Niv 20 - 200',4500],['Level Up Niv 25 - 200',4500],['Level Up Niv 30 - 350',6500],['Total Level Up - 1270',28000]],'ABONNEMENT':[['WEEKLY',11500],['WEEKLY (Par compte)',10500],['MONTHLY',50000],['MONTHLY (Par compte)',43000]],'BOOYAH PASS':[['Gifte BOOYAH PASS',7000]],'LARGAGE':[['Largage 0,99$',6500],['Largage 1,99$',12000]]},'PUBG Mobile':{'STANDARD UC':[['30 UC',3000],['60 UC',5000],['180 UC',14000],['240 UC',18000],['325 UC',21500],['445 UC',31500],['505 UC',35000],['660 UC',45000],['840 UC',55000],['1320 UC',85000],['1800 UC',110000],['40500 UC',2070000]],'PRIME':[['Prime (1 Month)',5000],['Prime (3 Month)',15000],['Prime (6 Month)',28500],['Prime Plus (1 Month)',45000],['Prime (12 Month)',55000],['Prime Plus (3 Month)',125000],['Prime Plus (6 Month)',250000],['Prime Plus (12 Month)',530000]],'PASS':[['Elite Pass Lv 1-50',28500],['Elite Pass Lv 1-100',55500],['Elite Pass Plus Lv 1-100',130000]],'PACK':[['First Purchase Pack',5000],['Weekly Deal Pack 1',5100],['Upgradable Firearm',15000],['Weekly Mythic Emblem',18000],['Mythic Emblem Pack',23800]]}};
   var ADMIN_CAR=[];
 function renderAdminCar(){
   var d=document.getElementById('listCarousel'); if(!d) return;
   d.innerHTML=ADMIN_CAR.map(function(c,i){
-    return '<div style="display:flex;gap:8px;align-items:center;border:1px solid #eee;padding:6px;border-radius:8px;margin:4px 0"><img src="'+c.img+'" style="width:60px;height:40px;object-fit:cover;border-radius:6px"><div style="flex:1;font-size:12px"><b>'+c.t+'</b><br>'+c.s+'</div><button onclick="delCar('+i+')" style="background:#EF4444;color:#fff;border:0;padding:6px 10px;border-radius:6px">🗑️</button></div>'
+    return '<div style="display:flex;gap:8px;align-items:center;border:1px solid #eee;padding:6px;border-radius:8px;margin:4px 0"><img src="'+c.img+'" style="width:60px;height:40px;object-fit:cover;border-radius:6px"><div style="flex:1;font-size:12px"><b>'+c.t+'</b><br>'+c.s+'</div><button onclick="delCar('+i+')" style="background:#EF4444;color:#fff;border:0;padding:6px 10px;border-radius:6px"></button></div>'
   }).join('') || '<small style="color:#888">Tsy misy carousel - Ajouteo</small>';
 }
 function addCarousel(){
   var img=document.getElementById('cImg').value.trim();
   if(!img) return alert('Asio lien sary!');
   ADMIN_CAR.push({img:img,t:document.getElementById('cTitre').value||'MG STORE',s:document.getElementById('cSous').value||'TOP-UP',game:document.getElementById('cJeu').value});
-  fetch(DB+'/carousel.json',{method:'PUT',body:JSON.stringify(ADMIN_CAR)}).then(function(){ renderAdminCar(); document.getElementById('cImg').value=''; alert('✅ Carousel ajouté!'); });
+  fetch(DB+'/carousel.json',{method:'PUT',body:JSON.stringify(ADMIN_CAR)}).then(function(){ renderAdminCar(); document.getElementById('cImg').value=''; alert('Carousel ajouté!'); });
 }
 function delCar(i){ ADMIN_CAR.splice(i,1); fetch(DB+'/carousel.json',{method:'PUT',body:JSON.stringify(ADMIN_CAR)}).then(renderAdminCar); }
 function saveImgJeux(){
@@ -437,7 +452,7 @@ function saveImgJeux(){
   var ff=document.getElementById('imgFF').value.trim();
   var pb=document.getElementById('imgPUBG').value.trim();
   if(ff) o['Free Fire']=ff; if(pb) o['PUBG Mobile']=pb;
-  fetch(DB+'/imagesJeux.json',{method:'PATCH',body:JSON.stringify(o)}).then(function(){ alert('✅ Carte 2 sauvegardé!'); });
+  fetch(DB+'/imagesJeux.json',{method:'PATCH',body:JSON.stringify(o)}).then(function(){ alert('Carte 2 sauvegardé!'); });
 }
 fetch(DB+'/carousel.json').then(function(r){return r.json()}).then(function(v){ if(v) ADMIN_CAR=v; renderAdminCar(); });
 function toast(m,e){var t=document.getElementById('toast');t.textContent=m;t.className=e?'err':'';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500)}
@@ -446,7 +461,7 @@ function norm(s){return (s||'').toString().toUpperCase().replace(/[^A-Z0-9]/g,''
 function renderTarifChips(){
 var jc=document.getElementById('jeuChips');if(!jc)return;jc.innerHTML='';
 ['Free Fire','PUBG Mobile'].forEach(function(j){
-var d=document.createElement('div');d.className='chip'+(j===tarifJeuSel?' on':'');d.textContent=(j==='Free Fire'?'🔥 ':'🎯 ')+j;
+var d=document.createElement('div');d.className='chip'+(j===tarifJeuSel?' on':'');d.textContent=(j==='Free Fire'?'':'')+j;
 d.onclick=function(){collectTarifEditor();tarifJeuSel=j;tarifCatSel=Object.keys(DATA[j])[0];renderTarifChips();};
 jc.appendChild(d);
 });
@@ -460,10 +475,10 @@ renderTarifEditor();
 }
 var SOLD={};function soKey(j,c,n){return (j+'|'+c+'|'+n).replace(/[.#$\[\]\/]/g,'_')}
 function loadSoldAdmin(){fetch(DB+'/soldout.json').then(r=>r.json()).then(v=>{SOLD=v||{};renderTarifEditor()}).catch(()=>{})}
-function togSold(i){collectTarifEditor();var p=(DATA[tarifJeuSel][tarifCatSel]||[])[i];if(!p)return;var k=soKey(tarifJeuSel,tarifCatSel,p[0]);if(SOLD[k])delete SOLD[k];else SOLD[k]=1;renderTarifEditor();fetch(DB+'/soldout.json',{method:'PUT',body:JSON.stringify(SOLD)}).then(function(r){if(!r.ok)throw 0;toast(SOLD[k]?'⛔ '+p[0]+' : ÉPUISÉ (client tsy afaka mividy)':'✅ '+p[0]+' : disponible indray')}).catch(function(){toast('Erreur de connexion',true)})}
+function togSold(i){collectTarifEditor();var p=(DATA[tarifJeuSel][tarifCatSel]||[])[i];if(!p)return;var k=soKey(tarifJeuSel,tarifCatSel,p[0]);if(SOLD[k])delete SOLD[k];else SOLD[k]=1;renderTarifEditor();fetch(DB+'/soldout.json',{method:'PUT',body:JSON.stringify(SOLD)}).then(function(r){if(!r.ok)throw 0;toast(SOLD[k]?''+p[0]+' : ÉPUISÉ (client tsy afaka mividy)':''+p[0]+' : disponible indray')}).catch(function(){toast('Erreur de connexion',true)})}
 function renderTarifEditor(){
 var h='';(DATA[tarifJeuSel][tarifCatSel]||[]).forEach((p,i)=>{
-h+='<div class=flex style="margin-bottom:6px"><input value="'+p[0].replace(/"/g,'')+'" id="pn_'+i+'" placeholder="Nom"><input type=number value="'+p[1]+'" id="pp_'+i+'" placeholder="Prix" style="flex:0 0 110px"><div class=bb style="flex:0 0 78px;'+(SOLD[soKey(tarifJeuSel,tarifCatSel,p[0])]?'background:#64748b':'')+'" onclick="togSold('+i+')">'+(SOLD[soKey(tarifJeuSel,tarifCatSel,p[0])]?'⛔ Épuisé':'✅ Dispo')+'</div><div class=bb style="flex:0 0 40px" onclick="delPack('+i+')">✕</div></div>';
+h+='<div class=flex style="margin-bottom:6px"><input value="'+p[0].replace(/"/g,'')+'" id="pn_'+i+'" placeholder="Nom"><input type=number value="'+p[1]+'" id="pp_'+i+'" placeholder="Prix" style="flex:0 0 110px"><div class=bb style="flex:0 0 78px;'+(SOLD[soKey(tarifJeuSel,tarifCatSel,p[0])]?'background:#64748b':'')+'" onclick="togSold('+i+')">'+(SOLD[soKey(tarifJeuSel,tarifCatSel,p[0])]?'Épuisé':'Dispo')+'</div><div class=bb style="flex:0 0 40px" onclick="delPack('+i+')">✕</div></div>';
 });
 var ed=document.getElementById('tarifEditor');if(ed){ed.innerHTML=h;ed.dataset.jeu=tarifJeuSel;ed.dataset.cat=tarifCatSel;}
 }
@@ -471,19 +486,19 @@ function collectTarifEditor(){var ed=document.getElementById('tarifEditor');if(!
 function delPack(i){collectTarifEditor();DATA[tarifJeuSel][tarifCatSel].splice(i,1);renderTarifChips();saveTarifs(true)}
 function addPack(){var n=document.getElementById('newPackName').value.trim();var pr=parseInt(document.getElementById('newPackPrice').value)||0;if(!n||!pr){toast('Nom + Prix requis!',true);return}collectTarifEditor();DATA[tarifJeuSel][tarifCatSel].push([n,pr]);document.getElementById('newPackName').value='';document.getElementById('newPackPrice').value='';renderTarifChips();saveTarifs(true)}
 function addCat(){var n=document.getElementById('newCatName').value.trim().toUpperCase();if(!n){toast('Nom categorie!',true);return}if(DATA[tarifJeuSel][n]){toast('Deja existant!',true);return}DATA[tarifJeuSel][n]=[];document.getElementById('newCatName').value='';tarifCatSel=n;renderTarifChips();saveTarifs(true)}
-function saveTarifs(silent){collectTarifEditor();fetch(DB+'/tarifs.json',{method:'PUT',body:JSON.stringify(DATA)}).then(()=>{if(!silent)toast('✅ Tarifs sauvegardés! Client miova hoazy!')})}
+function saveTarifs(silent){collectTarifEditor();fetch(DB+'/tarifs.json',{method:'PUT',body:JSON.stringify(DATA)}).then(()=>{if(!silent)toast('Tarifs sauvegardés! Client miova hoazy!')})}
 function renderCarousel(){
 var ed=document.getElementById('carouselEditor');if(!ed)return;
 var h='';
 carouselData.forEach(function(s,i){
-h+='<div class=slideCard><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>🎠 Slide '+(i+1)+' - '+(s.jeu||'')+'</b><div style="display:flex;gap:6px"><div class=yb style="padding:8px 10px;font-size:11px" onclick="moveSlide('+i+',-1)">⬆️</div><div class=yb style="padding:8px 10px;font-size:11px" onclick="moveSlide('+i+',1)">⬇️</div><div class=bb style="padding:8px 10px;font-size:11px" onclick="delSlide('+i+')">🗑️</div></div></div>';
+h+='<div class=slideCard><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>Slide '+(i+1)+' - '+(s.jeu||'')+'</b><div style="display:flex;gap:6px"><div class=yb style="padding:8px 10px;font-size:11px" onclick="moveSlide('+i+',-1)"></div><div class=yb style="padding:8px 10px;font-size:11px" onclick="moveSlide('+i+',1)"></div><div class=bb style="padding:8px 10px;font-size:11px" onclick="delSlide('+i+')"></div></div></div>';
 h+='<img src="'+s.img+'" onerror="this.src=\'https://i.postimg.cc/hj7DfByP/FB-IMG-17944707606484175.jpg\'">';
 h+='<label>Sary URL</label><input value="'+s.img+'" oninput="carouselData['+i+'].img=this.value;renderPreview();this.parentElement.querySelector(\'img\').src=this.value">';
 h+='<label>Titre</label><input value="'+(s.title||'')+'" oninput="carouselData['+i+'].title=this.value;renderPreview()">';
 h+='<label>Sous-titre</label><input value="'+(s.sub||'')+'" oninput="carouselData['+i+'].sub=this.value;renderPreview()">';
 h+='<label>Jeu - Raha tsindrina:</label><div class=chips>';
-h+='<div class="chip'+(s.jeu==='Free Fire'?' on':'')+'" onclick="carouselData['+i+'].jeu=\'Free Fire\';renderCarousel();renderPreview();">🔥 Free Fire</div>';
-h+='<div class="chip'+(s.jeu==='PUBG Mobile'?' on':'')+'" onclick="carouselData['+i+'].jeu=\'PUBG Mobile\';renderCarousel();renderPreview();">🎯 PUBG Mobile</div>';
+h+='<div class="chip'+(s.jeu==='Free Fire'?' on':'')+'" onclick="carouselData['+i+'].jeu=\'Free Fire\';renderCarousel();renderPreview();">Free Fire</div>';
+h+='<div class="chip'+(s.jeu==='PUBG Mobile'?' on':'')+'" onclick="carouselData['+i+'].jeu=\'PUBG Mobile\';renderCarousel();renderPreview();">PUBG Mobile</div>';
 h+='<div class="chip'+(!s.jeu||s.jeu==='Aucun'?' on':'')+'" onclick="carouselData['+i+'].jeu=\'Aucun\';renderCarousel();renderPreview();">Aucun</div>';
 h+='</div></div>';
 });
@@ -504,15 +519,15 @@ var w=track.children[0].offsetWidth+10;track.style.transform='translateX('+(-pre
 var dots=document.getElementById('previewDots');if(dots){Array.from(dots.children).forEach(function(d,i){d.classList.toggle('on',i===previewIdx)});}
 }
 setInterval(function(){if(carouselData.length>1){previewIdx=(previewIdx+1)%carouselData.length;updatePreview();}},3000);
-function addSlide(){carouselData.push({img:'https://i.postimg.cc/hj7DfByP/FB-IMG-17944707606484175.jpg',title:'🔥 NOUVEAU - TITRE',sub:'Sous-titre...',jeu:'Free Fire'});renderCarousel();toast('➕ Slide ajoutée! Ovay ny sary + titre!');}
+function addSlide(){carouselData.push({img:'https://i.postimg.cc/hj7DfByP/FB-IMG-17944707606484175.jpg',title:'NOUVEAU - TITRE',sub:'Sous-titre...',jeu:'Free Fire'});renderCarousel();toast('Slide ajoutée! Ovay ny sary + titre!');}
 function delSlide(i){if(carouselData.length<=1){toast('Il faut au moins 1 slide!',true);return}carouselData.splice(i,1);if(previewIdx>=carouselData.length)previewIdx=0;renderCarousel();}
 function moveSlide(i,dir){var j=i+dir;if(j<0||j>=carouselData.length)return;var t=carouselData[i];carouselData[i]=carouselData[j];carouselData[j]=t;renderCarousel();}
 function saveCarousel(){
 /* Carousel ihany no voasoratra eto: tsy mikasika ny sary Carte Jeux Populaires intsony */
-fetch(DB+'/carousel.json',{method:'PUT',body:JSON.stringify(carouselData)}).then(r=>{if(!r.ok)throw 0;toast('✅ Carousel sauvegardé! Carte jeux tsy miova.')}).catch(()=>toast('Erreur!',true));
+fetch(DB+'/carousel.json',{method:'PUT',body:JSON.stringify(carouselData)}).then(r=>{if(!r.ok)throw 0;toast('Carousel sauvegardé! Carte jeux tsy miova.')}).catch(()=>toast('Erreur!',true));
 }
 function loadCarouselAdmin(){fetch(DB+'/carousel.json').then(r=>r.json()).then(v=>{if(v&&v.length){carouselData=v;renderCarousel();}}).catch(()=>{renderCarousel();});}
-/* 🎮 GAME CARDS - AFAKA OVAINA */
+/* GAME CARDS - AFAKA OVAINA */
 function applyGameCardsToUI(){
 if(!gameCards.ff||!gameCards.pubg)return;
 document.getElementById('gamePreviewFF').src=gameCards.ff.img;
@@ -533,7 +548,7 @@ document.getElementById('gameDescPUBG').value=gameCards.pubg.sub;
 function saveGameCards(){
 fetch(DB+'/gameCards.json',{method:'PUT',body:JSON.stringify(gameCards)}).then(()=>{
 return fetch(DB+'/images.json',{method:'PATCH',body:JSON.stringify({gameFF:gameCards.ff.img,gamePUBG:gameCards.pubg.img,ff:gameCards.ff.img,pubg:gameCards.pubg.img})});
-}).then(()=>toast('✅ Cartes Jeux sauvegardées! Client miova hoazy!')).catch(()=>toast('Erreur!',true));
+}).then(()=>toast('Cartes Jeux sauvegardées! Client miova hoazy!')).catch(()=>toast('Erreur!',true));
 }
 function loadGameCardsAdmin(){
 fetch(DB+'/gameCards.json').then(r=>r.json()).then(v=>{
@@ -543,9 +558,47 @@ fetch(DB+'/images.json').then(r=>r.json()).then(v=>{
 if(v&&v.gameFF&&!gameCards.ff.img){gameCards.ff.img=v.gameFF;applyGameCardsToUI();}
 }).catch(()=>{});
 }
-function loadOrders(){fetch(DB+'/commandes.json').then(r=>r.json()).then(val=>{var box=document.getElementById('ordersList');if(!val){box.innerHTML='📦 Aucune commande.';return}var entries=Object.entries(val).reverse();var allKeys=Object.keys(val);if(!firstLoadOrders){var newOnes=allKeys.filter(k=>!knownOrders[k]);if(newOnes.length){newOnes.forEach(k=>{triggerNewOrderAlert(val[k]);});}}knownOrders={};allKeys.forEach(k=>knownOrders[k]=1);firstLoadOrders=false;var q=(document.getElementById('searchOrd').value||'').toLowerCase();if(q)entries=entries.filter(([k,o])=>norm(o.r).includes(norm(q))||(o.pseudo||'').toLowerCase().includes(q)||norm(o.tel).includes(norm(q))||(o.id||'').includes(q));if(filterOrd=='wait')entries=entries.filter(([k,o])=>!o.done&&!o.annule);if(filterOrd=='done')entries=entries.filter(([k,o])=>o.done);if(filterOrd=='cancel')entries=entries.filter(([k,o])=>o.annule);document.getElementById('stTotal').textContent=Object.values(val).length;document.getElementById('stWait').textContent=Object.values(val).filter(o=>!o.done&&!o.annule).length;document.getElementById('stDone').textContent=Object.values(val).filter(o=>o.done).length;if(!entries.length){box.innerHTML='📦 Aucune commande pour ce filtre.';return}var h='';entries.forEach(([key,o])=>{var isNew=!o.done&&!o.annule;var st=o.annule?'<span class="badge cancel">❌ ANNULÉE</span>':o.done?'<span class="badge done">✅ VALIDEE</span>':'<span class="badge wait">⏳ EN ATTENTE</span>';var safeO=JSON.stringify(o).replace(/"/g,'&quot;');h+='<div class="ord '+(o.done?'done':o.annule?'cancelled':'')+(isNew?' newOrder':'')+'"><div style="display:flex;justify-content:space-between"><b>'+o.jeu+' - '+o.pack+'</b>'+st+'</div>Joueur: <b>'+(o.pseudo||'')+' ('+(o.id||'')+')</b>'+cpBtn(o.id,'Copier ID')+'<br>Tel: <b>'+o.tel+'</b> - '+o.meth+'<br>Prix: <b>'+o.pr.toLocaleString()+' Ar</b> - Ref: <b>'+o.r+'</b>'+soldeLine(o)+'<br><small style="color:#94A3B8">'+(o.d||'')+'</small>'+(o.message?'<br>💬 Msg: '+o.message:'')+(o.mail?'<br>✉️ Mail: <b>'+o.mail+'</b> - <a style="color:#4ADE80;font-weight:700" href="mailto:'+o.mail+'?subject='+encodeURIComponent('MG STORE - Commande terminée')+'&body='+encodeURIComponent('Bonjour '+(o.pseudo||'')+', votre commande '+o.jeu+' - '+o.pack+' est terminée. Merci d\'avoir choisi MG STORE !')+'">Envoyer le message</a>':'')+(!o.achat&&(o.shot||/^CAP/i.test(String(o.r||'')))?'<br>📎 <a style="color:#60A5FA;font-weight:700" onclick="viewShot(\''+key+'\',\''+String(o.r||'').replace(/[^A-Za-z0-9]/g,'')+'\')">Voir capture d\'écran</a>':'')+(o.achat?'<br>💳 Paiement: '+(o.paiement=='ok'?'<b style="color:#4ADE80">✅ accepté</b>':o.paiement=='refus'?'<b style="color:#F87171">❌ refusé</b>':'<b style="color:#EAB308">⏳ à vérifier</b>')+(o.shot?' - <a style="color:#60A5FA;font-weight:700" onclick="viewShot(\''+key+'\')">📎 Voir capture</a>':'')+(o.cadre?'<br>🔑 Identifiants reçus (chiffrés)<div class=yb style="margin-top:6px" onclick="viewCreds(\''+key+'\')">🔑 Voir identifiants</div>':'')+(!o.paiement?'<div class=flex style="margin-top:8px"><div class=gb onclick="payDecision(\''+key+'\',\'ok\')">✅ Accepter paiement</div><div class=bb onclick="payDecision(\''+key+'\',\'refus\')">❌ Refuser</div></div>':''):'')+(o.annuleRaison?'<br>❌ Raison: '+o.annuleRaison:'');if(!o.done&&!o.annule){var ps=+o.pstep||0;if(ps<2)h+='<div class=flex style="margin-top:8px"><div class=yb onclick="setStep(\''+key+'\','+(ps+1)+','+ps+')">'+(ps==0?'💳 Paiement reçu':'🔍 Vérifié')+'</div></div>'}if(!o.done&&!o.annule)h+='<div class=flex style="margin-top:8px"><div class=gb onclick="askValidateOrder(\''+key+'\','+safeO+')">✅ Valider</div><div class=bb onclick="askCancelOrder(\''+key+'\','+safeO+')">❌ Annuler</div></div>';if(o.annule)h+='<div class=gb style="margin-top:8px" onclick="unCancelOrder(\''+key+'\')">↩️ Remettre en Attente</div>';h+='<div style="margin-top:6px;text-align:right;font-size:11px;color:#64748B;cursor:pointer" onclick="askDeleteOrder(\''+key+'\','+safeO+')">🗑️ Supprimer</div></div>';});box.innerHTML=h;}).catch(()=>document.getElementById('ordersList').innerHTML='Erreur connexion.')}
+function loadOrders(){fetch(DB+'/commandes.json').then(r=>r.json()).then(val=>{var box=document.getElementById('ordersList');if(!val){box.innerHTML='Aucune commande.';return}var entries=Object.entries(val).reverse();var allKeys=Object.keys(val);if(!firstLoadOrders){var newOnes=allKeys.filter(k=>!knownOrders[k]);if(newOnes.length){newOnes.forEach(k=>{triggerNewOrderAlert(val[k]);});}}knownOrders={};allKeys.forEach(k=>knownOrders[k]=1);firstLoadOrders=false;var q=(document.getElementById('searchOrd').value||'').toLowerCase();if(q)entries=entries.filter(([k,o])=>norm(o.r).includes(norm(q))||(o.pseudo||'').toLowerCase().includes(q)||norm(o.tel).includes(norm(q))||(o.id||'').includes(q));if(filterOrd=='wait')entries=entries.filter(([k,o])=>!o.done&&!o.annule);if(filterOrd=='done')entries=entries.filter(([k,o])=>o.done);if(filterOrd=='cancel')entries=entries.filter(([k,o])=>o.annule);document.getElementById('stTotal').textContent=Object.values(val).length;document.getElementById('stWait').textContent=Object.values(val).filter(o=>!o.done&&!o.annule).length;document.getElementById('stDone').textContent=Object.values(val).filter(o=>o.done).length;if(!entries.length){box.innerHTML='Aucune commande pour ce filtre.';return}var h='';entries.forEach(([key,o])=>{var isNew=!o.done&&!o.annule;var st=o.annule?'<span class="badge cancel">ANNULÉE</span>':o.done?'<span class="badge done">VALIDEE</span>':'<span class="badge wait">EN ATTENTE</span>';var safeO=JSON.stringify(o).replace(/"/g,'&quot;');h+='<div class="ord '+(o.done?'done':o.annule?'cancelled':'')+(isNew?' newOrder':'')+'"><div style="display:flex;justify-content:space-between"><b>'+o.jeu+' - '+o.pack+'</b>'+st+'</div>Joueur: <b>'+(o.pseudo||'')+' ('+(o.id||'')+')</b>'+cpBtn(o.id,'Copier ID')+'<br>Tel: <b>'+o.tel+'</b> - '+o.meth+'<br>Prix: <b>'+o.pr.toLocaleString()+' Ar</b> - Ref: <b>'+o.r+'</b>'+soldeLine(o)+'<br><small style="color:#94A3B8">'+(o.d||'')+'</small>'+(o.message?'<br>Msg: '+o.message:'')+(o.mail?'<br>Mail: <b>'+o.mail+'</b> - <a style="color:#4ADE80;font-weight:700" href="mailto:'+o.mail+'?subject='+encodeURIComponent('MG STORE - Commande terminée')+'&body='+encodeURIComponent('Bonjour '+(o.pseudo||'')+', votre commande '+o.jeu+' - '+o.pack+' est terminée. Merci d\'avoir choisi MG STORE !')+'">Envoyer le message</a>':'')+(!o.achat&&(o.shot||/^CAP/i.test(String(o.r||'')))?'<br><a style="color:#60A5FA;font-weight:700" onclick="viewShot(\''+key+'\',\''+String(o.r||'').replace(/[^A-Za-z0-9]/g,'')+'\')">Voir capture d\'écran</a>':'')+(o.achat?'<br>Paiement: '+(o.paiement=='ok'?'<b style="color:#4ADE80">accepté</b>':o.paiement=='refus'?'<b style="color:#F87171">refusé</b>':'<b style="color:#EAB308">à vérifier</b>')+(o.shot?' - <a style="color:#60A5FA;font-weight:700" onclick="viewShot(\''+key+'\')">Voir capture</a>':'')+(o.cadre?'<br>Identifiants reçus (chiffrés)<div class=yb style="margin-top:6px" onclick="viewCreds(\''+key+'\')">Voir identifiants</div>':'')+(!o.paiement?'<div class=flex style="margin-top:8px"><div class=gb onclick="payDecision(\''+key+'\',\'ok\')">Accepter paiement</div><div class=bb onclick="payDecision(\''+key+'\',\'refus\')">Refuser</div></div>':''):'')+(o.annuleRaison?'<br>Raison: '+o.annuleRaison:'');if(!o.done&&!o.annule){var ps=+o.pstep||0;if(ps<2)h+='<div class=flex style="margin-top:8px"><div class=yb onclick="setStep(\''+key+'\','+(ps+1)+','+ps+')">'+(ps==0?'Paiement reçu':'Vérifié')+'</div></div>'}if(!o.done&&!o.annule)h+='<div class=flex style="margin-top:8px"><div class=gb onclick="askValidateOrder(\''+key+'\','+safeO+')">Valider</div><div class=bb onclick="askCancelOrder(\''+key+'\','+safeO+')">Annuler</div></div>';if(o.annule)h+='<div class=gb style="margin-top:8px" onclick="unCancelOrder(\''+key+'\')">Remettre en Attente</div>';h+='<div style="margin-top:6px;text-align:right;font-size:11px;color:#64748B;cursor:pointer" onclick="askDeleteOrder(\''+key+'\','+safeO+')">Supprimer</div></div>';});box.innerHTML=h;}).catch(()=>document.getElementById('ordersList').innerHTML='Erreur connexion.')}
 function unCancelOrder(k){fetch(DB+'/commandes/'+k+'.json',{method:'PATCH',body:JSON.stringify({annule:false,annuleRaison:'',done:false})}).then(()=>loadOrders())}
-function exportOrders(){fetch(DB+'/commandes.json').then(r=>r.json()).then(val=>{if(!val)return;var txt='MG STORE - Commandes\n\n';Object.values(val).forEach(o=>{txt+=o.jeu+' | '+o.pack+' | '+o.pseudo+' ('+o.id+') | '+o.tel+' | '+o.pr+' Ar | Ref:'+o.r+' | '+(o.done?'VALIDEE':o.annule?'ANNULEE':'ATTENTE')+' | '+(o.d||'')+'\n'});var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='mg-store-commandes.txt';a.click()})}
+function exportOrders(){fetch(DB+'/commandes.json').then(function(r){return r.json()}).then(function(val){
+if(!val){toast('Aucune commande',true);return}
+var list=Object.keys(val).reverse().map(function(k){return val[k]}).filter(Boolean);
+var PER=10,pages=Math.ceil(list.length/PER),imgs=[];
+function fit(c,t,w){t=String(t==null?'':t);if(c.measureText(t).width<=w)return t;while(t.length>1&&c.measureText(t+'...').width>w)t=t.slice(0,-1);return t+'...'}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+for(var pg=0;pg<pages;pg++){
+ var items=list.slice(pg*PER,pg*PER+PER),W=1080,CH=250,G=22,H=170+items.length*(CH+G)+40;
+ var cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');
+ c.fillStyle='#0B1220';c.fillRect(0,0,W,H);
+ c.fillStyle='#fff';c.font='800 46px system-ui,Arial,sans-serif';c.textBaseline='alphabetic';c.fillText('MG',40,80);
+ var mw=c.measureText('MG ').width;c.fillStyle='#EF4444';c.fillText('STORE',40+mw,80);
+ c.fillStyle='#94A3B8';c.font='600 26px system-ui,Arial,sans-serif';
+ c.fillText('Commandes - '+new Date().toLocaleString()+'  (page '+(pg+1)+'/'+pages+', total '+list.length+')',40,128);
+ items.forEach(function(o,n){
+  var y=170+n*(CH+G),st=o.done?'VALIDEE':o.annule?'ANNULEE':'ATTENTE',col=o.done?'#16A34A':o.annule?'#DC2626':'#EAB308';
+  c.fillStyle='#111827';rr(c,30,y,W-60,CH,26);c.fill();
+  c.strokeStyle='#1F2937';c.lineWidth=2;rr(c,30,y,W-60,CH,26);c.stroke();
+  c.fillStyle=col;rr(c,30,y+18,10,CH-36,5);c.fill();
+  c.font='800 31px system-ui,Arial,sans-serif';c.fillStyle='#fff';
+  c.fillText(fit(c,(o.jeu||'')+' - '+(o.pack||''),W-360),64,y+54);
+  c.font='800 24px system-ui,Arial,sans-serif';var bw=c.measureText(st).width+40;
+  c.fillStyle=col;rr(c,W-60-bw,y+22,bw,44,22);c.fill();c.fillStyle=o.done||o.annule?'#fff':'#1b1400';c.fillText(st,W-60-bw+20,y+54);
+  c.font='600 28px system-ui,Arial,sans-serif';c.fillStyle='#E5E7EB';
+  c.fillText(fit(c,'Joueur: '+(o.pseudo||'')+' ('+(o.id||'')+')',W-130),64,y+104);
+  c.fillText(fit(c,'Tel: '+(o.tel||'')+(o.mode?' - '+o.mode:''),W-130),64,y+144);
+  c.fillText(fit(c,'Prix: '+(o.pr||'')+' Ar - Ref: '+(o.r||''),W-130),64,y+184);
+  c.font='500 24px system-ui,Arial,sans-serif';c.fillStyle='#94A3B8';c.fillText(o.d||'',64,y+226);
+ });
+ imgs.push(cv.toDataURL('image/png'));
+}
+var old=document.getElementById('mgExpView');if(old)old.remove();
+var v=document.createElement('div');v.id='mgExpView';
+v.innerHTML='<div class="xv" role="button" aria-label="Fermer">\u2715</div><div class="sc"></div><div class="dl">Telecharger</div>';
+var sc=v.querySelector('.sc');imgs.forEach(function(u){var im=document.createElement('img');im.src=u;sc.appendChild(im)});
+v.querySelector('.xv').onclick=function(){v.remove()};
+v.querySelector('.dl').onclick=function(){imgs.forEach(function(u,i){setTimeout(function(){var a=document.createElement('a');a.href=u;a.download='mg-store-commandes-'+(i+1)+'.png';document.body.appendChild(a);a.click();a.remove()},i*400)})};
+document.body.appendChild(v);
+}).catch(function(){toast('Erreur',true)})}
 var msgGroups=[],lastMsgsSig='';
 function escH(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function fmtT(ts){if(!ts)return'';var d=new Date(ts),n=new Date(),p=function(x){return('0'+x).slice(-2)},t=p(d.getHours())+':'+p(d.getMinutes());return d.toDateString()==n.toDateString()?t:p(d.getDate())+'/'+p(d.getMonth()+1)+' '+t}
@@ -555,7 +608,7 @@ function admPhotoByEmail(s){var m=String(s||'').match(/[\w.+-]+@[\w.-]+\.[A-Za-z
 function admAv(photo,l){return photo?'<div class="cvi"><img src="'+escH(photo)+'" referrerpolicy="no-referrer" alt="'+escH(l)+'" onerror="this.parentNode.textContent=this.alt"></div>':'<div class="cvi">'+escH(l)+'</div>'}
 function loadMsgs(){admUsersP().then(function(){loadMsgs0()})}
 function loadMsgs0(){fetch(DB+'/messages.json').then(r=>r.json()).then(val=>{var box=document.getElementById('msgsList');
-if(!val){msgGroups=[];lastMsgsSig='';box.innerHTML='💬 Aucun message.';return}
+if(!val){msgGroups=[];lastMsgsSig='';box.innerHTML='Aucun message.';return}
 var allKeys=Object.keys(val);
 if(!firstLoadMsgs){allKeys.filter(k=>!knownMsgs[k]).forEach(k=>{var m=val[k];if(m&&!m.adminOnly)triggerNewMsgAlert(m)})}
 knownMsgs={};allKeys.forEach(k=>knownMsgs[k]=1);firstLoadMsgs=false;
@@ -567,17 +620,17 @@ var q=(document.getElementById('searchMsg').value||'').toLowerCase();
 if(q)groups=groups.filter(function(g){return g.items.some(function(it){return norm(it.m.tel).includes(norm(q))||(it.m.pseudo||'').toLowerCase().includes(q)})});
 groups.sort(function(a,b){return b.lt-a.lt});
 msgGroups=groups;
-if(!groups.length){lastMsgsSig='';box.innerHTML='💬 Aucun message.';return}
+if(!groups.length){lastMsgsSig='';box.innerHTML='Aucun message.';return}
 var h='';
 groups.forEach(function(g,gi){var th='';
 g.items.forEach(function(it){var m=it.m,t=String(m.message||'').replace(/^\[SUPPORT\]\s*/,'');
 if(t)th+='<div class="cvb me">'+((m.jeu&&m.jeu!=='SUPPORT')?'<b style="display:block;font-size:11px;opacity:.7;margin-bottom:2px">'+escH(m.jeu)+'</b>':'')+'<span>'+escH(t)+'</span><i>'+escH(m.ts?fmtT(m.ts):(m.d||''))+'</i></div>';
 if(m.reply)th+='<div class="cvb ad"><b>MG STORE</b><span>'+escH(m.reply)+'</span><i>'+escH(fmtT(m.replyAt))+'</i></div>'});
 var n=g.items.filter(function(it){return String(it.m.message||'').replace(/^\[SUPPORT\]\s*/,'')}).length;
-h+='<div class="cvc"><div class="cvh">'+admAv(admPhotoByEmail(g.tel),(g.pseudo.charAt(0)||'C').toUpperCase())+'<div class="cvn"><b>'+escH(g.pseudo)+'</b><small>'+escH(g.tel)+' · '+n+' message'+(n>1?'s':'')+'</small></div><span class="cvs '+(g.waiting?'w':'d')+'">'+(g.waiting?'⏳ À répondre':'✅ Répondu')+'</span></div>'
+h+='<div class="cvc"><div class="cvh">'+admAv(admPhotoByEmail(g.tel),(g.pseudo.charAt(0)||'C').toUpperCase())+'<div class="cvn"><b>'+escH(g.pseudo)+'</b><small>'+escH(g.tel)+' · '+n+' message'+(n>1?'s':'')+'</small></div><span class="cvs '+(g.waiting?'w':'d')+'">'+(g.waiting?'À répondre':'Répondu')+'</span></div>'
 +'<div class="cvt" data-g="'+escH(g.id)+'">'+th+'</div>'
-+'<div class="cvr"><textarea id="cvr_'+gi+'" data-g="'+escH(g.id)+'" rows="1" placeholder="Répondre en tant que MG STORE..."></textarea><div class="cvsend" onclick="replyGroup('+gi+')">➤</div></div>'
-+'<div class="cvx" onclick="askDeleteConv(\''+escH(g.id).replace(/\\/g,'\\\\').replace(/'/g,"\\'")+'\')">🗑️ Supprimer la conversation</div></div>'});
++'<div class="cvr"><textarea id="cvr_'+gi+'" data-g="'+escH(g.id)+'" rows="1" placeholder="Répondre en tant que MG STORE..."></textarea><div class="cvsend" onclick="replyGroup('+gi+')"></div></div>'
++'<div class="cvx" onclick="askDeleteConv(\''+escH(g.id).replace(/\\/g,'\\\\').replace(/'/g,"\\'")+'\')">Supprimer la conversation</div></div>'});
 if(h===lastMsgsSig)return;lastMsgsSig=h;
 var drafts={},scr={};
 box.querySelectorAll('textarea[data-g]').forEach(function(t){if(t.value)drafts[t.dataset.g]=t.value});
@@ -591,13 +644,13 @@ function replyGroup(i){var g=msgGroups[i];if(!g)return;var ta=document.getElemen
 var L=g.last,now=Date.now(),req;
 if(!L.m.reply){req=fetch(DB+'/messages/'+L.k+'.json',{method:'PATCH',body:JSON.stringify({reply:txt,replied:true,replyAt:now})})}
 else{req=fetch(DB+'/messages.json',{method:'POST',body:JSON.stringify({tel:L.m.tel||g.tel,dev:L.m.dev||'',pseudo:g.pseudo,id:'',jeu:'SUPPORT',message:'',reply:txt,replied:true,replyAt:now,adminOnly:true,d:new Date().toLocaleString(),ts:now})})}
-req.then(function(r){if(!r.ok)throw 0;if(ta)ta.value='';toast('✅ Reponse envoyée!');lastMsgsSig='';loadMsgs()}).catch(function(){toast('Erreur de connexion',true)})}
-function askDeleteConv(id){var g=msgGroups.filter(function(x){return x.id===id})[0];if(!g)return;openModal('🗑️','Supprimer cette conversation ?','Tous les messages et réponses de ce client seront supprimés.','<b>'+escH(g.pseudo)+'</b> - '+escH(g.tel),'🗑️ Oui, Supprimer','btnDanger','','deleteConv',id)}
+req.then(function(r){if(!r.ok)throw 0;if(ta)ta.value='';toast('Reponse envoyée!');lastMsgsSig='';loadMsgs()}).catch(function(){toast('Erreur de connexion',true)})}
+function askDeleteConv(id){var g=msgGroups.filter(function(x){return x.id===id})[0];if(!g)return;openModal('','Supprimer cette conversation ?','Tous les messages et réponses de ce client seront supprimés.','<b>'+escH(g.pseudo)+'</b> - '+escH(g.tel),'Oui, Supprimer','btnDanger','','deleteConv',id)}
 
 var walTx={},walKnown=null;
 function walAmt(n){return(Number(n)||0).toLocaleString()+' Ar'}
 function walBal(uid,skipK,src){src=src||walTx;var b=0;Object.keys(src).forEach(function(k){var t=src[k];if(!t||typeof t!=='object'||t.uid!==uid||k===skipK||t.status!=='ok')return;var a=Number(t.amt)||0;b+=(t.type==='retrait'||t.type==='achat')?-a:a});return b}
-function walAlert(t){if(!soundOn)return;mgRing(function(){playBeep(660,0.3,0)});vibrateAlert();var ti=t.type==='retrait'?'💸 Demande de retrait':'💰 Demande de recharge';showNotif(ti,(t.nom||'Client')+' - '+walAmt(t.amt));toast(ti+' : '+(t.nom||'Client')+' - '+walAmt(t.amt),'ok')}
+function walAlert(t){if(!soundOn)return;mgRing(function(){playBeep(660,0.3,0)});vibrateAlert();var ti=t.type==='retrait'?'Demande de retrait':'Demande de recharge';showNotif(ti,(t.nom||'Client')+' - '+walAmt(t.amt));toast(ti+' : '+(t.nom||'Client')+' - '+walAmt(t.amt),'ok')}
 function loadWallet(quiet){fetch(DB+'/wallet_tx.json').then(function(r){return r.json()}).then(function(v){walTx=(v&&!v.error)?v:{};var keys=Object.keys(walTx);
 if(walKnown!==null)keys.forEach(function(k){var t=walTx[k];if(t&&!walKnown[k]&&t.status==='pending')walAlert(t)});
 walKnown={};keys.forEach(function(k){walKnown[k]=1});renderWallet()}).catch(function(){if(!quiet)toast('Erreur de connexion',true)})}
@@ -605,18 +658,18 @@ function renderWallet(){var pe=document.getElementById('walPend'),hi=document.ge
 var all=Object.keys(walTx).map(function(k){var t=walTx[k];if(!t||typeof t!=='object')return null;t.k=k;return t}).filter(Boolean).sort(function(a,b){return(b.ts||0)-(a.ts||0)});
 var pend=all.filter(function(t){return t.status==='pending'}),done=all.filter(function(t){return t.status!=='pending'}).slice(0,40);
 pe.innerHTML=pend.length?pend.map(function(t){var rt=t.type==='retrait',dup=!rt&&t.ref&&all.some(function(o){return o.k!==t.k&&o.type!=='retrait'&&norm(o.ref)===norm(t.ref)&&o.status!=='refus'}),bal=walBal(t.uid,t.k),low=rt&&bal<(Number(t.amt)||0);
-return'<div class="cvc"><div class="cvh"><div class="cvi">'+(rt?'💸':'💰')+'</div><div class="cvn"><b>'+escH(t.nom||'Client')+'</b><small>'+escH(t.email||'')+'</small></div><span class="cvs w">'+(rt?'Retrait':'Recharge')+'</span></div>'
+return'<div class="cvc"><div class="cvh"><div class="cvi">'+(rt?'':'')+'</div><div class="cvn"><b>'+escH(t.nom||'Client')+'</b><small>'+escH(t.email||'')+'</small></div><span class="cvs w">'+(rt?'Retrait':'Recharge')+'</span></div>'
 +'<div class="cls"><div><b>'+walAmt(t.amt)+'</b><span>Montant</span></div><div><b>'+escH(t.meth||'')+'</b><span>Mode</span></div></div>'
-+'<div class="clm">'+(rt?'📲 Envoyer à : <b>'+escH(t.tel||'')+'</b>'+(t.nomRecu?' · <b>'+escH(t.nomRecu)+'</b>':'')+'<br>💸 Frais : '+walAmt(t.fee)+' · <b>À envoyer : '+walAmt(t.net!=null?t.net:t.amt)+'</b>':'Réf : <b>'+escH(t.ref||'')+'</b>')+' · '+escH(t.d||'')+'<br>Solde actuel du client : '+walAmt(bal)+(dup?'<br>⚠️ Cette référence a déjà été utilisée':'')+(low?'<br>⚠️ Solde insuffisant pour ce retrait':'')+'</div>'
-+'<div class=flex style="margin-top:10px"><div class=gb onclick="askWalOk(\''+t.k+'\')">✅ Accepter</div><div class=bb onclick="askWalNo(\''+t.k+'\')">❌ Refuser</div></div></div>'}).join(''):'Aucune demande en attente.';
-hi.innerHTML=done.length?done.map(function(t){var ok=t.status==='ok';return'<div class="ord '+(ok?'done':'cancelled')+'" style="margin-bottom:8px"><b>'+escH(t.nom||'Client')+'</b> · '+(t.type==='retrait'?'Retrait -':t.type==='achat'?'Achat -':t.type==='remb'?'Remboursement +':'Recharge +')+walAmt(t.amt)+' · '+(ok?'✅ Validée':'❌ Refusée')+'<br><small style="color:#94A3B8">'+escH(t.meth||'')+' · '+escH(t.d||'')+'</small></div>'}).join(''):'—'}
++'<div class="clm">'+(rt?'Envoyer à : <b>'+escH(t.tel||'')+'</b>'+(t.nomRecu?' · <b>'+escH(t.nomRecu)+'</b>':'')+'<br>Frais : '+walAmt(t.fee)+' · <b>À envoyer : '+walAmt(t.net!=null?t.net:t.amt)+'</b>':'Réf : <b>'+escH(t.ref||'')+'</b>')+' · '+escH(t.d||'')+'<br>Solde actuel du client : '+walAmt(bal)+(dup?'<br>Cette référence a déjà été utilisée':'')+(low?'<br>Solde insuffisant pour ce retrait':'')+'</div>'
++'<div class=flex style="margin-top:10px"><div class=gb onclick="askWalOk(\''+t.k+'\')">Accepter</div><div class=bb onclick="askWalNo(\''+t.k+'\')">Refuser</div></div></div>'}).join(''):'Aucune demande en attente.';
+hi.innerHTML=done.length?done.map(function(t){var ok=t.status==='ok';return'<div class="ord '+(ok?'done':'cancelled')+'" style="margin-bottom:8px"><b>'+escH(t.nom||'Client')+'</b> · '+(t.type==='retrait'?'Retrait -':t.type==='achat'?'Achat -':t.type==='remb'?'Remboursement +':'Recharge +')+walAmt(t.amt)+' · '+(ok?'Validée':'Refusée')+'<br><small style="color:#94A3B8">'+escH(t.meth||'')+' · '+escH(t.d||'')+'</small></div>'}).join(''):'—'}
 function walFind(k){var t=walTx[k];return t&&typeof t==='object'?t:{}}
-function askWalOk(k){var t=walFind(k);openModal('✅','Accepter cette demande ?',t.type==='retrait'?'Le solde du client sera débité.':'Le solde du client sera crédité.','<b>'+escH(t.nom||'Client')+'</b><br>'+(t.type==='retrait'?'Retrait':'Recharge')+' : <b>'+walAmt(t.amt)+'</b> ('+escH(t.meth||'')+')<br>'+(t.type==='retrait'?'Envoyer à : <b>'+escH(t.tel||'')+'</b>'+(t.nomRecu?' ('+escH(t.nomRecu)+')':'')+'<br>Frais : '+walAmt(t.fee)+' · À envoyer : <b>'+walAmt(t.net!=null?t.net:t.amt)+'</b>':'Réf : <b>'+escH(t.ref||'')+'</b>'),'✅ Oui, Accepter','btnOk','','walOk',k)}
-function askWalNo(k){var t=walFind(k);openModal('❌','Refuser cette demande ?','Le client verra que sa demande est refusée.','<b>'+escH(t.nom||'Client')+'</b> - '+walAmt(t.amt),'❌ Oui, Refuser','btnDanger','','walNo',k)}
+function askWalOk(k){var t=walFind(k);openModal('','Accepter cette demande ?',t.type==='retrait'?'Le solde du client sera débité.':'Le solde du client sera crédité.','<b>'+escH(t.nom||'Client')+'</b><br>'+(t.type==='retrait'?'Retrait':'Recharge')+' : <b>'+walAmt(t.amt)+'</b> ('+escH(t.meth||'')+')<br>'+(t.type==='retrait'?'Envoyer à : <b>'+escH(t.tel||'')+'</b>'+(t.nomRecu?' ('+escH(t.nomRecu)+')':'')+'<br>Frais : '+walAmt(t.fee)+' · À envoyer : <b>'+walAmt(t.net!=null?t.net:t.amt)+'</b>':'Réf : <b>'+escH(t.ref||'')+'</b>'),'Oui, Accepter','btnOk','','walOk',k)}
+function askWalNo(k){var t=walFind(k);openModal('','Refuser cette demande ?','Le client verra que sa demande est refusée.','<b>'+escH(t.nom||'Client')+'</b> - '+walAmt(t.amt),'Oui, Refuser','btnDanger','','walNo',k)}
 function doWalSet(k,status){fetch(DB+'/wallet_tx.json').then(function(r){return r.json()}).then(function(all){all=(all&&!all.error)?all:{};var t=all[k];
 if(!t||t.status!=='pending'){toast('Déjà traité',true);walTx=all;renderWallet();return}
 if(status==='ok'&&t.type==='retrait'&&walBal(t.uid,k,all)<(Number(t.amt)||0)){toast('Solde client insuffisant',true);return}
-return fetch(DB+'/wallet_tx/'+k+'.json',{method:'PATCH',body:JSON.stringify({status:status,doneAt:Date.now()})}).then(function(r){if(!r.ok)throw 0;toast(status==='ok'?'✅ Solde mis à jour':'❌ Demande refusée');loadWallet(true)})}).catch(function(){toast('Erreur de connexion',true)})}
+return fetch(DB+'/wallet_tx/'+k+'.json',{method:'PATCH',body:JSON.stringify({status:status,doneAt:Date.now()})}).then(function(r){if(!r.ok)throw 0;toast(status==='ok'?'Solde mis à jour':'Demande refusée');loadWallet(true)})}).catch(function(){toast('Erreur de connexion',true)})}
 
 var cliUsers=null,cliOrders=null;
 function loadClients(){var l=document.getElementById('cliList');Promise.all([fetch(DB+'/users.json').then(function(r){return r.json()}),fetch(DB+'/commandes.json').then(function(r){return r.json()}),fetch(DB+'/wallet_tx.json').then(function(r){return r.json()}).catch(function(){return{}})]).then(function(r){cliUsers=r[0]||{};cliOrders=r[1]||{};walTx=(r[2]&&!r[2].error)?r[2]:{};renderClients()}).catch(function(){l.innerHTML='Erreur de connexion.'})}
@@ -631,12 +684,12 @@ sum.innerHTML='<div><b>'+rows.length+'</b><span>Comptes</span></div><div><b>'+tc
 var q=(document.getElementById('searchCli').value||'').toLowerCase().trim();
 if(q)rows=rows.filter(function(x){return(((x.u.prenom||'')+' '+(x.u.nom||'')+' '+(x.u.email||'')).toLowerCase().includes(q))||(norm(q)&&norm(x.u.tel).includes(norm(q)))});
 rows.sort(function(a,b){return(b.total-a.total)||(b.cmd-a.cmd)||((b.u.ts||0)-(a.u.ts||0))});
-if(!rows.length){box.innerHTML='👥 Aucun client.';return}
+if(!rows.length){box.innerHTML='Aucun client.';return}
 box.innerHTML=rows.map(function(x){var u=x.u,nm=((u.prenom||'')+' '+(u.nom||'')).trim()||'Client';
 return'<div class="cvc"><div class="cvh">'+admAv(u.photo||'',(nm.charAt(0)||'C').toUpperCase())+'<div class="cvn"><b>'+escH(nm)+'</b><small>'+escH(u.email||'')+(u.tel?' · '+escH(u.tel):'')+'</small></div></div>'
 +'<div class="cls"><div><b>'+x.cmd+'</b><span>Commandes</span></div><div><b>'+x.total.toLocaleString()+' Ar</b><span>Total livré</span></div><div><b>'+walAmt(walBal(x.id))+'</b><span>Solde</span></div></div>'
-+'<div class="clm">'+(u.ts?'Inscrit le '+escH(new Date(u.ts).toLocaleDateString()):'')+(x.wait?' · ⏳ '+x.wait+' en attente':'')+(x.last?' · dernière commande '+escH(fmtT(x.last)):'')+'</div></div>'}).join('')}
-function doDeleteConv(id){var g=msgGroups.filter(function(x){return x.id===id})[0];if(!g)return;try{var dv=g.items[0].m.dev;if(dv)fetch(DB+'/botReset/'+encodeURIComponent(dv)+'.json',{method:'PUT',body:String(Date.now())})}catch(e){}Promise.all(g.items.map(function(it){return fetch(DB+'/messages/'+it.k+'.json',{method:'DELETE'})})).then(function(){toast('🗑️ Conversation supprimée');lastMsgsSig='';loadMsgs()}).catch(function(){toast('Erreur de connexion',true)})}
++'<div class="clm">'+(u.ts?'Inscrit le '+escH(new Date(u.ts).toLocaleDateString()):'')+(x.wait?' · '+x.wait+' en attente':'')+(x.last?' · dernière commande '+escH(fmtT(x.last)):'')+'</div></div>'}).join('')}
+function doDeleteConv(id){var g=msgGroups.filter(function(x){return x.id===id})[0];if(!g)return;try{var dv=g.items[0].m.dev;if(dv)fetch(DB+'/botReset/'+encodeURIComponent(dv)+'.json',{method:'PUT',body:String(Date.now())})}catch(e){}Promise.all(g.items.map(function(it){return fetch(DB+'/messages/'+it.k+'.json',{method:'DELETE'})})).then(function(){toast('Conversation supprimée');lastMsgsSig='';loadMsgs()}).catch(function(){toast('Erreur de connexion',true)})}
   // FIX V2: Sakano NY refresh REHETRA raha manoratra
 let _si = window.setInterval;
 window.setInterval = function(fn, t){
@@ -647,9 +700,9 @@ window.setInterval = function(fn, t){
   }, t);
 };
 function loadImagesAdmin(){fetch(DB+'/images.json').then(r=>r.json()).then(v=>{if(!v)return;if(v.logo){document.getElementById('img_logo').value=v.logo;document.getElementById('p_logo').src=v.logo}if(v.yas){document.getElementById('img_yas').value=v.yas;document.getElementById('p_yas').src=v.yas}if(v.orange){document.getElementById('img_orange').value=v.orange;document.getElementById('p_orange').src=v.orange}if(v.banFF){document.getElementById('img_banff').value=v.banFF;document.getElementById('p_banff').src=v.banFF}if(v.banPUBG){document.getElementById('img_banpubg').value=v.banPUBG;document.getElementById('p_banpubg').src=v.banPUBG}if(v.support){document.getElementById('img_support').value=v.support;document.getElementById('p_support').src=v.support}}).catch(()=>{})}
-function saveImages(){var data={logo:document.getElementById('img_logo').value.trim(),yas:document.getElementById('img_yas').value.trim(),orange:document.getElementById('img_orange').value.trim(),support:document.getElementById('img_support').value.trim(),banFF:document.getElementById('img_banff').value.trim(),banPUBG:document.getElementById('img_banpubg').value.trim()};fetch(DB+'/images.json',{method:'PATCH',body:JSON.stringify(data)}).then(()=>toast('✅ Logo / Yas / Orange / Support sauvegardés!')).catch(()=>toast('Erreur!',true))}
+function saveImages(){var data={logo:document.getElementById('img_logo').value.trim(),yas:document.getElementById('img_yas').value.trim(),orange:document.getElementById('img_orange').value.trim(),support:document.getElementById('img_support').value.trim(),banFF:document.getElementById('img_banff').value.trim(),banPUBG:document.getElementById('img_banpubg').value.trim()};fetch(DB+'/images.json',{method:'PATCH',body:JSON.stringify(data)}).then(()=>toast('Logo / Yas / Orange / Support sauvegardés!')).catch(()=>toast('Erreur!',true))}
 function loadTarifsAdmin(){loadSoldAdmin();fetch(DB+'/tarifs.json').then(r=>r.json()).then(v=>{if(v&&Object.keys(v).length){DATA=v;if(!DATA[tarifJeuSel])tarifJeuSel='Free Fire';if(!DATA[tarifJeuSel][tarifCatSel])tarifCatSel=Object.keys(DATA[tarifJeuSel])[0];renderTarifChips();}}).catch(()=>{})}
-function loadStats(){fetch(DB+'/commandes.json').then(r=>r.json()).then(val=>{var all=val?Object.values(val):[];var totalCA=all.filter(o=>o.done).reduce((s,o)=>s+(o.pr||0),0);var waitCA=all.filter(o=>!o.done&&!o.annule).reduce((s,o)=>s+(o.pr||0),0);document.getElementById('statsBox').innerHTML='📦 Total: <b>'+all.length+'</b><br>✅ Validées: <b>'+all.filter(o=>o.done).length+'</b><br>⏳ En Attente: <b>'+all.filter(o=>!o.done&&!o.annule).length+'</b><br>❌ Annulées: <b>'+all.filter(o=>o.annule).length+'</b><br><br>💰 CA Validé: <b style="color:#16A34A">'+totalCA.toLocaleString()+' Ar</b><br>⏳ CA en Attente: <b style="color:#EAB308">'+waitCA.toLocaleString()+' Ar</b>';}).catch(()=>document.getElementById('statsBox').innerHTML='Erreur')}
+function loadStats(){fetch(DB+'/commandes.json').then(r=>r.json()).then(val=>{var all=val?Object.values(val):[];var totalCA=all.filter(o=>o.done).reduce((s,o)=>s+(o.pr||0),0);var waitCA=all.filter(o=>!o.done&&!o.annule).reduce((s,o)=>s+(o.pr||0),0);document.getElementById('statsBox').innerHTML='Total: <b>'+all.length+'</b><br>Validées: <b>'+all.filter(o=>o.done).length+'</b><br>En Attente: <b>'+all.filter(o=>!o.done&&!o.annule).length+'</b><br>Annulées: <b>'+all.filter(o=>o.annule).length+'</b><br><br>CA Validé: <b style="color:#16A34A">'+totalCA.toLocaleString()+' Ar</b><br>CA en Attente: <b style="color:#EAB308">'+waitCA.toLocaleString()+' Ar</b>';}).catch(()=>document.getElementById('statsBox').innerHTML='Erreur')}
 setInterval(function(){try{if(document.getElementById('adminContent').style.display==='block'){loadOrders();}}catch(e){}},3000);
 setInterval(function(){try{if(document.getElementById('adminContent').style.display==='block'){loadMsgs();}}catch(e){}},5000);
 setInterval(function(){try{if(document.getElementById('adminContent').style.display==='block'){loadWallet(true);}}catch(e){}},6000);
@@ -672,7 +725,7 @@ if(swReg){swReg.showNotification(title,o).catch(fb)}else fb();
 window.askNotif=function(){
 regSW().then(function(r){if(r)swReg=r});
 try{if('Notification' in window){
-if(Notification.permission==='default'){Notification.requestPermission().then(function(p){if(p==='granted')toast('🔔 Notification activée !','ok');else toast('Notification refusée - alefaso ao @ paramètres navigateur',true)})}
+if(Notification.permission==='default'){Notification.requestPermission().then(function(p){if(p==='granted')toast('Notification activée !','ok');else toast('Notification refusée - alefaso ao @ paramètres navigateur',true)})}
 else if(Notification.permission==='denied'){toast('Notification voasakana - alefaso ao @ paramètres navigateur',true)}
 }}catch(e){}
 lockScreen();
@@ -684,7 +737,7 @@ regSW().then(function(r){if(r)swReg=r});
 <script>
 window.viewShot=function(k,ref){var show=function(src){var d=document.createElement('div');d.style.cssText='position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.92);z-index:100001;display:flex;align-items:center;justify-content:center;padding:14px';d.onclick=function(){d.remove()};var im=document.createElement('img');im.style.cssText='max-width:100%;max-height:100%;border-radius:14px';im.src=src;d.appendChild(im);var xb=document.createElement('div');xb.textContent='✕';xb.setAttribute('role','button');xb.setAttribute('aria-label','Fermer');xb.style.cssText='position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;font:700 22px/42px system-ui,sans-serif;text-align:center;cursor:pointer;z-index:2';xb.onclick=function(e){e.stopPropagation();d.remove()};d.appendChild(xb);document.body.appendChild(d)};fetch(DB+'/preuves/'+k+'.json').then(r=>r.json()).then(v=>{if(v&&v.shot){show(v.shot);return}if(!ref){toast('Aucune capture',true);return}return fetch(DB+'/captures.json').then(r=>r.json()).then(all=>{var f=null;Object.keys(all||{}).forEach(function(i){var c=all[i];if(c&&String(c.r||'').replace(/[^A-Za-z0-9]/g,'')===ref&&c.img)f=c});if(f)show(f.img);else toast('Aucune capture',true)})}).catch(()=>toast('Erreur',true))};
 window._viewShotOld=function(k){fetch(DB+'/preuves/'+k+'.json').then(r=>r.json()).then(v=>{if(!v||!v.shot){toast('Aucune capture',true);return}var d=document.createElement('div');d.style.cssText='position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.92);z-index:100001;display:flex;align-items:center;justify-content:center;padding:14px';d.onclick=function(){d.remove()};var im=document.createElement('img');im.style.cssText='max-width:100%;max-height:100%;border-radius:14px';im.src=v.shot;d.appendChild(im);var xb=document.createElement('div');xb.textContent='✕';xb.setAttribute('role','button');xb.setAttribute('aria-label','Fermer');xb.style.cssText='position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;font:700 22px/42px system-ui,sans-serif;text-align:center;cursor:pointer;z-index:2';xb.onclick=function(e){e.stopPropagation();d.remove()};d.appendChild(xb);document.body.appendChild(d)}).catch(()=>toast('Erreur',true))};
-window.payDecision=function(k,v){fetch(DB+'/commandes/'+k+'.json',{method:'PATCH',body:JSON.stringify({paiement:v,payAt:Date.now()})}).then(()=>{toast(v=='ok'?'✅ Paiement accepté - le client voit le cadre':'❌ Paiement refusé');loadOrders()}).catch(()=>toast('Erreur',true))};
+window.payDecision=function(k,v){fetch(DB+'/commandes/'+k+'.json',{method:'PATCH',body:JSON.stringify({paiement:v,payAt:Date.now()})}).then(()=>{toast(v=='ok'?'Paiement accepté - le client voit le cadre':'Paiement refusé');loadOrders()}).catch(()=>toast('Erreur',true))};
 </script>
 <script>
 (function(){
@@ -695,18 +748,18 @@ var ta=q('textarea');if(o.input){ta.placeholder=o.ph||'';if(o.value)ta.value=o.v
 var co=q('.mgo'),cc=q('.mgc');co.textContent=o.ok||'OK';if(o.danger)co.className='mgo dg';if(o.noCancel)cc.style.display='none';else cc.textContent=o.cancel||'Annuler';
 var done=function(v){d.remove();res(v)};co.onclick=function(){done(o.input?ta.value.trim():true)};cc.onclick=function(){done(o.input?null:false)};d.onclick=function(e){if(e.target===d)done(o.input?null:false)};
 document.body.appendChild(d);if(o.input)setTimeout(function(){ta.focus();if(o.value)ta.select()},60)})}
-function status(){var e=document.getElementById('keyStatus');if(e)e.textContent=KEYS()?'✅ Clé privée active sur cet appareil.':'⚠️ Aucune clé sur cet appareil. Créez-la ou importez la sauvegarde.'}
-function ov(lines){var d=document.createElement('div');d.style.cssText='position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.92);z-index:100001;display:flex;align-items:center;justify-content:center;padding:18px';d.onclick=function(e){if(e.target===d)d.remove()};var b=document.createElement('div');b.style.cssText='background:#10141F;border:1px solid #1E2536;border-radius:22px;padding:20px;width:100%;max-width:380px;word-break:break-all;line-height:1.8;font-size:14px;user-select:text';lines.forEach(function(l){var r=document.createElement('div'),mm=String(l).match(/^(Identifiant|Mot de passe|Pseudo FF|ID joueur) : ([\s\S]*)$/),sp=document.createElement('span');sp.textContent=l;r.appendChild(sp);if(mm&&mm[2]){var cb=document.createElement('span');cb.textContent='📋 Copier';cb.style.cssText='display:inline-block;margin-left:8px;padding:2px 10px;border-radius:10px;background:#1E2536;border:1px solid #33405e;color:#60A5FA;font-weight:700;font-size:12px;cursor:pointer;word-break:normal';cb.onclick=function(ev){ev.stopPropagation();cpTxt(mm[2])};r.appendChild(cb)}b.appendChild(r)});var c=document.createElement('div');c.className='bb';c.style.marginTop='14px';c.textContent='Fermer';c.onclick=function(){d.remove()};b.appendChild(c);d.appendChild(b);document.body.appendChild(d)}
+function status(){var e=document.getElementById('keyStatus');if(e)e.textContent=KEYS()?'Clé privée active sur cet appareil.':'Aucune clé sur cet appareil. Créez-la ou importez la sauvegarde.'}
+function ov(lines){var d=document.createElement('div');d.style.cssText='position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.92);z-index:100001;display:flex;align-items:center;justify-content:center;padding:18px';d.onclick=function(e){if(e.target===d)d.remove()};var b=document.createElement('div');b.style.cssText='background:#10141F;border:1px solid #1E2536;border-radius:22px;padding:20px;width:100%;max-width:380px;word-break:break-all;line-height:1.8;font-size:14px;user-select:text';lines.forEach(function(l){var r=document.createElement('div'),mm=String(l).match(/^(Identifiant|Mot de passe|Pseudo FF|ID joueur) : ([\s\S]*)$/),sp=document.createElement('span');sp.textContent=l;r.appendChild(sp);if(mm&&mm[2]){var cb=document.createElement('span');cb.textContent='Copier';cb.style.cssText='display:inline-block;margin-left:8px;padding:2px 10px;border-radius:10px;background:#1E2536;border:1px solid #33405e;color:#60A5FA;font-weight:700;font-size:12px;cursor:pointer;word-break:normal';cb.onclick=function(ev){ev.stopPropagation();cpTxt(mm[2])};r.appendChild(cb)}b.appendChild(r)});var c=document.createElement('div');c.className='bb';c.style.marginTop='14px';c.textContent='Fermer';c.onclick=function(){d.remove()};b.appendChild(c);d.appendChild(b);document.body.appendChild(d)}
 function gen(){
-crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']).then(function(k){return Promise.all([crypto.subtle.exportKey('jwk',k.privateKey),crypto.subtle.exportKey('jwk',k.publicKey)])}).then(function(a){localStorage.setItem('mg_keys',JSON.stringify({priv:a[0],pub:a[1]}));return fetch(DB+'/config/pub.json',{method:'PUT',body:JSON.stringify(a[1])})}).then(function(){status();toast('✅ Clés créées - copiez la sauvegarde !')}).catch(function(){toast('Erreur',true)})}
-window.genKeys=function(){if(!KEYS()){gen();return}dlg({icon:'⚠️',title:'Remplacer la clé ?',text:'Les anciens identifiants ne seront plus lisibles. Copiez d\'abord la sauvegarde actuelle.',ok:'Remplacer',danger:1}).then(function(v){if(v)gen()})};
-window.copyKeys=function(){var k=KEYS();if(!k){toast('Aucune clé',true);return}var t=JSON.stringify(k);try{navigator.clipboard.writeText(t).then(function(){toast('✅ Sauvegarde copiée - gardez-la en lieu sûr')}).catch(function(){dlg({icon:'💾',title:'Sauvegarde des clés',text:'Copiez ce texte et gardez-le en lieu sûr.',input:1,value:t,ok:'Fermer',noCancel:1})})}catch(e){dlg({icon:'💾',title:'Sauvegarde des clés',text:'Copiez ce texte et gardez-le en lieu sûr.',input:1,value:t,ok:'Fermer',noCancel:1})}};
-window.importKeys=function(){dlg({icon:'🔑',title:'Importer la sauvegarde',text:'Collez ici la sauvegarde des clés copiée auparavant.',input:1,ph:'{"priv":{...},"pub":{...}}',ok:'Importer'}).then(function(t){if(!t)return;try{var k=JSON.parse(t);if(!k.priv||!k.pub)throw 0;localStorage.setItem('mg_keys',JSON.stringify(k));fetch(DB+'/config/pub.json',{method:'PUT',body:JSON.stringify(k.pub)}).then(function(){status();toast('✅ Clés importées')})}catch(e){toast('Sauvegarde invalide',true)}})};
+crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']).then(function(k){return Promise.all([crypto.subtle.exportKey('jwk',k.privateKey),crypto.subtle.exportKey('jwk',k.publicKey)])}).then(function(a){localStorage.setItem('mg_keys',JSON.stringify({priv:a[0],pub:a[1]}));return fetch(DB+'/config/pub.json',{method:'PUT',body:JSON.stringify(a[1])})}).then(function(){status();toast('Clés créées - copiez la sauvegarde !')}).catch(function(){toast('Erreur',true)})}
+window.genKeys=function(){if(!KEYS()){gen();return}dlg({icon:'',title:'Remplacer la clé ?',text:'Les anciens identifiants ne seront plus lisibles. Copiez d\'abord la sauvegarde actuelle.',ok:'Remplacer',danger:1}).then(function(v){if(v)gen()})};
+window.copyKeys=function(){var k=KEYS();if(!k){toast('Aucune clé',true);return}var t=JSON.stringify(k);try{navigator.clipboard.writeText(t).then(function(){toast('Sauvegarde copiée - gardez-la en lieu sûr')}).catch(function(){dlg({icon:'',title:'Sauvegarde des clés',text:'Copiez ce texte et gardez-le en lieu sûr.',input:1,value:t,ok:'Fermer',noCancel:1})})}catch(e){dlg({icon:'',title:'Sauvegarde des clés',text:'Copiez ce texte et gardez-le en lieu sûr.',input:1,value:t,ok:'Fermer',noCancel:1})}};
+window.importKeys=function(){dlg({icon:'',title:'Importer la sauvegarde',text:'Collez ici la sauvegarde des clés copiée auparavant.',input:1,ph:'{"priv":{...},"pub":{...}}',ok:'Importer'}).then(function(t){if(!t)return;try{var k=JSON.parse(t);if(!k.priv||!k.pub)throw 0;localStorage.setItem('mg_keys',JSON.stringify(k));fetch(DB+'/config/pub.json',{method:'PUT',body:JSON.stringify(k.pub)}).then(function(){status();toast('Clés importées')})}catch(e){toast('Sauvegarde invalide',true)}})};
 function dec(key,b){var bin=atob(b),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return crypto.subtle.decrypt({name:'RSA-OAEP'},key,u).then(function(r){return new TextDecoder().decode(r)})}
 window.viewCreds=function(id){var k=KEYS();if(!k){toast('Clé privée absente sur cet appareil',true);return}
 fetch(DB+'/commandes/'+id+'.json').then(function(r){return r.json()}).then(function(o){if(!o||!o.enc){toast('Aucun identifiant',true);return}
 return crypto.subtle.importKey('jwk',k.priv,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']).then(function(pk){return Promise.all([dec(pk,o.enc.acc),dec(pk,o.enc.pw)])}).then(function(a){ov(['Connexion : '+(o.log||''),'Identifiant : '+a[0],'Mot de passe : '+a[1],'ID joueur : '+(o.id||''),'Pseudo FF : '+(o.pseudo||''),'Tel : '+(o.tel||'')])})}).catch(function(){toast('Déchiffrement impossible (mauvaise clé ?)',true)})};
-var t=document.getElementById('tab-stats');if(t)t.insertAdjacentHTML('afterbegin','<div class=card><h3>🔐 Fiarovana identifiants</h3><p id=keyStatus></p><div class=flex style="margin-top:10px"><div class=gb onclick="genKeys()">Créer les clés</div><div class=yb onclick="copyKeys()">Copier sauvegarde</div></div><div class=bb style="margin-top:8px" onclick="importKeys()">Importer sauvegarde</div></div>');
+var t=document.getElementById('tab-stats');if(t)t.insertAdjacentHTML('afterbegin','<div class=card><h3>Fiarovana identifiants</h3><p id=keyStatus></p><div class=flex style="margin-top:10px"><div class=gb onclick="genKeys()">Créer les clés</div><div class=yb onclick="copyKeys()">Copier sauvegarde</div></div><div class=bb style="margin-top:8px" onclick="importKeys()">Importer sauvegarde</div></div>');
 status();
 })();
 </script>
@@ -723,12 +776,12 @@ function sample(){var g=st.game=='ALL'?games()[0]:st.game,L=DATA[g]||{},c=st.cat
 var tg=(st.game=='ALL'?'Tous les jeux':st.game)+(st.cat?' › '+st.cat:'')+(st.packs.length?' › '+st.packs.length+' pack(s)':'');
 var ex=a?'<br>Exemple : '+Number(a[1]).toLocaleString()+' Ar → <b>'+(Math.round(a[1]*(100-st.pct)/100/100)*100).toLocaleString()+' Ar</b>':'';
 return '<div class=ord style="margin-top:12px;border-left-color:#E11D2E">'+E(tg)+' : <b>-'+st.pct+'%</b>'+ex+'</div>'}
-function render(){var h='<label>🎮 Jeu</label><div class=chips>'+chip(st.game=='ALL','Tous les jeux',"prPick('game',-1)")+games().map(function(g,i){return chip(st.game==g,E(g),"prPick('game',"+i+")")}).join('')+'</div>';
-if(st.game!='ALL'){h+='<label>📂 Catégorie</label><div class=chips>'+chip(!st.cat,'Toutes',"prPick('cat',-1)")+cats().map(function(c,i){return chip(st.cat==c,E(c),"prPick('cat',"+i+")")}).join('')+'</div>'}
-if(st.cat){h+='<label>📦 Packs (un ou plusieurs)</label><div class=chips style="flex-wrap:wrap;white-space:normal">'+chip(!st.packs.length,'Tous',"prPick('pack',-1)")+packs().map(function(n,i){return chip(st.packs.indexOf(n)>=0,E(n),"prPick('pack',"+i+")")}).join('')+'</div>'}
-h+='<label>🏷️ Réduction</label><div class=chips>'+PCT.map(function(v){return chip(st.pct==v,'-'+v+'%','prPct('+v+')')}).join('')+'</div><input id=prPct type=number min=1 max=90 placeholder="Autre % (1 à 90)" value="'+(PCT.indexOf(st.pct)<0?st.pct:'')+'" oninput="prPct(this.value,1)">';
+function render(){var h='<label>Jeu</label><div class=chips>'+chip(st.game=='ALL','Tous les jeux',"prPick('game',-1)")+games().map(function(g,i){return chip(st.game==g,E(g),"prPick('game',"+i+")")}).join('')+'</div>';
+if(st.game!='ALL'){h+='<label>Catégorie</label><div class=chips>'+chip(!st.cat,'Toutes',"prPick('cat',-1)")+cats().map(function(c,i){return chip(st.cat==c,E(c),"prPick('cat',"+i+")")}).join('')+'</div>'}
+if(st.cat){h+='<label>Packs (un ou plusieurs)</label><div class=chips style="flex-wrap:wrap;white-space:normal">'+chip(!st.packs.length,'Tous',"prPick('pack',-1)")+packs().map(function(n,i){return chip(st.packs.indexOf(n)>=0,E(n),"prPick('pack',"+i+")")}).join('')+'</div>'}
+h+='<label>Réduction</label><div class=chips>'+PCT.map(function(v){return chip(st.pct==v,'-'+v+'%','prPct('+v+')')}).join('')+'</div><input id=prPct type=number min=1 max=90 placeholder="Autre % (1 à 90)" value="'+(PCT.indexOf(st.pct)<0?st.pct:'')+'" oninput="prPct(this.value,1)">';
 h+='<label>Durée (le client voit le compte à rebours)</label><div class=chips id=prDurRow>'+DUR.map(function(d){return chip(st.dur==d[1],d[0],'prDur('+d[1]+')')}).join('')+'</div><input id=prDurMin type=number min=1 placeholder="Autre durée (minutes)" value="'+(DUR.some(function(d){return d[1]==st.dur})?'':Math.round(st.dur*60))+'" oninput="prDurMin(this.value)">';
-h+='<label>Message (facultatif)</label><input id=prLabel placeholder="Ex: Promo week-end" value="'+E(st.label)+'" oninput="prLbl(this.value)"><div id=prSample>'+sample()+'</div><div class=bb style="margin-top:12px" onclick="savePromo()">🏷️ Appliquer la réduction</div>';
+h+='<label>Message (facultatif)</label><input id=prLabel placeholder="Ex: Promo week-end" value="'+E(st.label)+'" oninput="prLbl(this.value)"><div id=prSample>'+sample()+'</div><div class=bb style="margin-top:12px" onclick="savePromo()">Appliquer la réduction</div>';
 document.getElementById('prUI').innerHTML=h;sig=JSON.stringify(DATA).length+games().join()}
 window.prPick=function(k,i){if(k=='game'){st.game=i<0?'ALL':games()[i];st.cat='';st.packs=[]}else if(k=='cat'){st.cat=i<0?'':cats()[i];st.packs=[]}else if(i<0){st.packs=[]}else{var n=packs()[i],x=st.packs.indexOf(n);if(x<0)st.packs.push(n);else st.packs.splice(x,1)}render()};
 window.prPct=function(v,inp){st.pct=parseInt(v,10)||0;if(inp){document.getElementById('prSample').innerHTML=sample()}else render()};
@@ -736,12 +789,12 @@ window.prDur=function(v){st.dur=v;render()};
 window.prDurMin=function(v){var m=parseInt(v,10);st.dur=m>0?m/60:0;document.querySelectorAll('#prDurRow .chip').forEach(function(c){c.classList.remove('on')})};
 window.prLbl=function(v){st.label=v};
 function desc(p,k){var g=p.game||k;return (g=='ALL'?'Tous les jeux':g)+(p.cat?' › '+p.cat:'')+(p.packs&&p.packs.length?' › '+p.packs.join(', '):'')}
-window.loadPromoAdmin=function(){fetch(DB+'/promo.json').then(function(r){var dh=r.headers.get('Date');if(dh){var t=Date.parse(dh);if(t)AOFF=t-Date.now()}return r.json()}).then(function(v){var b=document.getElementById('prList');if(!v||!Object.keys(v).length){b.innerHTML='<p>Aucune réduction active.</p>';return}var h='<label>Réductions enregistrées</label>';Object.keys(v).forEach(function(k){var p=v[k];if(!p)return;if(p.end&&p.end<SN()){fetch(DB+'/promo/'+k+'.json',{method:'DELETE'});return}var fin=p.end?(p.end<SN()?'⏹ terminée':'jusqu\'au '+new Date(p.end).toLocaleString()):'sans date de fin';h+='<div class=ord style="border-left-color:#E11D2E"><b>-'+p.pct+'%</b> - '+E(desc(p,k))+'<br><small style="color:#8B96AD">'+E(p.label||'')+' '+fin+'</small><div class=bb style="margin-top:8px;padding:10px" onclick="delPromo(\''+encodeURIComponent(k)+'\')">🗑️ Supprimer</div></div>'});b.innerHTML=h}).catch(function(){})};
+window.loadPromoAdmin=function(){fetch(DB+'/promo.json').then(function(r){var dh=r.headers.get('Date');if(dh){var t=Date.parse(dh);if(t)AOFF=t-Date.now()}return r.json()}).then(function(v){var b=document.getElementById('prList');if(!v||!Object.keys(v).length){b.innerHTML='<p>Aucune réduction active.</p>';return}var h='<label>Réductions enregistrées</label>';Object.keys(v).forEach(function(k){var p=v[k];if(!p)return;if(p.end&&p.end<SN()){fetch(DB+'/promo/'+k+'.json',{method:'DELETE'});return}var fin=p.end?(p.end<SN()?'terminée':'jusqu\'au '+new Date(p.end).toLocaleString()):'sans date de fin';h+='<div class=ord style="border-left-color:#E11D2E"><b>-'+p.pct+'%</b> - '+E(desc(p,k))+'<br><small style="color:#8B96AD">'+E(p.label||'')+' '+fin+'</small><div class=bb style="margin-top:8px;padding:10px" onclick="delPromo(\''+encodeURIComponent(k)+'\')">Supprimer</div></div>'});b.innerHTML=h}).catch(function(){})};
 window.savePromo=function(){if(!(st.pct>=1&&st.pct<=90)){toast('Pourcentage entre 1 et 90',true);return}
 var o={game:st.game,pct:st.pct,label:st.label.trim(),end:st.dur?SN()+st.dur*3600000:0,ts:Date.now()};if(st.cat)o.cat=st.cat;if(st.packs.length)o.packs=st.packs.slice();
-fetch(DB+'/promo/p'+Date.now().toString(36)+'.json',{method:'PUT',body:JSON.stringify(o)}).then(function(){toast('✅ Réduction -'+st.pct+'% appliquée - le client la voit');loadPromoAdmin()}).catch(function(){toast('Erreur',true)})};
+fetch(DB+'/promo/p'+Date.now().toString(36)+'.json',{method:'PUT',body:JSON.stringify(o)}).then(function(){toast('Réduction -'+st.pct+'% appliquée - le client la voit');loadPromoAdmin()}).catch(function(){toast('Erreur',true)})};
 window.delPromo=function(k){fetch(DB+'/promo/'+k+'.json',{method:'DELETE'}).then(function(){toast('Réduction supprimée');loadPromoAdmin()}).catch(function(){toast('Erreur',true)})};
-var t=document.getElementById('tab-tarifs');if(t){t.insertAdjacentHTML('afterbegin','<div class=card><h3>🏷️ Réductions de prix</h3><p>Choisissez le jeu, la catégorie et les packs. Le client voit le prix barré, le nouveau prix et un badge -%.</p><div id=prUI></div><div id=prList style="margin-top:14px"></div></div>');render();loadPromoAdmin();
+var t=document.getElementById('tab-tarifs');if(t){t.insertAdjacentHTML('afterbegin','<div class=card><h3>Réductions de prix</h3><p>Choisissez le jeu, la catégorie et les packs. Le client voit le prix barré, le nouveau prix et un badge -%.</p><div id=prUI></div><div id=prList style="margin-top:14px"></div></div>');render();loadPromoAdmin();
 setInterval(function(){if(sig!==JSON.stringify(DATA).length+games().join())render()},3000)}
 })();
 </script>
@@ -764,7 +817,7 @@ Notification.requestPermission().then(function(p){if(p!=='granted')throw new Err
 .then(function(){st('Actif sur cet appareil.');toast('Notifications en arrière-plan activées')})
 .catch(function(e){toast(e&&e.message=='perm'?'Notification refusée':'Activation impossible (site en https ?)',true)})};
 var t=document.getElementById('tab-stats');if(t){
-window.mgTestPing=function(){try{fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:'mgstore-62d2e19b3bed',title:'🔔 Test MG STORE',message:'Miasa tsara ! Notification + sonnerie OK.',priority:5,tags:['bell']})}).then(function(){toast('Test envoyé','ok')}).catch(function(){toast('Erreur',true)})}catch(e){toast('Erreur',true)}};
+window.mgTestPing=function(){try{fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:'mgstore-62d2e19b3bed',title:'Test MG STORE',message:'Miasa tsara ! Notification + sonnerie OK.',priority:5,tags:['bell']})}).then(function(){toast('Test envoyé','ok')}).catch(function(){toast('Erreur',true)})}catch(e){toast('Erreur',true)}};
 t.insertAdjacentHTML('afterbegin','<div class=card><h3>Notifications en arrière-plan</h3><p id=pushStatus>Recevez une notification sur ce téléphone à chaque nouvelle commande, même si Chrome est fermé.</p><div class=bb style="margin-top:10px" onclick="enablePush()">Activer sur cet appareil</div></div>');
 if('serviceWorker' in navigator&&'PushManager' in window){navigator.serviceWorker.getRegistration('sw.js').then(function(r){return r&&r.pushManager.getSubscription()}).then(function(s){if(s)st('Actif sur cet appareil.')}).catch(function(){})}}
 })();
@@ -782,7 +835,7 @@ play();alertTimer=setInterval(function(){n++;if(n>=3||fb){clearInterval(alertTim
 
 function paintAdm(m){['Auto','On','Off'].forEach(function(k){document.getElementById('st'+k).className=(m.toLowerCase()==k.toLowerCase())?'act':''})}
 function admAutoNow(){var h=(new Date().getUTCHours()+3)%24;return h>=5&&h<23}
-function setMode(m){paintAdm(m);var on=m=='auto'?admAutoNow():m=='on';fetch(DB+'/status.json',{method:'PUT',body:JSON.stringify({mode:m,online:on,ts:Date.now()})}).then(function(r){if(!r.ok)throw 0;toast(m=='auto'?'⏰ Mode Auto : en ligne 5h–23h, hors ligne 23h–5h':on?'✅ Vous êtes En ligne':'⏸ Vous êtes Hors ligne')}).catch(function(){toast('Erreur de connexion',true)})}
+function setMode(m){paintAdm(m);var on=m=='auto'?admAutoNow():m=='on';fetch(DB+'/status.json',{method:'PUT',body:JSON.stringify({mode:m,online:on,ts:Date.now()})}).then(function(r){if(!r.ok)throw 0;toast(m=='auto'?'Mode Auto : en ligne 5h–23h, hors ligne 23h–5h':on?'Vous êtes En ligne':'Vous êtes Hors ligne')}).catch(function(){toast('Erreur de connexion',true)})}
 function loadAdm(){fetch(DB+'/status.json').then(function(r){return r.json()}).then(function(v){paintAdm(!v?'auto':(v.mode||(v.online===false?'off':'on')))}).catch(function(){})}
 loadAdm();
 </script>
@@ -802,12 +855,12 @@ function loadInstalls(){var l=document.getElementById('insList');fetch(DB+'/inst
 function renderInstalls(){if(!insData)return;var q=(document.getElementById('searchIns').value||'').toLowerCase();
 var all=Object.keys(insData).map(function(k){var d=insData[k]||{};d._id=k;return d}).sort(function(a,b){return (b.last||b.ts||0)-(a.last||a.ts||0)});
 var c={apk:0,pwa:0,download:0,acc:0};all.forEach(function(d){if(c[d.mode]!==undefined)c[d.mode]++;if(d.uid)c.acc++});
-document.getElementById('insSum').innerHTML='<div class=stat><div><b>'+c.apk+'</b><br><small>APK installé</small></div><div><b>'+c.pwa+'</b><br><small>PWA installée</small></div><div><b>'+c.acc+'</b><br><small>Avec compte</small></div></div><div style="font-size:11px;color:#94A3B8;margin-top:6px">⬇️ Clic télécharger : '+c.download+' · Total appareils : '+all.length+'</div>';
+document.getElementById('insSum').innerHTML='<div class=stat><div><b>'+c.apk+'</b><br><small>APK installé</small></div><div><b>'+c.pwa+'</b><br><small>PWA installée</small></div><div><b>'+c.acc+'</b><br><small>Avec compte</small></div></div><div style="font-size:11px;color:#94A3B8;margin-top:6px">Clic télécharger : '+c.download+' · Total appareils : '+all.length+'</div>';
 var rows=all.filter(function(d){return !q||((d.nom||'')+(d.email||'')+(d.tel||'')+(d.model||'')).toLowerCase().indexOf(q)>-1});
-var ic={apk:'🤖 APK',pwa:'📲 PWA',download:'⬇️ Téléchargé'};
+var ic={apk:'APK',pwa:'PWA',download:'Téléchargé'};
 function dt(t){return t?new Date(t).toLocaleString('fr-FR'):'-'}
 function e(x){return String(x==null?'':x).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
-document.getElementById('insList').innerHTML=rows.length?rows.map(function(d){return '<div class=ord><b>'+(ic[d.mode]||e(d.mode))+'</b> · '+e(d.model||'?')+'<br>'+(d.uid?'👤 '+e(d.nom||'')+'<br>✉️ '+e(d.email||'')+(d.tel?'<br>📞 '+e(d.tel):''):'<span style="color:#EAB308">Pas encore de compte</span>')+'<br><small style="color:#94A3B8">Installé : '+dt(d.ts)+'<br>Dernière ouverture : '+dt(d.last)+'</small></div>'}).join(''):'Aucune installation.'}
+document.getElementById('insList').innerHTML=rows.length?rows.map(function(d){return '<div class=ord><b>'+(ic[d.mode]||e(d.mode))+'</b> · '+e(d.model||'?')+'<br>'+(d.uid?''+e(d.nom||'')+'<br>'+e(d.email||'')+(d.tel?'<br>'+e(d.tel):''):'<span style="color:#EAB308">Pas encore de compte</span>')+'<br><small style="color:#94A3B8">Installé : '+dt(d.ts)+'<br>Dernière ouverture : '+dt(d.last)+'</small></div>'}).join(''):'Aucune installation.'}
 </script>
 
 <style>.pill{padding:10px 16px;border-radius:999px;border:1px solid #334155;font-weight:700;font-size:14px;cursor:pointer;color:#CBD5E1}.pill.on{background:#E11D2E;border-color:#E11D2E;color:#fff}
@@ -817,9 +870,9 @@ var nfType='promo';function nfPick(el,v){nfType=v;document.querySelectorAll('#nf
 window.alert=function(m){try{toast(String(m))}catch(e){}};
 function nfEsc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
 function loadNotifs(){var l=document.getElementById('nfL');fetch(DB+'/notifs.json?orderBy=%22%24key%22&limitToLast=30').then(function(r){return r.json()}).then(function(v){v=v||{};var a=Object.keys(v).map(function(k){var n=v[k]||{};n.k=k;return n}).sort(function(x,y){return(y.ts||0)-(x.ts||0)});
-l.innerHTML=a.length?a.map(function(n){return '<div class=ord><b>'+nfEsc(n.title)+'</b> <small style="color:#94A3B8">'+nfEsc(n.type||'')+'</small><br>'+nfEsc(n.body||'')+'<br><small style="color:#94A3B8">'+new Date(n.ts||0).toLocaleString('fr-FR')+'</small><div class=rb style="margin-top:6px" onclick="delNotif(\''+n.k+'\')">🗑 Supprimer</div></div>'}).join(''):'Aucune notification envoyée.'}).catch(function(){l.innerHTML='Erreur de connexion.'})}
+l.innerHTML=a.length?a.map(function(n){return '<div class=ord><b>'+nfEsc(n.title)+'</b> <small style="color:#94A3B8">'+nfEsc(n.type||'')+'</small><br>'+nfEsc(n.body||'')+'<br><small style="color:#94A3B8">'+new Date(n.ts||0).toLocaleString('fr-FR')+'</small><div class=rb style="margin-top:6px" onclick="delNotif(\''+n.k+'\')">Supprimer</div></div>'}).join(''):'Aucune notification envoyée.'}).catch(function(){l.innerHTML='Erreur de connexion.'})}
 function sendNotif(){var t=document.getElementById('nfT').value.trim(),b=document.getElementById('nfB').value.trim(),y=nfType;if(!t){alert('Titre requis');return}
-fetch(DB+'/notifs.json',{method:'POST',body:JSON.stringify({title:t,body:b,type:y,ts:Date.now()})}).then(function(r){if(!r.ok)throw 0;document.getElementById('nfT').value='';document.getElementById('nfB').value='';loadNotifs();alert('Notification envoyée ✅')}).catch(function(){alert('Erreur: notification non envoyée')})}
+fetch(DB+'/notifs.json',{method:'POST',body:JSON.stringify({title:t,body:b,type:y,ts:Date.now()})}).then(function(r){if(!r.ok)throw 0;document.getElementById('nfT').value='';document.getElementById('nfB').value='';loadNotifs();alert('Notification envoyée ')}).catch(function(){alert('Erreur: notification non envoyée')})}
 function delNotif(k){if(!confirm('Supprimer cette notification ?'))return;fetch(DB+'/notifs/'+k+'.json',{method:'DELETE'}).then(loadNotifs)}
 </script>
 
@@ -850,10 +903,10 @@ if(row)[].forEach.call(row.children,function(b,i){if(i==0)b.classList.add('sel')
 (function(){
 var K='mgadm_ver';
 function card(){var t=document.getElementById('tab-notifs');if(!t||document.getElementById('updCard'))return;
-t.insertAdjacentHTML('afterbegin','<div class=card id=updCard><h3>📲 Mise à jour application</h3><p>Rehefa vita ny fanovana vaovao dia tsindrio eto: hiseho ny « Mise à jour disponible » any amin\'ny client sy admin. Mivantana ao anaty app ny update (tsy mila lien na APK vaovao raha ny html ihany no niova): alefaso aloha ny html vaovao ao amin\'ny GitHub Pages, dia tsindrio eto.</p><label>Hafatra (tsy voatery)</label><input id=upMsg placeholder="Une nouvelle version de MG STORE est prête."><label>Lien APK client (tsy voatery)</label><input id=upUrl placeholder="https://github.com/.../MG_STORE.apk"><label>Lien APK admin (tsy voatery)</label><input id=upUrlA placeholder="https://github.com/.../MG_ADMIN.apk"><div class=bb style="margin-top:10px" onclick="publishUpdate()">🚀 Publier la mise à jour</div></div>');
+t.insertAdjacentHTML('afterbegin','<div class=card id=updCard><h3>Mise à jour application</h3><p>Rehefa vita ny fanovana vaovao dia tsindrio eto: hiseho ny « Mise à jour disponible » any amin\'ny client sy admin. Mivantana ao anaty app ny update (tsy mila lien na APK vaovao raha ny html ihany no niova): alefaso aloha ny html vaovao ao amin\'ny GitHub Pages, dia tsindrio eto.</p><label>Hafatra (tsy voatery)</label><input id=upMsg placeholder="Une nouvelle version de MG STORE est prête."><label>Lien APK client (tsy voatery)</label><input id=upUrl placeholder="https://github.com/.../MG_STORE.apk"><label>Lien APK admin (tsy voatery)</label><input id=upUrlA placeholder="https://github.com/.../MG_ADMIN.apk"><div class=bb style="margin-top:10px" onclick="publishUpdate()">Publier la mise à jour</div></div>');
 fetch(DB+'/appupdate.json').then(function(r){return r.json()}).then(function(u){if(!u)return;if(u.msg)document.getElementById('upMsg').value=u.msg;if(u.url)document.getElementById('upUrl').value=u.url;if(u.urlAdmin)document.getElementById('upUrlA').value=u.urlAdmin}).catch(function(){})}
 window.publishUpdate=function(){var o={v:Date.now(),msg:document.getElementById('upMsg').value.trim(),url:document.getElementById('upUrl').value.trim(),urlAdmin:document.getElementById('upUrlA').value.trim()};
-fetch(DB+'/appupdate.json',{method:'PUT',body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw 0;try{localStorage.setItem(K,String(o.v))}catch(e){}toast('✅ Mise à jour publiée : le client la voit')}).catch(function(){toast('Erreur de connexion',true)})};
+fetch(DB+'/appupdate.json',{method:'PUT',body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw 0;try{localStorage.setItem(K,String(o.v))}catch(e){}toast('Mise à jour publiée : le client la voit')}).catch(function(){toast('Erreur de connexion',true)})};
 setInterval(card,1500);
 function isApp(){return /MGStoreApp/.test(navigator.userAgent)}
 function show(u){if(document.getElementById('updBn'))return;var d=document.createElement('div');d.id='updBn';
@@ -897,7 +950,7 @@ if(document.body)chk();else document.addEventListener('DOMContentLoaded',functio
 var NEWP=[['630 + 63',30000],['740 + 74',35000],['840 + 84',40000],['1290 + 129',50000],['1500 + 150',66000],['2730 + 273',119000],['3810 + 381',165000],['4930 + 493',210000],['5480 + 548',230000],['9220 + 922',386000],['22000 + 2200',890000],['92400 + 9240',3622000]];
 function tot(n){var m=String(n).match(/^\s*(\d+)\s*\+\s*(\d+)\s*$/);return m?(+m[1])+(+m[2]):0}
 function card(){var t=document.getElementById('tab-notifs');if(!t||document.getElementById('ffCard'))return;
-t.insertAdjacentHTML('afterbegin','<div class=card id=ffCard><h3>💎 Tarifs Free Fire TOP-UP</h3><p>Manampy ny pack tsy mbola ao (630+63 ... 92400+9240) ary mandamina ny lisitra araka ny vidiny. Tsy mamafa na manova ny pack efa ao.</p><div class=bb onclick="importFF()">➕ Ampiana + alamina ny TOP-UP Free Fire</div></div>')}
+t.insertAdjacentHTML('afterbegin','<div class=card id=ffCard><h3>Tarifs Free Fire TOP-UP</h3><p>Manampy ny pack tsy mbola ao (630+63 ... 92400+9240) ary mandamina ny lisitra araka ny vidiny. Tsy mamafa na manova ny pack efa ao.</p><div class=bb onclick="importFF()">Ampiana + alamina ny TOP-UP Free Fire</div></div>')}
 setInterval(card,1500);
 setTimeout(function(){fetch(DB+'/tarifsSeed.json').then(function(r){return r.json()}).then(function(v){if(v==='ff3')return;if(window.importFF)importFF()}).catch(function(){})},5000);
 window.importFF=function(){fetch(DB+'/tarifs.json').then(function(r){return r.json()}).then(function(v){
@@ -907,24 +960,24 @@ L.forEach(function(p){have[String(p[0]).replace(/\s+/g,'')]=1});var add=0;
 NEWP.forEach(function(p){if(!have[p[0].replace(/\s+/g,'')]){L.push([p[0],p[1]]);add++}});
 L.sort(function(x,y){return (x[1]-y[1])||(tot(x[0])-tot(y[0]))});
 v['Free Fire']['TOP-UP']=L;
-return fetch(DB+'/tarifs.json',{method:'PUT',body:JSON.stringify(v)}).then(function(r){if(!r.ok)throw 0;DATA=v;try{renderTarifChips()}catch(e){}fetch(DB+'/tarifsSeed.json',{method:'PUT',body:'"ff3"'});toast('✅ '+add+' pack vaovao nampiana. Alamina araka ny vidiny.')})}).catch(function(){toast('Erreur de connexion',true)})};
+return fetch(DB+'/tarifs.json',{method:'PUT',body:JSON.stringify(v)}).then(function(r){if(!r.ok)throw 0;DATA=v;try{renderTarifChips()}catch(e){}fetch(DB+'/tarifsSeed.json',{method:'PUT',body:'"ff3"'});toast(''+add+' pack vaovao nampiana. Alamina araka ny vidiny.')})}).catch(function(){toast('Erreur de connexion',true)})};
 })();
 </script>
 
 <style>.cpb{display:inline-block;margin-left:8px;padding:3px 10px;border-radius:10px;background:#1E2536;border:1px solid #33405e;color:#60A5FA;font-weight:700;font-size:12px;cursor:pointer}</style>
 <script>
-function cpTxt(t){t=String(t==null?'':t);var ok=function(){toast('📋 Copié : '+t)},ko=function(){try{var x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();ok()}catch(e){toast('Copie impossible',true)}};try{navigator.clipboard.writeText(t).then(ok).catch(ko)}catch(e){ko()}}
-function cpBtn(v,l){if(v==null||v==='')return '';return '<span class=cpb data-c="'+String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'" onclick="event.stopPropagation();cpTxt(this.dataset.c)">📋 '+l+'</span>'}
+function cpTxt(t){t=String(t==null?'':t);var ok=function(){toast('Copié : '+t)},ko=function(){try{var x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();ok()}catch(e){toast('Copie impossible',true)}};try{navigator.clipboard.writeText(t).then(ok).catch(ko)}catch(e){ko()}}
+function cpBtn(v,l){if(v==null||v==='')return '';return '<span class=cpb data-c="'+String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'" onclick="event.stopPropagation();cpTxt(this.dataset.c)">'+l+'</span>'}
 </script>
 
 <script>
 window.setStep=function(k,n,cur){if(n>1&&cur<n-1){toast('Confirmez d\'abord l\'étape précédente',true);return}
 var v=cur>=n?n-1:n,p={pstep:v};if(v===n)p['pAt'+n]=Date.now();
-fetch(DB+'/commandes/'+k+'.json',{method:'PATCH',body:JSON.stringify(p)}).then(function(r){if(!r.ok)throw 0;toast(v<n?'↩️ Étape annulée':(n==1?'💳 Paiement confirmé':'🔍 Vérification confirmée'));if(typeof loadOrders==='function')loadOrders()}).catch(function(){toast('Erreur de connexion',true)})};
+fetch(DB+'/commandes/'+k+'.json',{method:'PATCH',body:JSON.stringify(p)}).then(function(r){if(!r.ok)throw 0;toast(v<n?'Étape annulée':(n==1?'Paiement confirmé':'Vérification confirmée'));if(typeof loadOrders==='function')loadOrders()}).catch(function(){toast('Erreur de connexion',true)})};
 </script>
 
 <script>
-function soldeLine(o){if(o.meth!=='SOLDE'||!o.uid)return '';var v='…';try{if(walTx&&Object.keys(walTx).length)v=walBal(o.uid,'',walTx).toLocaleString()+' Ar'}catch(e){}return '<br>💰 Solde du compte (après achat) : <b style="color:#4ADE80">'+v+'</b>'}
+function soldeLine(o){if(o.meth!=='SOLDE'||!o.uid)return '';var v='…';try{if(walTx&&Object.keys(walTx).length)v=walBal(o.uid,'',walTx).toLocaleString()+' Ar'}catch(e){}return '<br>Solde du compte (après achat) : <b style="color:#4ADE80">'+v+'</b>'}
 (function(){function w(){fetch(DB+'/wallet_tx.json').then(function(r){return r.json()}).then(function(v){if(v&&!v.error){var had=Object.keys(walTx).length;walTx=v;if(!had&&typeof loadOrders==='function')loadOrders()}}).catch(function(){})}setTimeout(w,2500);setInterval(w,15000)})();
 </script>
 <!-- ===== NOEL / CHRISTMAS (auto: 1 déc → 6 jan) ===== -->
@@ -1120,4 +1173,7 @@ function mgFetePick(now){var DAY=864e5,Y=now.getFullYear(),T=new Date(Y,now.getM
 
 
 <!-- ===== /NOEL ===== -->
+<script id="mgSetFil">
+window.setFil=function(v){filterOrd=v;try{loadOrders()}catch(e){}var b=document.getElementById('segFil');if(b)Array.prototype.forEach.call(b.children,function(d){d.classList.toggle('act',d.getAttribute('data-f')===v)})};
+</script>
 </body></html>
