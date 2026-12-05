@@ -833,6 +833,21 @@ html body .heroL .hg b{font-size:10px}
 /* Packs : fond noir plein, diamants plus petits et entiers */
 html body #packs .pk .pi{background:#000!important;border:0!important;padding:0!important;overflow:hidden!important}
 html body #packs .pk .pi img,html body #packs.L .pk .pi img{background:#000!important;object-fit:contain!important;box-sizing:border-box!important;padding:10%!important;border:0!important;border-radius:inherit!important;width:100%!important;height:100%!important}
+
+/* Packs Level Up / Booyah Pass : fond blanc complet (plus de cadre noir) */
+html body #packs .pk .pi.mgW,html body #packs .pk .pi:has(img[src*="zvyxv1Mg"]),html body #packs .pk .pi:has(img[src*="W1TfmxJ3"]){background:#fff!important}
+html body #packs .pk .pi.mgW img,html body #packs .pk .pi:has(img[src*="zvyxv1Mg"]) img,html body #packs .pk .pi:has(img[src*="W1TfmxJ3"]) img{background:#fff!important;padding:4%!important}
+/* Slide d'accueil n°1 : badge sous le logo, change avec la fête */
+.carouselSlide:first-child::before{content:"⚡ Livraison 1–10 min";position:absolute;right:14px;bottom:7px;width:112px;box-sizing:border-box;padding:4px 6px;border-radius:999px;text-align:center;font-size:10px;font-weight:800;line-height:1.1;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(135deg,#e11d2e,#7f0d17);border:1px solid rgba(255,255,255,.22);box-shadow:0 3px 10px rgba(0,0,0,.5);pointer-events:none;z-index:3;animation:mgBadge 2.4s ease-in-out infinite}
+body.fete-on .carouselSlide:first-child::before{background:linear-gradient(135deg,var(--fg1,#e11d2e),var(--fg2,#7f0d17));content:var(--fsplash,"🎉 Fête")}
+body.fete-noel .carouselSlide:first-child::before{content:"🎄 Joyeux Noël"}
+body.fete-an .carouselSlide:first-child::before{content:"🎆 Bonne année"}
+body.fete-val .carouselSlide:first-child::before{content:"💘 Saint-Valentin"}
+body.fete-paq .carouselSlide:first-child::before{content:"🐣 Joyeuses Pâques"}
+body.fete-ind .carouselSlide:first-child::before{content:"🇲🇬 Indépendance"}
+body.fete-hal .carouselSlide:first-child::before{content:"🎃 Happy Halloween"}
+@keyframes mgBadge{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.carouselSlide:first-child::before{animation:none}}
 </style>
 </head><body><div id="mgSplash"><div class="sp-w"><div class="sp-ring"></div><img src="https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg" alt=""></div><div class="sp-t">MG <span>STORE</span></div><div class="sp-d"><i></i><i></i><i></i></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2378,6 +2393,14 @@ function fix(){var m=document.getElementById('botModal');if(!m)return;var u=logo
 m.querySelectorAll('.bhAv').forEach(function(a){var i=a.querySelector('img');if(!i){a.innerHTML='';i=document.createElement('img');i.alt='';a.appendChild(i)}if(i.getAttribute('src')!==u)i.src=u});
 m.querySelectorAll('.bm .bav').forEach(function(a){var i=a.querySelector('img');if(!i){a.innerHTML='';i=document.createElement('img');i.alt='';a.appendChild(i)}if(i.getAttribute('src')!==u)i.src=u})}
 function start(){fix();var m=document.getElementById('botModal');if(m)new MutationObserver(fix).observe(m,{childList:true,subtree:true});setInterval(fix,1000)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+<script>
+(function(){
+var W=['zvyxv1Mg','W1TfmxJ3'];
+function mark(){document.querySelectorAll('#packs .pk .pi').forEach(function(p){var im=p.querySelector('img'),w=false;if(im){var u=im.getAttribute('src')||'';w=W.some(function(c){return u.indexOf(c)>-1})}p.classList.toggle('mgW',w)})}
+function start(){mark();var b=document.getElementById('packs');if(b)new MutationObserver(mark).observe(b,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});setInterval(mark,700)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
