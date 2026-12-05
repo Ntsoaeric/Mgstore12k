@@ -818,7 +818,22 @@ body.fete-paq .livR .e1::before{content:"🐣"}body.fete-paq .livR .e2::before{c
 body.fete-ind .livR .e1::before{content:"🇲🇬"}body.fete-ind .livR .e2::before{content:"🎉"}
 body.fete-hal .livR .e1::before{content:"🎃"}body.fete-hal .livR .e2::before{content:"👻"}
 </style>
-<style>/* Fond Assistant = logo MG STORE */#botModal .sh{position:relative}#botModal .sh::before{content:"";position:absolute;inset:0;background:var(--mgLogo,url('https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg')) center 52%/62% no-repeat;opacity:.09;pointer-events:none;z-index:0;border-radius:inherit}#botModal .sh>*{position:relative;z-index:1}</style>
+<style id="mgFix3">
+/* Fond Assistant = logo MG STORE */
+#botModal .sh{position:relative}
+#botModal .sh::before{content:"";position:absolute;inset:0;background:var(--mgLogo,url('https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg')) center 55%/70% no-repeat;opacity:.2;pointer-events:none;z-index:0;border-radius:inherit}
+#botModal .sh>*{position:relative;z-index:1}
+#botModal .bhAv img,#botModal .bm .bav img{object-fit:cover!important;background:#000}
+/* Hero : petits cadres = couleur du grand cadre, sans toucher le logo */
+html body .heroL .chooseBtn,html body .heroL .heroTrust,html body .heroL .hg{background:linear-gradient(135deg,#050506 0%,#17171b 100%)!important;border:1px solid rgba(255,255,255,.2)!important;box-shadow:none!important}
+html body .heroL .heroGames{flex-wrap:wrap;max-width:calc(100% - 134px);gap:5px}
+html body .heroL .hg{padding:4px 8px 4px 4px;gap:5px;max-width:100%}
+html body .heroL .hg img{width:22px;height:22px;border-radius:7px}
+html body .heroL .hg b{font-size:10px}
+/* Packs : fond noir plein, diamants plus petits et entiers */
+html body #packs .pk .pi{background:#000!important;border:0!important;padding:0!important;overflow:hidden!important}
+html body #packs .pk .pi img,html body #packs.L .pk .pi img{background:#000!important;object-fit:contain!important;box-sizing:border-box!important;padding:10%!important;border:0!important;border-radius:inherit!important;width:100%!important;height:100%!important}
+</style>
 </head><body><div id="mgSplash"><div class="sp-w"><div class="sp-ring"></div><img src="https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg" alt=""></div><div class="sp-t">MG <span>STORE</span></div><div class="sp-d"><i></i><i></i><i></i></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
@@ -2049,7 +2064,7 @@ if(document.body)chk();else document.addEventListener('DOMContentLoaded',functio
 </script>
 <div class="mo" id="setModal"><div class="sh">
 <div class="sht"><div class="ic" onclick="closeModal('setModal')"><svg class="i"><use href="#back"/></svg></div><b style="flex:1;margin-left:10px">Paramètres généraux</b><div class="ic" onclick="closeModal('setModal')"><svg class="i"><use href="#x"/></svg></div></div>
-<div class="sg"><h3>Taille de l'interface<span id="szV">80 %</span></h3><div class="sr"><div class="sb" onclick="setSz(-5)">&minus;</div><input id="szR" type="range" min="70" max="130" step="5" value="80" oninput="setSz(0,+this.value)"><div class="sb" onclick="setSz(5)">+</div></div><div class="sp">Agrandit ou réduit les textes et les boutons sur tout le site.</div></div>
+<div class="sg"><h3>Taille de l'interface<span id="szV">90 %</span></h3><div class="sr"><div class="sb" onclick="setSz(-5)">&minus;</div><input id="szR" type="range" min="70" max="130" step="5" value="90" oninput="setSz(0,+this.value)"><div class="sb" onclick="setSz(5)">+</div></div><div class="sp">Agrandit ou réduit les textes et les boutons sur tout le site.</div></div>
 <div class="sg"><h3>Thème</h3><div class="sk" id="thK"><div data-t="auto" onclick="setTh('auto')">Auto</div><div data-t="dark" onclick="setTh('dark')">Sombre</div><div data-t="light" onclick="setTh('light')">Clair</div></div><div class="sp">« Auto » suit le mode clair ou sombre de votre téléphone.</div></div>
 <div class="sf"><b onclick="setReset()">Réinitialiser</b><span>MG STORE · v1.0</span></div>
 </div></div>
@@ -2080,7 +2095,7 @@ setInterval(nvSync,500);nvSync();
 })();
 </script>
 <script>
-(function(){var SZ=80;try{SZ=+localStorage.getItem('mg_scale')||80}catch(e){}
+(function(){var SZ=90;try{SZ=+localStorage.getItem('mg_scale')||90}catch(e){}
 var zT=null;
 function fixZ(){var z=SZ/100,K=document.body.children,i,k;
 for(i=0;i<K.length;i++){k=K[i];if(k._zf){k.style.zoom='';k._zf=0}}
@@ -2094,7 +2109,7 @@ addEventListener('resize',fixZs);try{new MutationObserver(function(m){for(var i=
 window.setSz=function(d,v){SZ=Math.max(70,Math.min(130,v||SZ+d));try{localStorage.setItem('mg_scale',SZ)}catch(e){}ap()};
 function th(){var m='';try{m=localStorage.getItem('mg_theme_mode')||''}catch(e){}if(!m)m=document.documentElement.getAttribute('data-theme')||'dark';Array.prototype.forEach.call(document.querySelectorAll('#thK div'),function(d){d.classList.toggle('on',d.dataset.t==m)})}
 window.setTh=function(t){try{localStorage.setItem('mg_theme_mode',t)}catch(e){}applyTheme(t);th()};
-window.setReset=function(){SZ=80;try{localStorage.removeItem('mg_scale');localStorage.removeItem('mg_theme_mode')}catch(e){}ap();applyTheme('dark');th()};
+window.setReset=function(){SZ=90;try{localStorage.removeItem('mg_scale');localStorage.removeItem('mg_theme_mode')}catch(e){}ap();applyTheme('dark');th()};
 ap();th()})();
 </script>
 <script>
@@ -2352,6 +2367,17 @@ var A={ff:{n:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAY
 var T=[['imgFFHome','ff'],['hgFF','ff'],['imgPUBGHome','pubg'],['hgPUBG','pubg']];
 function put(){var x=document.body&&document.body.classList.contains('fete-noel');T.forEach(function(t){var e=document.getElementById(t[0]);if(!e)return;var u=A[t[1]][x?'x':'n'];if(e.getAttribute('src')!==u)e.src=u;e.style.objectPosition=t[1]==='pubg'?'50% 0%':'50% 8%'});/* Sary kely @ pejy lalao = mitovy @ sary cadre Jeux populaires */try{var m=x?'x':'n';IMG['Free Fire']=A.ff[m];IMG['PUBG Mobile']=A.pubg[m];if(typeof IMAGES!=='undefined'){IMAGES.ff=A.ff[m];IMAGES.pubg=A.pubg[m]}}catch(e){}try{var g=window.sel,k=g==='Free Fire'?'ff':g==='PUBG Mobile'?'pubg':null;if(k){var u2=A[k][x?'x':'n'];document.querySelectorAll('#bannerBox .gIc img').forEach(function(i){if(i.getAttribute('src')!==u2)i.src=u2;i.style.objectFit='cover';i.style.objectPosition=k==='pubg'?'50% 0%':'50% 8%'});var gi=document.querySelector('#bannerBox .gIc');if(gi&&!gi.querySelector('img')){var im=document.createElement('img');im.alt='';im.src=u2;gi.appendChild(im)}}}catch(e){}}
 function start(){put();var mo=new MutationObserver(put);T.forEach(function(t){var e=document.getElementById(t[0]);if(e)mo.observe(e,{attributes:true,attributeFilter:['src']})});mo.observe(document.body,{attributes:true,attributeFilter:['class']});var bx=document.getElementById('bannerBox');if(bx)mo.observe(bx,{childList:true,subtree:true});setInterval(put,800)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+<script>
+(function(){
+var DEF='https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg';
+function logo(){try{if(typeof IMAGES!=='undefined'&&IMAGES.logo)return IMAGES.logo}catch(e){}return DEF}
+function fix(){var m=document.getElementById('botModal');if(!m)return;var u=logo();
+m.querySelectorAll('.bhAv').forEach(function(a){var i=a.querySelector('img');if(!i){a.innerHTML='';i=document.createElement('img');i.alt='';a.appendChild(i)}if(i.getAttribute('src')!==u)i.src=u});
+m.querySelectorAll('.bm .bav').forEach(function(a){var i=a.querySelector('img');if(!i){a.innerHTML='';i=document.createElement('img');i.alt='';a.appendChild(i)}if(i.getAttribute('src')!==u)i.src=u})}
+function start(){fix();var m=document.getElementById('botModal');if(m)new MutationObserver(fix).observe(m,{childList:true,subtree:true});setInterval(fix,1000)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
