@@ -727,7 +727,7 @@ if(!rows.length){box.innerHTML='Aucun client.';return}
 box.innerHTML=rows.map(function(x){var u=x.u,nm=((u.prenom||'')+' '+(u.nom||'')).trim()||'Client';
 return'<div class="cvc"><div class="cvh">'+admAv(u.photo||'',(nm.charAt(0)||'C').toUpperCase())+'<div class="cvn"><b>'+escH(nm)+'</b><small>'+escH(u.email||'')+(u.tel?' · '+escH(u.tel):'')+'</small></div></div>'
 +'<div class="cls"><div><b>'+x.cmd+'</b><span>Commandes</span></div><div><b>'+x.total.toLocaleString()+' Ar</b><span>Total livré</span></div><div><b>'+walAmt(walBal(x.id))+'</b><span>Solde</span></div></div>'
-+'<div class="clm">'+(u.ts?'Inscrit le '+escH(new Date(u.ts).toLocaleDateString()):'')+(x.wait?' · '+x.wait+' en attente':'')+(x.last?' · dernière commande '+escH(fmtT(x.last)):'')+'</div></div>'}).join('')}
++'<div class="clm">'+(u.ts?'Inscrit le '+escH(new Date(u.ts).toLocaleDateString()):'')+(x.wait?' · '+x.wait+' en attente':'')+(x.last?' · dernière commande '+escH(fmtT(x.last)):'')+(u.last?' · connecté '+escH(fmtT(u.last))+(u.via?' ('+escH(u.via)+')':''):'')+'</div><div class="gb" style="margin-top:8px" onclick="resetPw(\''+escH(x.id)+'\')">Nouveau mot de passe</div></div>'}).join('')}
 function doDeleteConv(id){var g=msgGroups.filter(function(x){return x.id===id})[0];if(!g)return;try{var dv=g.items[0].m.dev;if(dv)fetch(DB+'/botReset/'+encodeURIComponent(dv)+'.json',{method:'PUT',body:String(Date.now())})}catch(e){}Promise.all(g.items.map(function(it){return fetch(DB+'/messages/'+it.k+'.json',{method:'DELETE'})})).then(function(){toast('Conversation supprimée');lastMsgsSig='';loadMsgs()}).catch(function(){toast('Erreur de connexion',true)})}
   // FIX V2: Sakano NY refresh REHETRA raha manoratra
 let _si = window.setInterval;
@@ -787,7 +787,8 @@ var ta=q('textarea');if(o.input){ta.placeholder=o.ph||'';if(o.value)ta.value=o.v
 var co=q('.mgo'),cc=q('.mgc');co.textContent=o.ok||'OK';if(o.danger)co.className='mgo dg';if(o.noCancel)cc.style.display='none';else cc.textContent=o.cancel||'Annuler';
 var done=function(v){d.remove();res(v)};co.onclick=function(){done(o.input?ta.value.trim():true)};cc.onclick=function(){done(o.input?null:false)};d.onclick=function(e){if(e.target===d)done(o.input?null:false)};
 document.body.appendChild(d);if(o.input)setTimeout(function(){ta.focus();if(o.value)ta.select()},60)})}
-function status(){var e=document.getElementById('keyStatus');if(e)e.textContent=KEYS()?'Clé privée active sur cet appareil.':'Aucune clé sur cet appareil. Créez-la ou importez la sauvegarde.'}
+function status(){var e=document.getElementById('keyStatus');if(e)e.textContent=KEYS()?'Clé privée active sur cet appareil.':'Aucune clé sur cet appareil. Créez-la ou importez la sauvegarde.';var kc=document.getElementById('keyCard');if(kc)kc.style.display=KEYS()?'none':''}
+setInterval(status,1000);
 function ov(lines){var d=document.createElement('div');d.style.cssText='position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.92);z-index:100001;display:flex;align-items:center;justify-content:center;padding:18px';d.onclick=function(e){if(e.target===d)d.remove()};var b=document.createElement('div');b.style.cssText='background:#10141F;border:1px solid #1E2536;border-radius:22px;padding:20px;width:100%;max-width:380px;word-break:break-all;line-height:1.8;font-size:14px;user-select:text';lines.forEach(function(l){var r=document.createElement('div'),mm=String(l).match(/^(Identifiant|Mot de passe|Pseudo FF|ID joueur) : ([\s\S]*)$/),sp=document.createElement('span');sp.textContent=l;r.appendChild(sp);if(mm&&mm[2]){var cb=document.createElement('span');cb.textContent='Copier';cb.style.cssText='display:inline-block;margin-left:8px;padding:2px 10px;border-radius:10px;background:#1E2536;border:1px solid #33405e;color:#60A5FA;font-weight:700;font-size:12px;cursor:pointer;word-break:normal';cb.onclick=function(ev){ev.stopPropagation();cpTxt(mm[2])};r.appendChild(cb)}b.appendChild(r)});var c=document.createElement('div');c.className='bb';c.style.marginTop='14px';c.textContent='Fermer';c.onclick=function(){d.remove()};b.appendChild(c);d.appendChild(b);document.body.appendChild(d)}
 function gen(){
 crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']).then(function(k){return Promise.all([crypto.subtle.exportKey('jwk',k.privateKey),crypto.subtle.exportKey('jwk',k.publicKey)])}).then(function(a){localStorage.setItem('mg_keys',JSON.stringify({priv:a[0],pub:a[1]}));return fetch(DB+'/config/pub.json',{method:'PUT',body:JSON.stringify(a[1])})}).then(function(){status();toast('Clés créées - copiez la sauvegarde !')}).catch(function(){toast('Erreur',true)})}
@@ -798,7 +799,7 @@ function dec(key,b){var bin=atob(b),u=new Uint8Array(bin.length);for(var i=0;i<b
 window.viewCreds=function(id){var k=KEYS();if(!k){toast('Clé privée absente sur cet appareil',true);return}
 fetch(DB+'/commandes/'+id+'.json').then(function(r){return r.json()}).then(function(o){if(!o||!o.enc){toast('Aucun identifiant',true);return}
 return crypto.subtle.importKey('jwk',k.priv,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']).then(function(pk){return Promise.all([dec(pk,o.enc.acc),dec(pk,o.enc.pw)])}).then(function(a){ov(['Connexion : '+(o.log||''),'Identifiant : '+a[0],'Mot de passe : '+a[1],'ID joueur : '+(o.id||''),'Pseudo FF : '+(o.pseudo||''),'Tel : '+(o.tel||'')])})}).catch(function(){toast('Déchiffrement impossible (mauvaise clé ?)',true)})};
-var t=document.getElementById('tab-stats');if(t)t.insertAdjacentHTML('afterbegin','<div class=card><h3>Fiarovana identifiants</h3><p id=keyStatus></p><div class=flex style="margin-top:10px"><div class=gb onclick="genKeys()">Créer les clés</div><div class=yb onclick="copyKeys()">Copier sauvegarde</div></div><div class=bb style="margin-top:8px" onclick="importKeys()">Importer sauvegarde</div></div>');
+var t=document.getElementById('tab-stats');if(t)t.insertAdjacentHTML('afterbegin','<div class=card id=keyCard><h3>Fiarovana identifiants</h3><p id=keyStatus></p><div class=flex style="margin-top:10px"><div class=gb onclick="genKeys()">Créer les clés</div><div class=yb onclick="copyKeys()">Copier sauvegarde</div></div><div class=bb style="margin-top:8px" onclick="importKeys()">Importer sauvegarde</div></div>');
 status();
 })();
 </script>
@@ -1226,5 +1227,34 @@ function want(){return cur()==='commandes'?0:1}
 function sync(){try{var w=want();while(depth<w){history.pushState({mgA:1},'');depth++}if(depth>w){var k=depth-w;depth=w;ign++;history.go(-k)}}catch(e){}}
 window.addEventListener('popstate',function(){if(ign>0){ign--;return}if(depth>0)depth--;if(cur()!=='commandes'){try{showTab('commandes',document.querySelector('.tabs div'))}catch(e){}}});
 setInterval(sync,250);sync()})();
+</script>
+<script>
+/* Alertes clients (nouveau compte, connexion, Google, installation APK) + nouveau mot de passe temporaire */
+(function(){
+var K='mg_adm_ev_seen',KE='mg_adm_ev',busy=0;
+function ld(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc2(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function nm(u){return ((u.prenom||'')+' '+(u.nom||'')).trim()||'Client'}
+function evCard(){var t=document.getElementById('tab-clients');if(!t||document.getElementById('evCard'))return;t.insertAdjacentHTML('afterbegin','<div class=card id=evCard><h3>Activité récente</h3><div id=evList></div></div>');evRender()}
+function evRender(){var l=document.getElementById('evList');if(!l)return;var a=ld(KE,[]);l.innerHTML=a.length?a.map(function(e){return '<div class=ord><b>'+esc2(e.t)+'</b><br>'+esc2(e.b)+'<br><small style="color:#94A3B8">'+esc2(new Date(e.ts).toLocaleString())+'</small></div>'}).join(''):'<small style="color:#94A3B8">Aucune activité pour le moment.</small>'}
+function push(t,b){var a=ld(KE,[]);a.unshift({t:t,b:b,ts:Date.now()});sv(KE,a.slice(0,40));evRender();try{MG_LAST={t:t,b:b};mgRing()}catch(e){}try{toast(t+' : '+b)}catch(e){}}
+function chk(){var c=document.getElementById('adminContent');if(!c||c.style.display!=='block'||busy)return;busy=1;
+Promise.all([fetch(DB+'/users.json').then(function(r){return r.json()}).catch(function(){return null}),fetch(DB+'/installs.json').then(function(r){return r.json()}).catch(function(){return null})]).then(function(r){busy=0;var us=r[0],ins=r[1],S=ld(K,null),base=!S;S=S||{u:{},i:{}};
+if(us&&!us.error)Object.keys(us).forEach(function(id){var u=us[id];if(!u||!(u.nom||u.prenom||u.pw!==undefined))return;var p=S.u[id];
+if(!p){S.u[id]={l:u.last||0};if(!base)push(u.google?'Nouveau compte Google':'Nouveau compte',nm(u)+' · '+(u.email||'')+(u.tel?' · '+u.tel:''))}
+else if((u.last||0)>(p.l||0)){p.l=u.last;if(!base)push(u.via==='google'?'Connexion Google':'Connexion',nm(u)+' · '+(u.email||''))}});
+if(ins&&!ins.error)Object.keys(ins).forEach(function(d){var v=ins[d];if(!v)return;var p=S.i[d],m=v.mode||'';
+if(!p){S.i[d]={m:m};if(!base&&(m==='apk'||m==='pwa'))push(m==='apk'?'APK installé':'Application installée (PWA)',(v.model||'?')+(v.nom?' · '+v.nom:''))}
+else if(p.m!==m){p.m=m;if(!base&&m==='apk')push('APK installé',(v.model||'?')+(v.nom?' · '+v.nom:''))}});
+sv(K,S)}).catch(function(){busy=0})}
+setInterval(chk,8000);setTimeout(chk,3000);setInterval(evCard,1500);
+function ov(html){var d=document.createElement('div');d.style.cssText='position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.88);z-index:100002;display:flex;align-items:center;justify-content:center;padding:18px';d.innerHTML='<div style="background:#1E293B;border:1px solid #334155;border-radius:20px;padding:22px 18px;max-width:340px;width:100%;color:#fff;text-align:center">'+html+'<div class=bb style="margin-top:14px" id=ovx>Fermer</div></div>';d.onclick=function(e){if(e.target===d||e.target.id==='ovx')d.remove()};document.body.appendChild(d);return d}
+window.resetPw=function(id){var u=(typeof cliUsers!=='undefined'&&cliUsers&&cliUsers[id])||null;if(!u||!u.email){try{toast('Client introuvable',true)}catch(e){}return}
+if(!confirm('Créer un nouveau mot de passe temporaire pour '+nm(u)+' ?\nL\'ancien mot de passe ne fonctionnera plus.'))return;
+var al='abcdefghjkmnpqrstuvwxyz23456789',a=new Uint8Array(8);crypto.getRandomValues(a);var pw='';for(var i=0;i<8;i++)pw+=al[a[i]%al.length];
+crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(u.email).toLowerCase()+':'+pw)).then(function(h){var hx=Array.from(new Uint8Array(h)).map(function(x){return('0'+x.toString(16)).slice(-2)}).join('');
+return fetch(DB+'/users/'+id+'.json',{method:'PATCH',body:JSON.stringify({pw:hx,pwReset:Date.now()})})}).then(function(r){if(!r.ok)throw 0;var d=ov('<div style="font-weight:800;margin-bottom:8px">Nouveau mot de passe</div><div style="font-size:12px;color:#94A3B8;margin-bottom:10px">'+esc2(nm(u))+' · '+esc2(u.email)+'</div><div style="font-size:26px;font-weight:800;letter-spacing:2px;color:#4ADE80;user-select:all">'+pw+'</div><div style="font-size:12px;color:#94A3B8;margin-top:10px">Omeo ny client ity mot de passe vaovao ity. Tsy hita intsony izany rehefa dingana.</div>')}).catch(function(){try{toast('Erreur de connexion',true)}catch(e){}})};
+})();
 </script>
 </body></html>
