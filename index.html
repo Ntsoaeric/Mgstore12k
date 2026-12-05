@@ -830,8 +830,8 @@ html body .heroL .hg{padding:4px 8px 4px 4px;gap:5px;max-width:100%}
 html body .heroL .hg img{width:22px;height:22px;border-radius:7px}
 html body .heroL .hg b{font-size:10px}
 /* Packs : fond noir plein, diamants plus petits et entiers */
-html body #packs .pk .pi{background:#fff!important;border:0!important;padding:0!important;overflow:hidden!important;border-radius:12px!important}
-html body #packs .pk .pi img,html body #packs.L .pk .pi img{background:#fff!important;object-fit:contain!important;box-sizing:border-box!important;padding:4%!important;border:0!important;border-radius:inherit!important;width:100%!important;height:100%!important;display:block!important}
+html body #packs .pk .pi{background:#000!important;border:0!important;padding:0!important;overflow:hidden!important}
+html body #packs .pk .pi img,html body #packs.L .pk .pi img{background:#000!important;object-fit:contain!important;box-sizing:border-box!important;padding:10%!important;border:0!important;border-radius:inherit!important;width:100%!important;height:100%!important}
 
 /* Packs Level Up / Booyah Pass : fond blanc complet (plus de cadre noir) */
 html body #packs .pk .pi.mgW,html body #packs .pk .pi:has(img[src*="zvyxv1Mg"]),html body #packs .pk .pi:has(img[src*="W1TfmxJ3"]){background:#fff!important}
@@ -2408,7 +2408,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script>
 (function(){
 var W=['zvyxv1Mg','W1TfmxJ3'];
-function mark(){document.querySelectorAll('#packs .pk .pi').forEach(function(p){var im=p.querySelector('img'),w=false;if(im){var u=im.getAttribute('src')||'';w=W.some(function(c){return u.indexOf(c)>-1})}p.classList.toggle('mgW',w)})}
+function mark(){var on=document.querySelector('#cats .on'),top=on&&/top\s*-?\s*up/i.test(on.textContent||'');document.querySelectorAll('#packs .pk .pi').forEach(function(p){var im=p.querySelector('img'),w=false;if(im){var u=im.getAttribute('src')||'';w=W.some(function(c){return u.indexOf(c)>-1})}if(on&&!top)w=true;p.classList.toggle('mgW',w)})}
 function start(){mark();var b=document.getElementById('packs');if(b)new MutationObserver(mark).observe(b,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});setInterval(mark,700)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
