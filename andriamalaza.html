@@ -319,30 +319,6 @@ header b{font-size:26px}
 <div class=gb onclick="addSlide()">Ajouter une Slide / Sary Vaovao</div>
 <div class=bb style="margin-top:8px" onclick="saveCarousel()">Sauvegarder Carousel → Client miova hoazy!</div>
 </div>
-<!-- VAOVAO - CARTE JEUX POPULAIRES - AFAKA OVAINA -->
-<div class=card><h3>JEUX POPULAIRES - Aperçu HOTRIN'NY CLIENT!</h3><p>Ilay carte 2 @ Accueil - Free Fire + PUBG - Hita @ screenshot-nao!</p>
-<div class=gameGrid>
-<div class=gameCard><div class=img><img id=gamePreviewFF src="https://i.postimg.cc/hj7DfByP/FB-IMG-17944707606484175.jpg"></div><div class=tx><b id=gameTitleFF>Free Fire</b><br><small id=gameSubFF>TOP-UP • LEVEL UP • ABONNEMENT</small></div></div>
-<div class=gameCard><div class=img><img id=gamePreviewPUBG src="https://i.postimg.cc/VvCJQMQR/FB-IMG-17944710143334718.jpg"></div><div class=tx><b id=gameTitlePUBG>PUBG Mobile</b><br><small id=gameSubPUBG>UC • PRIME • PASS • PACK</small></div></div>
-</div>
-</div>
-<div class=card><h3>Ovay ny Carte Free Fire</h3>
-<div class=gameEdit>
-<img id=gameEditImgFF src="https://i.postimg.cc/hj7DfByP/FB-IMG-17944707606484175.jpg">
-<label>Sary Free Fire - URL</label><input id=gameImgFF value="https://i.postimg.cc/hj7DfByP/FB-IMG-17944707606484175.jpg" oninput="gameCards.ff.img=this.value;document.getElementById('gameEditImgFF').src=this.value;document.getElementById('gamePreviewFF').src=this.value">
-<label>Titre - Ex: Free Fire</label><input id=gameNameFF value="Free Fire" oninput="gameCards.ff.title=this.value;document.getElementById('gameTitleFF').textContent=this.value">
-<label>Sous-titre - Ex: TOP-UP • LEVEL UP • ABONNEMENT</label><input id=gameDescFF value="TOP-UP • LEVEL UP • ABONNEMENT" oninput="gameCards.ff.sub=this.value;document.getElementById('gameSubFF').textContent=this.value">
-</div>
-</div>
-<div class=card><h3>Ovay ny Carte PUBG Mobile</h3>
-<div class=gameEdit>
-<img id=gameEditImgPUBG src="https://i.postimg.cc/VvCJQMQR/FB-IMG-17944710143334718.jpg">
-<label>Sary PUBG - URL</label><input id=gameImgPUBG value="https://i.postimg.cc/VvCJQMQR/FB-IMG-17944710143334718.jpg" oninput="gameCards.pubg.img=this.value;document.getElementById('gameEditImgPUBG').src=this.value;document.getElementById('gamePreviewPUBG').src=this.value">
-<label>Titre - Ex: PUBG Mobile</label><input id=gameNamePUBG value="PUBG Mobile" oninput="gameCards.pubg.title=this.value;document.getElementById('gameTitlePUBG').textContent=this.value">
-<label>Sous-titre - Ex: UC • PRIME • PASS • PACK</label><input id=gameDescPUBG value="UC • PRIME • PASS • PACK" oninput="gameCards.pubg.sub=this.value;document.getElementById('gameSubPUBG').textContent=this.value">
-</div>
-</div>
-<div class=bb onclick="saveGameCards()">Sauvegarder Cartes Jeux → Client miova hoazy!</div>
 <div class=card style="margin-top:12px"><h3>Logo / Yas / Orange / Support</h3>
 <label>Logo MG STORE</label><input id=img_logo value="https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg" oninput="document.getElementById('p_logo').src=this.value"><img id=p_logo class=prevContain src="https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg">
 <label>Yas / MVOLA</label><input id=img_yas value="https://i.postimg.cc/P5gpy2gH/FB-IMG-17944664593454604.jpg" oninput="document.getElementById('p_yas').src=this.value"><img id=p_yas class=prevContain src="https://i.postimg.cc/P5gpy2gH/FB-IMG-17944664593454604.jpg">
@@ -590,6 +566,7 @@ fetch(DB+'/carousel.json',{method:'PUT',body:JSON.stringify(carouselData)}).then
 function loadCarouselAdmin(){fetch(DB+'/carousel.json').then(r=>r.json()).then(v=>{if(v&&v.length){carouselData=v;renderCarousel();}}).catch(()=>{renderCarousel();});}
 /* GAME CARDS - AFAKA OVAINA */
 function applyGameCardsToUI(){
+return; /* cadre jeux populaires voaesotra @ admin */
 if(!gameCards.ff||!gameCards.pubg)return;
 document.getElementById('gamePreviewFF').src=gameCards.ff.img;
 document.getElementById('gamePreviewPUBG').src=gameCards.pubg.img;
