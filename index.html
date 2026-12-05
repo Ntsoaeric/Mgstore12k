@@ -737,16 +737,10 @@ html,body{overflow-x:hidden}
  #authGate .aw{max-width:560px!important}
 }
 </style>
-<style>.gFrame{background:var(--box);border:1.5px solid var(--border);border-radius:22px;padding:16px;margin-top:16px}.gFrame h2{margin-top:2px}.gFrame .sub{margin-bottom:14px}</style>
-<style>
-#carouselHome{border:1.5px solid var(--border);border-radius:22px;padding:10px;background:var(--box);overflow:hidden;margin-top:12px}
-#carouselHome .carouselTrack{display:block!important;transform:none!important}
-#carouselHome .carouselSlide{height:auto!important;aspect-ratio:16/8;border-radius:16px!important;cursor:default;background:var(--card)!important;animation:none!important}
-#carouselHome .carouselSlide:nth-child(n+2){display:none!important}
-#carouselHome .carouselSlide:first-child img{display:block!important;position:static}
-#carouselHome .carouselSlide:first-child::after{display:none!important;content:none!important}
-#carouselHome .carouselSlide .cap,#carouselHome .heroL{display:none!important}
-#dotsHome{display:none!important}
+<style>.gFrame{background:var(--box);border:1.5px solid var(--border);border-radius:22px;padding:16px;margin-top:16px}.gFrame h2{margin-top:2px}.gFrame .sub{margin-bottom:14px}
+#carouselHome{border:1.5px solid var(--border);border-radius:22px;padding:10px;background:var(--box);margin-top:12px}
+#carouselHome .carouselSlide{border-radius:16px}
+#carouselHome .carouselSlide:not(:first-child) .cap{display:none!important}
 </style>
 </head><body><div id="mgSplash"><div class="sp-w"><div class="sp-ring"></div><img src="https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg" alt=""></div><div class="sp-t">MG <span>STORE</span></div><div class="sp-d"><i></i><i></i><i></i></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1007,7 +1001,7 @@ var slideIdx=0,slideN=2,slideTimer=null,touchX=null;
 function updateCarousel(){var t=$('trackHome');if(!t)return;var cw=$('carouselHome');if(cw)cw.classList.toggle('s2',slideIdx!=0);var w=t.children[0].offsetWidth+10;t.style.transform='translateX('+(-slideIdx*w)+'px)';Array.from($('dotsHome').children).forEach(function(d,i){d.classList.toggle('on',i==slideIdx)})}
 function gKey(g){if(typeof DATA=='undefined'||!g)return g;if(DATA[g])return g;var n=String(g).toUpperCase().replace(/[^A-Z0-9]/g,''),k=Object.keys(DATA).filter(function(x){return x.toUpperCase().replace(/[^A-Z0-9]/g,'')==n});return k[0]||g}
 function goSlide(i){slideIdx=i;updateCarousel();restartAuto()}
-function restartAuto(){if(slideTimer)clearInterval(slideTimer);slideTimer=null}
+function restartAuto(){if(slideTimer)clearInterval(slideTimer);slideTimer=setInterval(function(){slideIdx=(slideIdx+1)%slideN;updateCarousel()},3500)}
 restartAuto();
 (function(){var el=$('carouselHome');
 el.addEventListener('touchstart',function(e){touchX=e.touches[0].clientX;clearInterval(slideTimer)},{passive:true});
@@ -1585,7 +1579,7 @@ loadPromo();setInterval(loadPromo,15000);
 </script>
 <script>
 var CARSIG='';
-function renderCar(arr){var t=$('trackHome'),d=$('dotsHome');if(!t||!d||!arr||!arr.length)return;arr=arr.slice(0,1);var sig=JSON.stringify(arr);if(sig===CARSIG)return;CARSIG=sig;
+function renderCar(arr){var t=$('trackHome'),d=$('dotsHome');if(!t||!d||!arr||!arr.length)return;var sig=JSON.stringify(arr);if(sig===CARSIG)return;CARSIG=sig;
 t.innerHTML=arr.map(function(x,i){var g=x.jeu||'Free Fire',nl=true;return '<div class="carouselSlide" data-g="'+esc(g)+'"'+(nl?' style="cursor:default"':' onclick="go(this.dataset.g)"')+'><img src="'+esc(x.img)+'" alt="'+esc(x.title||g)+'">'+((x.title||x.sub)?'<div class="cap"><div><b>'+esc(x.title)+'</b><span>'+esc(x.sub)+'</span></div></div>':'')+'</div>'}).join('');
 d.innerHTML=arr.map(function(_,i){return '<span'+(i==slideIdx?' class="on"':'')+' onclick="goSlide('+i+')"></span>'}).join('');
 slideN=arr.length;if(slideIdx>=slideN)slideIdx=0;updateCarousel();restartAuto()}
