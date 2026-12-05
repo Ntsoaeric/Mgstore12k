@@ -534,7 +534,7 @@ renderTarifEditor();
 var SOLD={};function soKey(j,c,n){return (j+'|'+c+'|'+n).replace(/[.#$\[\]\/]/g,'_')}
 function loadSoldAdmin(){fetch(DB+'/soldout.json').then(r=>r.json()).then(v=>{SOLD=v||{};renderTarifEditor()}).catch(()=>{})}
 function togSold(i){collectTarifEditor();var p=(DATA[tarifJeuSel][tarifCatSel]||[])[i];if(!p)return;var k=soKey(tarifJeuSel,tarifCatSel,p[0]);if(SOLD[k])delete SOLD[k];else SOLD[k]=1;renderTarifEditor();fetch(DB+'/soldout.json',{method:'PUT',body:JSON.stringify(SOLD)}).then(function(r){if(!r.ok)throw 0;toast(SOLD[k]?''+p[0]+' : ÉPUISÉ (client tsy afaka mividy)':''+p[0]+' : disponible indray')}).catch(function(){toast('Erreur de connexion',true)})}
-function packPrev(n){n=String(n||'').trim();var m=n.match(/^(\d+)\s*\+\s*(\d+)$/);if(m){return '<b class=pkTot>'+(parseInt(m[1])+parseInt(m[2]))+'</b><span class=pkPill>('+m[1]+' + '+m[2]+')</span>';}return '<b class=pkTot style="font-size:15px">'+n.replace(/</g,'&lt;')+'</b>';}
+function packPrev(n){n=String(n||'').trim();var m=n.match(/^\D*?(\d+)\s*\+\s*(\d+)(?!\d)/);if(m){return '<b class=pkTot>'+(parseInt(m[1])+parseInt(m[2]))+'</b><span class=pkPill>('+m[1]+' + '+m[2]+')</span>';}return '<b class=pkTot style="font-size:15px">'+n.replace(/</g,'&lt;')+'</b>';}
 function pkLive(i){var el=document.getElementById('pv_'+i),inp=document.getElementById('pn_'+i);if(el&&inp)el.innerHTML=packPrev(inp.value);}
 function renderTarifEditor(){
 var h='';(DATA[tarifJeuSel][tarifCatSel]||[]).forEach((p,i)=>{
