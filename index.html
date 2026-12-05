@@ -742,6 +742,39 @@ html,body{overflow-x:hidden}
 #carouselHome .carouselSlide{border-radius:16px}
 #carouselHome .carouselSlide:not(:first-child) .cap{display:none!important}
 </style>
+<style>
+@keyframes snowFall{from{background-position:0 0,0 0,0 0}to{background-position:40px 220px,-30px 160px,25px 120px}}
+/* ===== Cadre Jeux populaires : style néon + neige ===== */
+.gFrame{position:relative;overflow:hidden;border:2px solid transparent!important;border-radius:26px!important;padding:16px!important;
+background:linear-gradient(var(--box),var(--box)) padding-box,linear-gradient(135deg,#2dd4bf,#f59e0b 55%,#8b5cf6) border-box!important;
+box-shadow:0 0 0 5px rgba(45,212,191,.10),0 0 26px rgba(45,212,191,.22),0 0 40px rgba(245,158,11,.14)!important}
+.gFrame::after,.xmas .xs{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+background-image:radial-gradient(circle,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle,rgba(255,255,255,.85) 0 1.2px,transparent 2px),radial-gradient(circle,rgba(255,255,255,.7) 0 .9px,transparent 1.6px);
+background-size:90px 90px,60px 60px,40px 40px;background-position:0 0,0 0,0 0;animation:snowFall 9s linear infinite;opacity:.8}
+.gFrame .g{gap:12px!important}
+.gFrame .c{border:1.5px solid var(--border)!important;border-radius:20px!important;padding:8px 8px 0;background:var(--card);position:relative;z-index:1}
+.gFrame .c:last-child{border-color:rgba(56,189,248,.6)!important;box-shadow:0 0 14px rgba(56,189,248,.25)}
+.gFrame .c .img{border-radius:15px;height:128px!important}
+.gFrame .c .tx{text-align:center;margin:8px -8px 0;padding:12px 10px 13px!important;border-top:1px solid var(--border)}
+.gFrame .c .tx b{font-size:16px!important;letter-spacing:.4px;font-weight:800}
+.gFrame .c .tx small{display:block;margin-top:3px;font-size:10.5px}
+/* ===== Livraison rapide : Noël ===== */
+.xmas{position:relative;overflow:hidden;color:#fff;border:2px solid transparent!important;
+background:linear-gradient(150deg,#7f1d1d 0%,#450a0a 45%,#14532d 100%) padding-box,repeating-linear-gradient(45deg,#dc2626 0 10px,#fff 10px 20px) border-box!important;
+box-shadow:0 10px 30px -12px rgba(220,38,38,.6)!important;padding-top:26px!important}
+.xmas .xl{position:absolute;left:0;right:0;top:0;height:16px;z-index:2;
+background:radial-gradient(circle at 10px 8px,#fde047 0 4px,transparent 5px) 0 0/40px 16px repeat-x,radial-gradient(circle at 30px 8px,#4ade80 0 4px,transparent 5px) 0 0/40px 16px repeat-x,radial-gradient(circle at 20px 8px,#f87171 0 4px,transparent 5px) 0 0/40px 16px repeat-x,radial-gradient(circle at 0 8px,#60a5fa 0 4px,transparent 5px) 0 0/40px 16px repeat-x;
+filter:drop-shadow(0 0 4px rgba(255,255,255,.5))}
+.xmas .xl::before{content:"";position:absolute;left:0;right:0;top:3px;height:2px;background:#14532d;opacity:.8}
+.xmas .bh,.xmas .ct{position:relative;z-index:4}
+.xmas b,.xmas p{color:#fff!important}.xmas p{opacity:.85}
+.xmas .ct{border-color:rgba(255,255,255,.22)!important;color:#fecaca!important}
+.xmas .ct b{color:#fde68a!important}
+.xmas .ct svg{color:#fecaca!important;stroke:#fecaca!important}
+.xmas .bi{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.3)}
+.xmas .xe{font-size:26px;line-height:1}
+@media (prefers-reduced-motion:reduce){.gFrame::after,.xmas .xs{animation:none}}
+</style>
 </head><body><div id="mgSplash"><div class="sp-w"><div class="sp-ring"></div><img src="https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg" alt=""></div><div class="sp-t">MG <span>STORE</span></div><div class="sp-d"><i></i><i></i><i></i></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
@@ -821,7 +854,7 @@ html,body{overflow-x:hidden}
 </div>
 </div>
 
-<div class="box"><div class="bh"><div class="bi"><svg class="i"><use href="#bolt"/></svg></div><div><b>Livraison rapide</b><p>Paiement Yas ou Orange Money</p></div></div>
+<div class="box xmas"><i class="xl"></i><i class="xs"></i><div class="bh"><div class="bi"><span class="xe">🎄</span></div><div><b>Livraison rapide 🎅</b><p>Paiement Yas ou Orange Money</p></div></div>
 <div class="ct"><svg class="i s"><use href="#phone"/></svg>Yas<b>038 95 971 78</b></div><div class="ct"><svg class="i s"><use href="#phone"/></svg>Orange Money<b>032 52 431 25</b></div></div>
 
 <div class="help"><h3>Besoin d'aide ?</h3><p>Contactez-nous directement pour obtenir de l'aide</p>
