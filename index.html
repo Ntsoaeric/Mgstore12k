@@ -775,6 +775,22 @@ filter:drop-shadow(0 0 4px rgba(255,255,255,.5))}
 .xmas .xe{font-size:26px;line-height:1}
 @media (prefers-reduced-motion:reduce){.gFrame::after,.xmas .xs{animation:none}}
 </style>
+<style>
+.livS{background:linear-gradient(135deg,#7f1d1d 0%,#450a0a 50%,#14532d 100%)!important;display:flex!important;align-items:center;justify-content:space-between;padding:22px 18px 14px;color:#fff;border:1.5px solid rgba(255,255,255,.18)}
+.livS .xl{position:absolute;left:0;right:0;top:0;height:16px;z-index:2;background:radial-gradient(circle at 10px 8px,#fde047 0 4px,transparent 5px) 0 0/40px 16px repeat-x,radial-gradient(circle at 30px 8px,#4ade80 0 4px,transparent 5px) 0 0/40px 16px repeat-x,radial-gradient(circle at 20px 8px,#f87171 0 4px,transparent 5px) 0 0/40px 16px repeat-x,radial-gradient(circle at 0 8px,#60a5fa 0 4px,transparent 5px) 0 0/40px 16px repeat-x;filter:drop-shadow(0 0 4px rgba(255,255,255,.5))}
+.livS .xs{position:absolute;inset:0;pointer-events:none;z-index:1;background-image:radial-gradient(circle,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle,rgba(255,255,255,.8) 0 1.1px,transparent 2px);background-size:90px 90px,55px 55px;animation:snowFall 9s linear infinite;opacity:.75}
+.livL{position:relative;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.livTag{font-size:10.5px;font-weight:800;letter-spacing:1.5px;color:#fde047;background:rgba(0,0,0,.35);border:1px solid rgba(253,224,71,.5);padding:3px 9px;border-radius:999px}
+.livL b{font-size:25px;line-height:1.05;font-weight:800;letter-spacing:-.4px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.livTime{font-size:12.5px;font-weight:700;color:#052e16;background:#4ade80;padding:4px 11px;border-radius:999px}
+.livL small{font-size:11px;color:#fecaca;opacity:.95}
+.livR{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:46px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.livR .g2{font-size:34px}
+</style>
+<style>
+.lvFrame{border:1.5px solid rgba(56,189,248,.6)!important;box-shadow:0 0 14px rgba(56,189,248,.25)!important}
+.gFrame .c:first-child{border-color:rgba(239,68,68,.75)!important;box-shadow:0 0 14px rgba(239,68,68,.3)}
+</style>
 </head><body><div id="mgSplash"><div class="sp-w"><div class="sp-ring"></div><img src="https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg" alt=""></div><div class="sp-t">MG <span>STORE</span></div><div class="sp-d"><i></i><i></i><i></i></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
@@ -854,7 +870,7 @@ filter:drop-shadow(0 0 4px rgba(255,255,255,.5))}
 </div>
 </div>
 
-<div class="box xmas"><i class="xl"></i><i class="xs"></i><div class="bh"><div class="bi"><span class="xe">🎄</span></div><div><b>Livraison rapide 🎅</b><p>Paiement Yas ou Orange Money</p></div></div>
+<div class="box lvFrame"><div class="bh"><div class="bi"><svg class="i"><use href="#bolt"/></svg></div><div><b>Livraison rapide</b><p>Paiement Yas ou Orange Money</p></div></div>
 <div class="ct"><svg class="i s"><use href="#phone"/></svg>Yas<b>038 95 971 78</b></div><div class="ct"><svg class="i s"><use href="#phone"/></svg>Orange Money<b>032 52 431 25</b></div></div>
 
 <div class="help"><h3>Besoin d'aide ?</h3><p>Contactez-nous directement pour obtenir de l'aide</p>
@@ -1613,7 +1629,9 @@ loadPromo();setInterval(loadPromo,15000);
 <script>
 var CARSIG='';
 function renderCar(arr){var t=$('trackHome'),d=$('dotsHome');if(!t||!d||!arr||!arr.length)return;var sig=JSON.stringify(arr);if(sig===CARSIG)return;CARSIG=sig;
-t.innerHTML=arr.map(function(x,i){var g=x.jeu||'Free Fire',nl=true;return '<div class="carouselSlide" data-g="'+esc(g)+'"'+(nl?' style="cursor:default"':' onclick="go(this.dataset.g)"')+'><img src="'+esc(x.img)+'" alt="'+esc(x.title||g)+'">'+((x.title||x.sub)?'<div class="cap"><div><b>'+esc(x.title)+'</b><span>'+esc(x.sub)+'</span></div></div>':'')+'</div>'}).join('');
+var livIdx=-1;arr.forEach(function(x,i){if(livIdx<0&&/livraison/i.test((x.title||'')+' '+(x.sub||'')))livIdx=i});if(livIdx<0&&arr.length>1)livIdx=1;
+function livSlide(){return '<div class="carouselSlide livS" style="cursor:default"><i class="xl"></i><i class="xs"></i><div class="livL"><span class="livTag">⚡ EXPRESS</span><b>Livraison<br>ultra rapide</b><span class="livTime">🎁 Reçu en 5 à 15 min</span><small>Paiement Yas ou Orange Money</small></div><div class="livR"><span>🎄</span><span class="g2">🎅</span></div></div>'}
+t.innerHTML=arr.map(function(x,i){if(i===livIdx)return livSlide();var g=x.jeu||'Free Fire',nl=true;return '<div class="carouselSlide" data-g="'+esc(g)+'"'+(nl?' style="cursor:default"':' onclick="go(this.dataset.g)"')+'><img src="'+esc(x.img)+'" alt="'+esc(x.title||g)+'">'+((x.title||x.sub)?'<div class="cap"><div><b>'+esc(x.title)+'</b><span>'+esc(x.sub)+'</span></div></div>':'')+'</div>'}).join('');
 d.innerHTML=arr.map(function(_,i){return '<span'+(i==slideIdx?' class="on"':'')+' onclick="goSlide('+i+')"></span>'}).join('');
 slideN=arr.length;if(slideIdx>=slideN)slideIdx=0;updateCarousel();restartAuto()}
 function loadCar(){fetch(DB+'/carousel.json').then(function(r){return r.json()}).then(function(v){if(v&&!Array.isArray(v))v=Object.keys(v).map(function(k){return v[k]});if(v&&v.length)renderCar(v.filter(function(x){return x&&x.img}))}).catch(function(){})}
