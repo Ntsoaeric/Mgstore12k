@@ -1197,10 +1197,12 @@ function setTheme(t){if(t=='auto'){try{localStorage.removeItem('mg_theme')}catch
 (function(){var s=null;try{s=localStorage.getItem('mg_theme')}catch(e){}if(s)applyTheme(s);else{var h=new Date().getHours();if(h>=18||h<6)applyTheme('dark')}})();
 /* Navigation */
 function fil(v){v=v.toLowerCase();document.querySelectorAll('#pageHome .c').forEach(function(x){x.style.display=x.textContent.toLowerCase().includes(v)?'block':'none'})}
-function back(){$('pageHome').style.display='block';$('pageGame').style.display='none';setTimeout(updateCarousel,100);scrollTo(0,0)}
+function closeGame(){$('pageHome').style.display='block';$('pageGame').style.display='none';setTimeout(updateCarousel,100);scrollTo(0,0)}
+function back(){if(history.state&&history.state.mg){history.back()}else closeGame()}
+window.addEventListener('popstate',function(){try{var o=document.querySelectorAll('.mo.open');if(o.length){for(var i=0;i<o.length;i++){try{closeModal(o[i].id)}catch(e){o[i].classList.remove('open')}}if($('pageGame').style.display=='block'&&!(history.state&&history.state.mg))history.pushState({mg:1},'');return}if($('pageGame').style.display=='block')closeGame()}catch(e){}});
 function gameHead(g){var ban=(g=='Free Fire'?IMAGES.banFF:IMAGES.banPUBG)||'',ic0=IMG[g]||'';return '<div class="gHero"><div class="gBan"><span class="gTag">'+esc(g=='Free Fire'?'Free Fire':'PUBG')+'</span>'+(g=='Free Fire'?'<span class="popBadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3.5-1.5 5-3 7.5C7.5 12 8 14 9 15c-.3-1.7.8-3 2-3.8.2 2 2.5 3 2.5 5.3a3.5 3.5 0 0 1-7 0C6.5 13 4 12 4 9.5c0 0 1.5 1 3 .5C6 6 9 4 12 2z" transform="translate(2.5 2)"/></svg>POPULAIRE</span>':'')+(ban?'<img src="'+esc(ban)+'" alt="">':'<div class="gPh">'+esc(g)+'</div>')+'</div><div class="gRow"><div class="gIc">'+(ic0?'<img src="'+esc(ic0)+'" alt="">':'')+'</div><div class="gMt"><small class="gDate" style="display:block;margin-bottom:3px;font-weight:700;opacity:.85">'+mgToday()+'</small><small>Livraison en 1 à 10 min</small></div></div></div>'}
 function mgToday(){try{var t=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});return t.charAt(0).toUpperCase()+t.slice(1)}catch(e){return new Date().toLocaleDateString()}}
-function go(g){g=gKey(g);sel=g;if(!DATA[g]){toast('Jeu introuvable','err');return}cat=(ORDER[g]||Object.keys(DATA[g]))[0];$('pageHome').style.display='none';$('pageGame').style.display='block';$('gameTitle').textContent=g;$('bannerBox').innerHTML=gameHead(g);renderCats();renderPacks();scrollTo(0,0)}
+function go(g){g=gKey(g);sel=g;if(!DATA[g]){toast('Jeu introuvable','err');return}cat=(ORDER[g]||Object.keys(DATA[g]))[0];$('pageHome').style.display='none';$('pageGame').style.display='block';$('gameTitle').textContent=g;$('bannerBox').innerHTML=gameHead(g);renderCats();renderPacks();scrollTo(0,0);try{if(!(history.state&&history.state.mg))history.pushState({mg:1},'')}catch(e){}}
 function renderCats(){var h='';var list=ORDER[sel]||Object.keys(DATA[sel]);list.forEach(function(c,i){if(!DATA[sel][c])return;h+='<div class="'+(c==cat?'on':'')+'" data-i="'+i+'">'+esc(c)+'</div>'});var box=$('cats');box.innerHTML=h;Array.from(box.children).forEach(function(d){d.onclick=function(){cat=list[d.getAttribute('data-i')];renderCats();renderPacks()}})}
 var SOLD={};function soK(a){return (sel+'|'+cat+'|'+a).replace(/[.#$\[\]\/]/g,'_')}
 function loadSold(){fetch(DB+'/soldout.json').then(function(r){return r.json()}).then(function(v){var sg=JSON.stringify(v||{});if(sg===window._soSig)return;window._soSig=sg;SOLD=v||{};if($('pageGame').style.display=='block')renderPacks()}).catch(function(){})}
@@ -1611,14 +1613,14 @@ function choose(list,fn,cls){opts.innerHTML='';opts.className=cls||'';inp.style.
 function ask(q,key,min,next,type){say(q);opts.innerHTML="";backBtn();inp.style.display="flex";txt.type=type||"text";txt.value="";txt.focus();want={key:key,min:min,next:next}}
 window.botSend=function(){if(!want)return;var v=txt.value.trim();if(v.length<want.min){toast("Valeur trop courte","err");return}say(want.key==="pw"?"••••••••":v,1);S[want.key]=v;var n=want.next;want=null;opts.innerHTML="";inp.style.display="none";txt.type="text";n()};
 txt.addEventListener("keydown",function(e){if(e.key==="Enter")botSend()});
-var OFF={"ABONNEMENT":[["WEEKLY",10000],["MONTHLY",40000]],"LARGAGE":[["0,99$",6500],["1,99$",12000]]};
+var OFF={"ABONNEMENT":[["WEEKLY",10500],["MONTHLY",43000]],"LARGAGE":[["0,99$",6500],["1,99$",12000]]};
 function offApply(v){try{if(!v||typeof v!=='object')return;var n={};
 function fld(x,ks){for(var q=0;q<ks.length;q++){if(x[ks[q]]!=null&&x[ks[q]]!=='')return x[ks[q]]}return null}
 function add(c,x){if(!x||typeof x!=='object')return;var nm=fld(x,['n','name','nom','pack','title']),p=+String(fld(x,['p','price','prix','base','old'])||0).replace(/[^0-9.]/g,''),r=+String(fld(x,['r','red','reduction','remise','pct','discount'])||0).replace(/[^0-9.]/g,'')||0;if(!nm||!(p>0))return;r=Math.max(0,Math.min(90,r));(n[c]=n[c]||[]).push([String(nm),Math.round(p*(1-r/100)),p,r])}
 Object.keys(v).forEach(function(c){var a=v[c];if(!a||typeof a!=='object')return;if(!Array.isArray(a)){if(fld(a,['n','name','nom','pack','title'])!=null){add(c,a);return}a=Object.keys(a).map(function(k){return a[k]})}a.forEach(function(x){add(c,x)})});
 if(Object.keys(n).length)OFF=n}catch(e){}}
-function offLoad(){return new Promise(function(res){var done=0,f=function(){if(!done){done=1;res()}};setTimeout(f,1500);try{fetch(DB+"/tarifsCompte.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){offApply(v);f()}).catch(f)}catch(e){f()}})}
-offLoad();setInterval(offLoad,10000);
+function offLoad(){return Promise.resolve()}
+
 function menuList(){choose([["Message","msg"],["Achat par compte","acc"]],function(v){if(v=="msg"){openModal("supportModal");menuList()}else{go(gameStep)}});var bs=opts.querySelectorAll("button");if(bs[0])bs[0].className="mb";if(bs[1])bs[1].className="gl"}
 function menuStep(){S={};say("Salama ! Inona no ilainao ?");menuList()}
 function stepGame(){hist=[];go(menuStep)}
