@@ -319,14 +319,10 @@ header b{font-size:26px}
 <div class=gb onclick="addSlide()">Ajouter une Slide / Sary Vaovao</div>
 <div class=bb style="margin-top:8px" onclick="saveCarousel()">Sauvegarder Carousel → Client miova hoazy!</div>
 </div>
-<div class=card style="margin-top:12px"><h3>Logo / Yas / Orange / Support</h3>
-<label>Logo MG STORE</label><input id=img_logo value="https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg" oninput="document.getElementById('p_logo').src=this.value"><img id=p_logo class=prevContain src="https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg">
-<label>Yas / MVOLA</label><input id=img_yas value="https://i.postimg.cc/P5gpy2gH/FB-IMG-17944664593454604.jpg" oninput="document.getElementById('p_yas').src=this.value"><img id=p_yas class=prevContain src="https://i.postimg.cc/P5gpy2gH/FB-IMG-17944664593454604.jpg">
-<label>Orange Money</label><input id=img_orange value="https://i.postimg.cc/sD1MRkyD/FB-IMG-17944664844108804.jpg" oninput="document.getElementById('p_orange').src=this.value"><img id=p_orange class=prevContain src="https://i.postimg.cc/sD1MRkyD/FB-IMG-17944664844108804.jpg">
-<label>Sary Support</label><input id=img_support value="https://i.postimg.cc/hj7DfByP/FB-IMG-17944707606484175.jpg" oninput="document.getElementById('p_support').src=this.value"><img id=p_support class=prev src="https://i.postimg.cc/hj7DfByP/FB-IMG-17944707606484175.jpg">
+<div class=card style="margin-top:12px"><h3>Bannières Free Fire / PUBG</h3>
 <label>Grande bannière page Free Fire (sary lehibe eo ambonin'ny pack)</label><input id=img_banff placeholder="https://..." oninput="document.getElementById('p_banff').src=this.value"><img id=p_banff class=prev src="">
 <label>Grande bannière page PUBG Mobile</label><input id=img_banpubg placeholder="https://..." oninput="document.getElementById('p_banpubg').src=this.value"><img id=p_banpubg class=prev src="">
-<div class=bb style="margin-top:10px" onclick="saveImages()">Sauvegarder Logo / Yas / Orange / Support / Bannières</div>
+<div class=bb style="margin-top:10px" onclick="saveImages()">Sauvegarder Bannières</div>
 </div>
 </div>
 <div id=tab-wallet style="display:none">
@@ -737,8 +733,8 @@ window.setInterval = function(fn, t){
     try{ fn(); }catch(e){}
   }, t);
 };
-function loadImagesAdmin(){fetch(DB+'/images.json').then(r=>r.json()).then(v=>{if(!v)return;if(v.logo){document.getElementById('img_logo').value=v.logo;document.getElementById('p_logo').src=v.logo}if(v.yas){document.getElementById('img_yas').value=v.yas;document.getElementById('p_yas').src=v.yas}if(v.orange){document.getElementById('img_orange').value=v.orange;document.getElementById('p_orange').src=v.orange}if(v.banFF){document.getElementById('img_banff').value=v.banFF;document.getElementById('p_banff').src=v.banFF}if(v.banPUBG){document.getElementById('img_banpubg').value=v.banPUBG;document.getElementById('p_banpubg').src=v.banPUBG}if(v.support){document.getElementById('img_support').value=v.support;document.getElementById('p_support').src=v.support}}).catch(()=>{})}
-function saveImages(){var data={logo:document.getElementById('img_logo').value.trim(),yas:document.getElementById('img_yas').value.trim(),orange:document.getElementById('img_orange').value.trim(),support:document.getElementById('img_support').value.trim(),banFF:document.getElementById('img_banff').value.trim(),banPUBG:document.getElementById('img_banpubg').value.trim()};fetch(DB+'/images.json',{method:'PATCH',body:JSON.stringify(data)}).then(()=>toast('Logo / Yas / Orange / Support sauvegardés!')).catch(()=>toast('Erreur!',true))}
+function loadImagesAdmin(){fetch(DB+'/images.json').then(r=>r.json()).then(v=>{if(!v)return;if(v.banFF){document.getElementById('img_banff').value=v.banFF;document.getElementById('p_banff').src=v.banFF}if(v.banPUBG){document.getElementById('img_banpubg').value=v.banPUBG;document.getElementById('p_banpubg').src=v.banPUBG}}).catch(()=>{})}
+function saveImages(){var data={banFF:document.getElementById('img_banff').value.trim(),banPUBG:document.getElementById('img_banpubg').value.trim()};fetch(DB+'/images.json',{method:'PATCH',body:JSON.stringify(data)}).then(()=>toast('Bannières sauvegardées!')).catch(()=>toast('Erreur!',true))}
 function loadTarifsAdmin(){loadSoldAdmin();fetch(DB+'/tarifs.json').then(r=>r.json()).then(v=>{if(v&&Object.keys(v).length){DATA=v;(function(){var pb=DATA['PUBG Mobile'];if(pb){var ch=false;Object.keys(pb).forEach(function(k){if(k!=='STANDARD UC'){delete pb[k];ch=true}});if(ch)setTimeout(function(){saveTarifs(true)},300)}})();if(!DATA[tarifJeuSel])tarifJeuSel='Free Fire';if(!DATA[tarifJeuSel][tarifCatSel])tarifCatSel=Object.keys(DATA[tarifJeuSel])[0];renderTarifChips();}}).catch(()=>{})}
 function loadStats(){fetch(DB+'/commandes.json').then(r=>r.json()).then(val=>{var all=val?Object.values(val):[];var totalCA=all.filter(o=>o.done).reduce((s,o)=>s+(o.pr||0),0);var waitCA=all.filter(o=>!o.done&&!o.annule).reduce((s,o)=>s+(o.pr||0),0);document.getElementById('statsBox').innerHTML='Total: <b>'+all.length+'</b><br>Validées: <b>'+all.filter(o=>o.done).length+'</b><br>En Attente: <b>'+all.filter(o=>!o.done&&!o.annule).length+'</b><br>Annulées: <b>'+all.filter(o=>o.annule).length+'</b><br><br>CA Validé: <b style="color:#16A34A">'+totalCA.toLocaleString()+' Ar</b><br>CA en Attente: <b style="color:#EAB308">'+waitCA.toLocaleString()+' Ar</b>';}).catch(()=>document.getElementById('statsBox').innerHTML='Erreur')}
 setInterval(function(){try{if(document.getElementById('adminContent').style.display==='block'){loadOrders();}}catch(e){}},3000);
