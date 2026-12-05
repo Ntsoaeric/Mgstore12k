@@ -333,9 +333,7 @@ html:not([data-theme="dark"]) #accModal .accTop{background:var(--box);border-col
 #accModal .wb.w1{background:linear-gradient(135deg,#ff2d3d,#b0000f);color:#fff;border:0;box-shadow:0 10px 20px -8px #ff2d3d}
 #accModal .accStats>div{border-radius:20px;padding:18px 8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
 html:not([data-theme="dark"]) #accModal .accStats>div{background:var(--box);border-color:var(--border)}
-#accModal .accStats>div:before{display:block;font-size:20px;margin-bottom:6px}
-#accModal .accStats>div:first-child:before{content:"\1F6CD\FE0F"}
-#accModal .accStats>div:last-child:before{content:"\2705"}
+#accModal .accStats>div:before{content:none;display:none}
 #accModal .accStats b{font-size:24px}
 #accModal .accStats span{font-size:11.5px;letter-spacing:.8px}
 #accModal .supH{margin:20px 0 10px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--sub);font-weight:800}
@@ -821,7 +819,7 @@ body.fete-hal .livR .e1::before{content:"🎃"}body.fete-hal .livR .e2::before{c
 <style id="mgFix3">
 /* Fond Assistant = logo MG STORE (flou, une seule fois, sans répétition) */
 html body #botModal .sh{position:relative;overflow:hidden!important;background:#050507!important}
-html body #botModal .sh::before{content:"";position:absolute;left:0;right:0;top:50%;height:min(100%,120vw);transform:translateY(-50%) scale(1.08);background:var(--mgLogo,url('https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg')) center/contain no-repeat;filter:blur(5px);opacity:.5;pointer-events:none;z-index:0}
+html body #botModal .sh::before{content:"";position:absolute;left:0;right:0;top:50%;height:min(100%,120vw);transform:translateY(-50%) scale(1.08);background:var(--mgLogo,url('https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg')) center/contain no-repeat;filter:blur(2px);opacity:.9;pointer-events:none;z-index:0}
 html body #botModal .sh>*{position:relative;z-index:1}
 html body #botModal #botLog{background:transparent!important;overflow:auto}
 #botModal .bhAv img,#botModal .bm .bav img{object-fit:cover!important;background:#000}
@@ -979,9 +977,9 @@ body.fete-noel .carouselSlide.mgS3{--e:"🎄"}body.fete-an .carouselSlide.mgS3{-
 <div class="wPend" id="wPend" style="display:none"><span></span><b id="wPendN"></b><span>Ar · en attente de validation</span></div>
 <div class="wBtns"><div class="wb w1" onclick="openRech()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Recharger</div><div class="wb" onclick="openRetrait()"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2"/><path d="M7 12h.01M17 12h.01"/></svg>Retrait</div><div class="wb" onclick="openActivity()"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>Activité</div></div></div>
 <div class="accStats" style="margin-top:12px"><div><b id="accCmd">0</b><span>Commandes</span></div><div><b id="accTot">0 Ar</b><span>Total livré</span></div></div>
-<div class="accSet" id="accSince" style="margin:10px 0 0;display:none;cursor:default"><span>&#128197; Compte créé le<small id="accSinceV" style="display:block;font-weight:600;color:var(--sub);margin-top:3px">-</small></span></div>
+<div class="accSet" id="accSince" style="margin:10px 0 0;display:none;cursor:default"><span>Compte créé le<small id="accSinceV" style="display:block;font-weight:600;color:var(--sub);margin-top:3px">-</small></span></div>
 <h2 class="supH">Paramètres</h2>
-<div class="accSet" style="margin:0 0 10px" onclick="openTel()"><span>&#128222; Numéro de téléphone<small id="accTelV" style="display:block;font-weight:600;color:var(--sub);margin-top:3px">-</small></span><span style="color:#ff5a66;font-size:13px;font-weight:800">Modifier</span></div>
+<div class="accSet" style="margin:0 0 10px" onclick="openTel()"><span>Numéro de téléphone<small id="accTelV" style="display:block;font-weight:600;color:var(--sub);margin-top:3px">-</small></span><span style="color:#ff5a66;font-size:13px;font-weight:800">Modifier</span></div>
 <div class="ord"><div class="kv" style="padding-top:0">Langue</div><div class="langRow"><div data-l="mg" onclick="setLang('mg')">Malagasy</div><div data-l="fr" onclick="setLang('fr')">Français</div></div></div>
 <div class="accSet" onclick="openModal('setModal')"><span>Paramètres généraux</span><span>›</span></div><div class="btn ol" style="margin-top:14px" onclick="accLogout()">Se déconnecter</div>
 </div></div>
@@ -1610,13 +1608,16 @@ function ask(q,key,min,next,type){say(q);opts.innerHTML="";backBtn();inp.style.d
 window.botSend=function(){if(!want)return;var v=txt.value.trim();if(v.length<want.min){toast("Valeur trop courte","err");return}say(want.key==="pw"?"••••••••":v,1);S[want.key]=v;var n=want.next;want=null;opts.innerHTML="";inp.style.display="none";txt.type="text";n()};
 txt.addEventListener("keydown",function(e){if(e.key==="Enter")botSend()});
 var OFF={"ABONNEMENT":[["WEEKLY",10000],["MONTHLY",40000]],"LARGAGE":[["0,99$",6500],["1,99$",12000]]};
+function offApply(v){try{if(!v||typeof v!=='object')return;var n={};Object.keys(v).forEach(function(c){var a=v[c];if(!Array.isArray(a))a=Object.keys(a||{}).map(function(k){return a[k]});var l=[];a.forEach(function(x){if(!x||!x.n||!(+x.p>0))return;var r=Math.max(0,Math.min(90,+x.r||0)),f=Math.round(x.p*(1-r/100));l.push([String(x.n),f,+x.p,r])});if(l.length)n[c]=l});if(Object.keys(n).length)OFF=n}catch(e){}}
+function offLoad(){try{fetch(DB+"/tarifsCompte.json").then(function(r){return r.json()}).then(offApply).catch(function(){})}catch(e){}}
+offLoad();
 function menuList(){choose([["Message","msg"],["Achat par compte","acc"]],function(v){if(v=="msg"){openModal("supportModal");menuList()}else{go(gameStep)}});var bs=opts.querySelectorAll("button");if(bs[0])bs[0].className="mb";if(bs[1])bs[1].className="gl"}
 function menuStep(){S={};say("Salama ! Inona no ilainao ?");menuList()}
 function stepGame(){hist=[];go(menuStep)}
 function gIc(){try{return (typeof IMG!=="undefined"&&IMG["Free Fire"])||""}catch(e){return ""}}
-function gameStep(){S={};say("Salama ! Achat par compte. Safidio ny lalao :");choose([["Free Fire","Free Fire",gIc()]],function(){S.jeu="Free Fire";go(catStep)},"gold")}
+function gameStep(){offLoad();S={};say("Salama ! Achat par compte. Safidio ny lalao :");choose([["Free Fire","Free Fire",gIc()]],function(){S.jeu="Free Fire";go(catStep)},"gold")}
 function catStep(){say("Free Fire : safidio ny sokajy :");choose(Object.keys(OFF).map(function(c){return[c,c,gIc()]}),function(c){S.cat=c;go(stepPack)},"gold")}
-function stepPack(){if(authNeed())return;say("Safidio ny offre :");choose(OFF[S.cat].map(function(p){return[p[0]+" - "+p[1].toLocaleString()+" Ar",p]}),function(p){S.pack=p[0];S.base=p[1];S.pr=p[1];S.qty=1;if(S.cat=="ABONNEMENT"){go(stepQty)}else{go(stepCond)}})}
+function stepPack(){if(authNeed())return;say("Safidio ny offre :");choose(OFF[S.cat].map(function(p){return[p[0]+" - "+(p[3]?p[2].toLocaleString()+" → ":"")+p[1].toLocaleString()+" Ar"+(p[3]?" (-"+p[3]+"%)":""),p]}),function(p){S.pack=p[0];S.base=p[1];S.pr=p[1];S.qty=1;if(S.cat=="ABONNEMENT"){go(stepQty)}else{go(stepCond)}})}
 function stepQty(){say("Firy ny "+S.pack+" tianao ?");opts.innerHTML="";backBtn();
 var bx=document.createElement("div");bx.className="bm frm qtyBox";bx.innerHTML='<h4>Combien en voulez-vous ?</h4><div class="qc"></div><div class="qr"><input type="number" inputmode="numeric" min="1" max="99" placeholder="Quantité personnalisée"><div class="qv">Valider</div></div>';
 var qc=bx.querySelector(".qc"),qi=bx.querySelector("input");

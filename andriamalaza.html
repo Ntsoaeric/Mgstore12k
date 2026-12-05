@@ -308,6 +308,15 @@ header b{font-size:26px}
 <div class=gb style="margin-top:8px" onclick="addPack()">Ajouter ce Pack</div>
 <div class=bb style="margin-top:8px" onclick="saveTarifs()">Sauvegarder TOUS les Tarifs</div>
 </div>
+<div class=card id=cptCard><h3>Tarifs PAR COMPTE + Réduction</h3><p>Achat par compte (Free Fire) : ovay ny tarif ary asio réduction % isaky ny pack. Ny client dia hahita ny vidiny taloha, ny vidiny vaovao ary ny -%.</p>
+<label>Catégorie - Tsindrio:</label><div class=chips id=cptChips></div>
+<div id=cptEditor style="margin-top:10px"></div>
+<label>Réduction ho an'ny pack rehetra amin'ity catégorie ity (%)</label><div class=flex><input id=cptAll type=number min=0 max=90 placeholder="Ex: 10"><div class=gb style="flex:0 0 110px" onclick="cptApplyAll()">Apliquer</div></div>
+<label>Nouveau Pack (Nom)</label><input id=cptNewN placeholder="Ex: WEEKLY">
+<label>Nouveau Pack (Prix Ar)</label><input id=cptNewP type=number placeholder="Ex: 10000">
+<div class=gb style="margin-top:8px" onclick="cptAdd()">Ajouter ce Pack</div>
+<div class=bb style="margin-top:8px" onclick="cptSave()">Sauvegarder Tarifs PAR COMPTE → Client miova hoazy!</div>
+</div>
 </div>
 <div id=tab-images style="display:none">
 <div class=card style="display:none"><h3>Carousel / Bannière - Aperçu HOTRIN'NY CLIENT!</h3><p>Carousel ambony @ Accueil - 88% + sisiny - Miova isaky ny 3 sec!</p>
@@ -1212,5 +1221,27 @@ function mgFetePick(now){var DAY=864e5,Y=now.getFullYear(),T=new Date(Y,now.getM
 <!-- ===== /NOEL ===== -->
 <script id="mgSetFil">
 window.setFil=function(v){filterOrd=v;try{loadOrders()}catch(e){}var b=document.getElementById('segFil');if(b)Array.prototype.forEach.call(b.children,function(d){d.classList.toggle('act',d.getAttribute('data-f')===v)})};
+</script>
+<script>
+(function(){
+var CPT={"ABONNEMENT":[{n:"WEEKLY",p:10000,r:0},{n:"MONTHLY",p:40000,r:0}],"LARGAGE":[{n:"0,99$",p:6500,r:0},{n:"1,99$",p:12000,r:0}]},cat='ABONNEMENT',loaded=false;
+function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function fin(p,r){p=+p||0;r=Math.max(0,Math.min(90,+r||0));return Math.round(p*(1-r/100))}
+function norm(v){var o={};Object.keys(v||{}).forEach(function(c){var a=v[c];if(!Array.isArray(a))a=Object.keys(a||{}).map(function(k){return a[k]});o[c]=a.filter(function(x){return x&&x.n}).map(function(x){return{n:String(x.n),p:+x.p||0,r:+x.r||0}})});return o}
+function collect(){var ed=document.getElementById('cptEditor');if(!ed||!ed.dataset.cat)return;var c=ed.dataset.cat,a=[],i=0;while(document.getElementById('cn_'+i)){var n=document.getElementById('cn_'+i).value.trim();if(n)a.push({n:n,p:parseInt(document.getElementById('cp_'+i).value)||0,r:Math.max(0,Math.min(90,parseInt(document.getElementById('cr_'+i).value)||0))});i++}CPT[c]=a}
+window.cptLive=function(i){var p=document.getElementById('cp_'+i),r=document.getElementById('cr_'+i),o=document.getElementById('cf_'+i);if(!p||!r||!o)return;var rr=+r.value||0;o.innerHTML=rr>0?'<s style="color:#94A3B8">'+(+p.value||0).toLocaleString()+' Ar</s> → <b style="color:#4ADE80">'+fin(p.value,rr).toLocaleString()+' Ar</b> (-'+Math.min(90,rr)+'%)':'<b>'+(+p.value||0).toLocaleString()+' Ar</b>'};
+function render(){var cc=document.getElementById('cptChips'),ed=document.getElementById('cptEditor');if(!cc||!ed)return;cc.innerHTML='';
+Object.keys(CPT).forEach(function(c){var d=document.createElement('div');d.className='chip green'+(c===cat?' on':'');d.textContent=c;d.onclick=function(){collect();cat=c;render()};cc.appendChild(d)});
+var h='';(CPT[cat]||[]).forEach(function(p,i){h+='<div class=pkRow><div class=pkTop><div class=pkPrev id="cf_'+i+'"></div><div class=bb style="flex:0 0 40px;padding:10px" onclick="cptDel('+i+')">✕</div></div><div class=flex><input id="cn_'+i+'" value="'+esc(p.n)+'" placeholder="Nom (ex: WEEKLY)"><input type=number id="cp_'+i+'" value="'+p.p+'" placeholder="Prix" style="flex:0 0 100px" oninput="cptLive('+i+')"><input type=number id="cr_'+i+'" value="'+(p.r||0)+'" min=0 max=90 placeholder="-%" style="flex:0 0 70px" oninput="cptLive('+i+')"></div></div>'});
+ed.innerHTML=h||'<small style="color:#94A3B8">Tsy misy pack - Ampio</small>';ed.dataset.cat=cat;(CPT[cat]||[]).forEach(function(_,i){cptLive(i)})}
+window.cptDel=function(i){collect();(CPT[cat]||[]).splice(i,1);render();cptSave(true)};
+window.cptAdd=function(){var n=document.getElementById('cptNewN').value.trim(),p=parseInt(document.getElementById('cptNewP').value)||0;if(!n||!p){toast('Nom + Prix requis!',true);return}collect();(CPT[cat]=CPT[cat]||[]).push({n:n,p:p,r:0});document.getElementById('cptNewN').value='';document.getElementById('cptNewP').value='';render();cptSave(true)};
+window.cptApplyAll=function(){collect();var r=Math.max(0,Math.min(90,parseInt(document.getElementById('cptAll').value)||0));(CPT[cat]||[]).forEach(function(x){x.r=r});render();toast('Réduction '+r+'% apliquée - tsindrio Sauvegarder')};
+window.cptSave=function(silent){collect();if(!loaded&&!silent){}fetch(DB+'/tarifsCompte.json',{method:'PUT',body:JSON.stringify(CPT)}).then(function(r){if(!r.ok)throw 0;if(!silent)toast('Tarifs par compte sauvegardés! Client miova hoazy!')}).catch(function(){toast('Erreur de connexion',true)})};
+window.cptLoad=function(){fetch(DB+'/tarifsCompte.json').then(function(r){return r.json()}).then(function(v){if(v&&Object.keys(v).length)CPT=norm(v);if(!CPT[cat])cat=Object.keys(CPT)[0];loaded=true;render()}).catch(function(){render()})};
+var _s=window.showTab;window.showTab=function(id,el){var r=_s.apply(this,arguments);if(id==='tarifs')cptLoad();return r};
+function start(){render()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
 </script>
 </body></html>
