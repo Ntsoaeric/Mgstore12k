@@ -1196,7 +1196,7 @@ function setTheme(t){if(t=='auto'){try{localStorage.removeItem('mg_theme')}catch
 /* Navigation */
 function fil(v){v=v.toLowerCase();document.querySelectorAll('#pageHome .c').forEach(function(x){x.style.display=x.textContent.toLowerCase().includes(v)?'block':'none'})}
 function back(){$('pageHome').style.display='block';$('pageGame').style.display='none';setTimeout(updateCarousel,100);scrollTo(0,0)}
-function gameHead(g){var ban=(g=='Free Fire'?IMAGES.banFF:IMAGES.banPUBG)||'',ic0=IMG[g]||'';return '<div class="gHero"><div class="gBan"><span class="gTag">'+esc(g=='Free Fire'?'Free Fire':'PUBG')+'</span>'+(ban?'<img src="'+esc(ban)+'" alt="">':'<div class="gPh">'+esc(g)+'</div>')+'</div><div class="gRow"><div class="gIc">'+(ic0?'<img src="'+esc(ic0)+'" alt="">':'')+'</div><div class="gMt"><small class="gDate" style="display:block;margin-bottom:3px;font-weight:700;opacity:.85">'+mgToday()+'</small><small>Livraison en 1 à 10 min</small></div></div></div>'}
+function gameHead(g){var ban=(g=='Free Fire'?IMAGES.banFF:IMAGES.banPUBG)||'',ic0=IMG[g]||'';return '<div class="gHero"><div class="gBan"><span class="gTag">'+esc(g=='Free Fire'?'Free Fire':'PUBG')+'</span>'+(g=='Free Fire'?'<span class="popBadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3.5-1.5 5-3 7.5C7.5 12 8 14 9 15c-.3-1.7.8-3 2-3.8.2 2 2.5 3 2.5 5.3a3.5 3.5 0 0 1-7 0C6.5 13 4 12 4 9.5c0 0 1.5 1 3 .5C6 6 9 4 12 2z" transform="translate(2.5 2)"/></svg>POPULAIRE</span>':'')+(ban?'<img src="'+esc(ban)+'" alt="">':'<div class="gPh">'+esc(g)+'</div>')+'</div><div class="gRow"><div class="gIc">'+(ic0?'<img src="'+esc(ic0)+'" alt="">':'')+'</div><div class="gMt"><small class="gDate" style="display:block;margin-bottom:3px;font-weight:700;opacity:.85">'+mgToday()+'</small><small>Livraison en 1 à 10 min</small></div></div></div>'}
 function mgToday(){try{var t=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});return t.charAt(0).toUpperCase()+t.slice(1)}catch(e){return new Date().toLocaleDateString()}}
 function go(g){g=gKey(g);sel=g;if(!DATA[g]){toast('Jeu introuvable','err');return}cat=(ORDER[g]||Object.keys(DATA[g]))[0];$('pageHome').style.display='none';$('pageGame').style.display='block';$('gameTitle').textContent=g;$('bannerBox').innerHTML=gameHead(g);renderCats();renderPacks();scrollTo(0,0)}
 function renderCats(){var h='';var list=ORDER[sel]||Object.keys(DATA[sel]);list.forEach(function(c,i){if(!DATA[sel][c])return;h+='<div class="'+(c==cat?'on':'')+'" data-i="'+i+'">'+esc(c)+'</div>'});var box=$('cats');box.innerHTML=h;Array.from(box.children).forEach(function(d){d.onclick=function(){cat=list[d.getAttribute('data-i')];renderCats();renderPacks()}})}
@@ -1541,7 +1541,9 @@ function closeModal(i){$(i).classList.remove('open');if(i=='supportModal')supSto
 #packs:not(.L) .pk .btn{padding:8px!important;font-size:11.5px!important}
 </style>
 <style id="banSmall">
-.gBan{height:130px!important}
+.gBan{height:190px!important}
+.gBan .popBadge{left:auto!important;right:10px;top:10px;font-size:11px;padding:5px 11px 5px 8px}
+.gBan .popBadge svg{width:13px;height:13px}
 .gRow{margin-top:-24px!important}
 .gIc{width:76px!important;height:76px!important;border-radius:18px!important}
 .gTag{position:absolute;top:10px;left:10px;right:auto;z-index:3;background:rgba(10,12,22,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
@@ -1608,16 +1610,20 @@ function ask(q,key,min,next,type){say(q);opts.innerHTML="";backBtn();inp.style.d
 window.botSend=function(){if(!want)return;var v=txt.value.trim();if(v.length<want.min){toast("Valeur trop courte","err");return}say(want.key==="pw"?"••••••••":v,1);S[want.key]=v;var n=want.next;want=null;opts.innerHTML="";inp.style.display="none";txt.type="text";n()};
 txt.addEventListener("keydown",function(e){if(e.key==="Enter")botSend()});
 var OFF={"ABONNEMENT":[["WEEKLY",10000],["MONTHLY",40000]],"LARGAGE":[["0,99$",6500],["1,99$",12000]]};
-function offApply(v){try{if(!v||typeof v!=='object')return;var n={};Object.keys(v).forEach(function(c){var a=v[c];if(!Array.isArray(a))a=Object.keys(a||{}).map(function(k){return a[k]});var l=[];a.forEach(function(x){if(!x||!x.n||!(+x.p>0))return;var r=Math.max(0,Math.min(90,+x.r||0)),f=Math.round(x.p*(1-r/100));l.push([String(x.n),f,+x.p,r])});if(l.length)n[c]=l});if(Object.keys(n).length)OFF=n}catch(e){}}
-function offLoad(){try{fetch(DB+"/tarifsCompte.json").then(function(r){return r.json()}).then(offApply).catch(function(){})}catch(e){}}
-offLoad();
+function offApply(v){try{if(!v||typeof v!=='object')return;var n={};
+function fld(x,ks){for(var q=0;q<ks.length;q++){if(x[ks[q]]!=null&&x[ks[q]]!=='')return x[ks[q]]}return null}
+function add(c,x){if(!x||typeof x!=='object')return;var nm=fld(x,['n','name','nom','pack','title']),p=+String(fld(x,['p','price','prix','base','old'])||0).replace(/[^0-9.]/g,''),r=+String(fld(x,['r','red','reduction','remise','pct','discount'])||0).replace(/[^0-9.]/g,'')||0;if(!nm||!(p>0))return;r=Math.max(0,Math.min(90,r));(n[c]=n[c]||[]).push([String(nm),Math.round(p*(1-r/100)),p,r])}
+Object.keys(v).forEach(function(c){var a=v[c];if(!a||typeof a!=='object')return;if(!Array.isArray(a)){if(fld(a,['n','name','nom','pack','title'])!=null){add(c,a);return}a=Object.keys(a).map(function(k){return a[k]})}a.forEach(function(x){add(c,x)})});
+if(Object.keys(n).length)OFF=n}catch(e){}}
+function offLoad(){return new Promise(function(res){var done=0,f=function(){if(!done){done=1;res()}};setTimeout(f,1500);try{fetch(DB+"/tarifsCompte.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){offApply(v);f()}).catch(f)}catch(e){f()}})}
+offLoad();setInterval(offLoad,10000);
 function menuList(){choose([["Message","msg"],["Achat par compte","acc"]],function(v){if(v=="msg"){openModal("supportModal");menuList()}else{go(gameStep)}});var bs=opts.querySelectorAll("button");if(bs[0])bs[0].className="mb";if(bs[1])bs[1].className="gl"}
 function menuStep(){S={};say("Salama ! Inona no ilainao ?");menuList()}
 function stepGame(){hist=[];go(menuStep)}
 function gIc(){try{return (typeof IMG!=="undefined"&&IMG["Free Fire"])||""}catch(e){return ""}}
 function gameStep(){offLoad();S={};say("Salama ! Achat par compte. Safidio ny lalao :");choose([["Free Fire","Free Fire",gIc()]],function(){S.jeu="Free Fire";go(catStep)},"gold")}
-function catStep(){say("Free Fire : safidio ny sokajy :");choose(Object.keys(OFF).map(function(c){return[c,c,gIc()]}),function(c){S.cat=c;go(stepPack)},"gold")}
-function stepPack(){if(authNeed())return;say("Safidio ny offre :");choose(OFF[S.cat].map(function(p){return[p[0]+" - "+(p[3]?p[2].toLocaleString()+" → ":"")+p[1].toLocaleString()+" Ar"+(p[3]?" (-"+p[3]+"%)":""),p]}),function(p){S.pack=p[0];S.base=p[1];S.pr=p[1];S.qty=1;if(S.cat=="ABONNEMENT"){go(stepQty)}else{go(stepCond)}})}
+function catStep(){offLoad().then(function(){say("Free Fire : safidio ny sokajy :");choose(Object.keys(OFF).map(function(c){return[c,c,gIc()]}),function(c){S.cat=c;go(stepPack)},"gold")})}
+function stepPack(){if(authNeed())return;offLoad().then(function(){say("Safidio ny offre :");choose(OFF[S.cat].map(function(p){return[p[0]+" - "+(p[3]?p[2].toLocaleString()+" → ":"")+p[1].toLocaleString()+" Ar"+(p[3]?" (-"+p[3]+"%)":""),p]}),function(p){S.pack=p[0];S.base=p[1];S.pr=p[1];S.qty=1;if(S.cat=="ABONNEMENT"){go(stepQty)}else{go(stepCond)}})})}
 function stepQty(){say("Firy ny "+S.pack+" tianao ?");opts.innerHTML="";backBtn();
 var bx=document.createElement("div");bx.className="bm frm qtyBox";bx.innerHTML='<h4>Combien en voulez-vous ?</h4><div class="qc"></div><div class="qr"><input type="number" inputmode="numeric" min="1" max="99" placeholder="Quantité personnalisée"><div class="qv">Valider</div></div>';
 var qc=bx.querySelector(".qc"),qi=bx.querySelector("input");
@@ -2408,7 +2414,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script>
 (function(){
 var W=['zvyxv1Mg','W1TfmxJ3'];
-function mark(){var on=document.querySelector('#cats .on'),top=on&&/top\s*-?\s*up/i.test(on.textContent||'');document.querySelectorAll('#packs .pk .pi').forEach(function(p){var im=p.querySelector('img'),w=false;if(im){var u=im.getAttribute('src')||'';w=W.some(function(c){return u.indexOf(c)>-1})}if(on&&!top)w=true;p.classList.toggle('mgW',w)})}
+function mark(){var on=document.querySelector('#cats .on'),top=on&&!/level|booyah/i.test(on.textContent||'');document.querySelectorAll('#packs .pk .pi').forEach(function(p){var im=p.querySelector('img'),w=false;if(im){var u=im.getAttribute('src')||'';w=W.some(function(c){return u.indexOf(c)>-1})}if(on)w=!top;p.classList.toggle('mgW',w)})}
 function start(){mark();var b=document.getElementById('packs');if(b)new MutationObserver(mark).observe(b,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});setInterval(mark,700)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
