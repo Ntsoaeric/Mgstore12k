@@ -1198,11 +1198,10 @@ function setTheme(t){if(t=='auto'){try{localStorage.removeItem('mg_theme')}catch
 /* Navigation */
 function fil(v){v=v.toLowerCase();document.querySelectorAll('#pageHome .c').forEach(function(x){x.style.display=x.textContent.toLowerCase().includes(v)?'block':'none'})}
 function closeGame(){$('pageHome').style.display='block';$('pageGame').style.display='none';setTimeout(updateCarousel,100);scrollTo(0,0)}
-function back(){if(history.state&&history.state.mg){history.back()}else closeGame()}
-window.addEventListener('popstate',function(){try{var o=document.querySelectorAll('.mo.open');if(o.length){for(var i=0;i<o.length;i++){try{closeModal(o[i].id)}catch(e){o[i].classList.remove('open')}}if($('pageGame').style.display=='block'&&!(history.state&&history.state.mg))history.pushState({mg:1},'');return}if($('pageGame').style.display=='block')closeGame()}catch(e){}});
+function back(){closeGame()}
 function gameHead(g){var ban=(g=='Free Fire'?IMAGES.banFF:IMAGES.banPUBG)||'',ic0=IMG[g]||'';return '<div class="gHero"><div class="gBan"><span class="gTag">'+esc(g=='Free Fire'?'Free Fire':'PUBG')+'</span>'+(g=='Free Fire'?'<span class="popBadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3.5-1.5 5-3 7.5C7.5 12 8 14 9 15c-.3-1.7.8-3 2-3.8.2 2 2.5 3 2.5 5.3a3.5 3.5 0 0 1-7 0C6.5 13 4 12 4 9.5c0 0 1.5 1 3 .5C6 6 9 4 12 2z" transform="translate(2.5 2)"/></svg>POPULAIRE</span>':'')+(ban?'<img src="'+esc(ban)+'" alt="">':'<div class="gPh">'+esc(g)+'</div>')+'</div><div class="gRow"><div class="gIc">'+(ic0?'<img src="'+esc(ic0)+'" alt="">':'')+'</div><div class="gMt"><small class="gDate" style="display:block;margin-bottom:3px;font-weight:700;opacity:.85">'+mgToday()+'</small><small>Livraison en 1 à 10 min</small></div></div></div>'}
 function mgToday(){try{var t=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});return t.charAt(0).toUpperCase()+t.slice(1)}catch(e){return new Date().toLocaleDateString()}}
-function go(g){g=gKey(g);sel=g;if(!DATA[g]){toast('Jeu introuvable','err');return}cat=(ORDER[g]||Object.keys(DATA[g]))[0];$('pageHome').style.display='none';$('pageGame').style.display='block';$('gameTitle').textContent=g;$('bannerBox').innerHTML=gameHead(g);renderCats();renderPacks();scrollTo(0,0);try{if(!(history.state&&history.state.mg))history.pushState({mg:1},'')}catch(e){}}
+function go(g){g=gKey(g);sel=g;if(!DATA[g]){toast('Jeu introuvable','err');return}cat=(ORDER[g]||Object.keys(DATA[g]))[0];$('pageHome').style.display='none';$('pageGame').style.display='block';$('gameTitle').textContent=g;$('bannerBox').innerHTML=gameHead(g);renderCats();renderPacks();scrollTo(0,0)}
 function renderCats(){var h='';var list=ORDER[sel]||Object.keys(DATA[sel]);list.forEach(function(c,i){if(!DATA[sel][c])return;h+='<div class="'+(c==cat?'on':'')+'" data-i="'+i+'">'+esc(c)+'</div>'});var box=$('cats');box.innerHTML=h;Array.from(box.children).forEach(function(d){d.onclick=function(){cat=list[d.getAttribute('data-i')];renderCats();renderPacks()}})}
 var SOLD={};function soK(a){return (sel+'|'+cat+'|'+a).replace(/[.#$\[\]\/]/g,'_')}
 function loadSold(){fetch(DB+'/soldout.json').then(function(r){return r.json()}).then(function(v){var sg=JSON.stringify(v||{});if(sg===window._soSig)return;window._soSig=sg;SOLD=v||{};if($('pageGame').style.display=='block')renderPacks()}).catch(function(){})}
@@ -2434,5 +2433,20 @@ try{if(slideN!==n){slideN=n;if(typeof updateCarousel==='function')updateCarousel
 function start(){ensure();var t=document.getElementById('trackHome');if(t)new MutationObserver(ensure).observe(t,{childList:true});setInterval(ensure,1500)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
+</script>
+<script>
+/* Retour finday : chaque écran ouvert (jeu, panier, historique, notifs, assistant...) = 1 pas d'historique ; retour = fermer l'écran du dessus, quitter seulement depuis l'accueil */
+(function(){var depth=0,ign=0;
+function G(i){return document.getElementById(i)}
+function mods(){return Array.prototype.slice.call(document.querySelectorAll('.mo.open'))}
+function gameOn(){var g=G('pageGame');return !!(g&&g.style.display==='block')}
+function want(){return (gameOn()?1:0)+mods().length}
+function sync(){try{var w=want();while(depth<w){history.pushState({mg:1},'');depth++}if(depth>w){var k=depth-w;depth=w;ign++;history.go(-k)}}catch(e){}}
+window.addEventListener('popstate',function(){if(ign>0){ign--;return}
+if(depth>0)depth--;
+var o=mods();if(o.length){var m=o[o.length-1];try{closeModal(m.id)}catch(e){m.classList.remove('open')}return}
+if(gameOn()){try{closeGame()}catch(e){}}});
+try{new MutationObserver(function(){sync()}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','style']})}catch(e){}
+setInterval(sync,250);sync()})();
 </script>
 </body></html>

@@ -1218,4 +1218,13 @@ function mgFetePick(now){var DAY=864e5,Y=now.getFullYear(),T=new Date(Y,now.getM
 <script id="mgSetFil">
 window.setFil=function(v){filterOrd=v;try{loadOrders()}catch(e){}var b=document.getElementById('segFil');if(b)Array.prototype.forEach.call(b.children,function(d){d.classList.toggle('act',d.getAttribute('data-f')===v)})};
 </script>
+<script>
+/* Retour finday admin : depuis un onglet autre que Commandes -> retour à Commandes ; quitter seulement depuis Commandes */
+(function(){var depth=0,ign=0,T=['commandes','messages','tarifs','images','stats','clients','installs','notifs','wallet'];
+function cur(){for(var i=0;i<T.length;i++){var e=document.getElementById('tab-'+T[i]);if(e&&e.style.display==='block')return T[i]}return 'commandes'}
+function want(){return cur()==='commandes'?0:1}
+function sync(){try{var w=want();while(depth<w){history.pushState({mgA:1},'');depth++}if(depth>w){var k=depth-w;depth=w;ign++;history.go(-k)}}catch(e){}}
+window.addEventListener('popstate',function(){if(ign>0){ign--;return}if(depth>0)depth--;if(cur()!=='commandes'){try{showTab('commandes',document.querySelector('.tabs div'))}catch(e){}}});
+setInterval(sync,250);sync()})();
+</script>
 </body></html>
