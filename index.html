@@ -830,8 +830,8 @@ html body .heroL .hg{padding:4px 8px 4px 4px;gap:5px;max-width:100%}
 html body .heroL .hg img{width:22px;height:22px;border-radius:7px}
 html body .heroL .hg b{font-size:10px}
 /* Packs : fond noir plein, diamants plus petits et entiers */
-html body #packs .pk .pi{background:#000!important;border:0!important;padding:0!important;overflow:hidden!important}
-html body #packs .pk .pi img,html body #packs.L .pk .pi img{background:#000!important;object-fit:contain!important;box-sizing:border-box!important;padding:10%!important;border:0!important;border-radius:inherit!important;width:100%!important;height:100%!important}
+html body #packs .pk .pi{background:#fff!important;border:0!important;padding:0!important;overflow:hidden!important;border-radius:12px!important}
+html body #packs .pk .pi img,html body #packs.L .pk .pi img{background:#fff!important;object-fit:contain!important;box-sizing:border-box!important;padding:4%!important;border:0!important;border-radius:inherit!important;width:100%!important;height:100%!important;display:block!important}
 
 /* Packs Level Up / Booyah Pass : fond blanc complet (plus de cadre noir) */
 html body #packs .pk .pi.mgW,html body #packs .pk .pi:has(img[src*="zvyxv1Mg"]),html body #packs .pk .pi:has(img[src*="W1TfmxJ3"]){background:#fff!important}
@@ -1608,18 +1608,16 @@ function ask(q,key,min,next,type){say(q);opts.innerHTML="";backBtn();inp.style.d
 window.botSend=function(){if(!want)return;var v=txt.value.trim();if(v.length<want.min){toast("Valeur trop courte","err");return}say(want.key==="pw"?"••••••••":v,1);S[want.key]=v;var n=want.next;want=null;opts.innerHTML="";inp.style.display="none";txt.type="text";n()};
 txt.addEventListener("keydown",function(e){if(e.key==="Enter")botSend()});
 var OFF={"ABONNEMENT":[["WEEKLY",10000],["MONTHLY",40000]],"LARGAGE":[["0,99$",6500],["1,99$",12000]]};
-var OFFX=0;
-function offSync(){try{if(OFFX)return;var arr=DATA['Free Fire']['ABONNEMENT']||[],l=[];arr.forEach(function(q){if(/par compte/i.test(q[0]))l.push([q[0].replace(/\s*\(par compte\)/i,'').trim(),q[1],q[2]||q[1],q[4]||0])});if(l.length)OFF.ABONNEMENT=l}catch(e){}}
-function offApply(v){try{if(!v||typeof v!=='object')return;var n={};Object.keys(v).forEach(function(c){var a=v[c];if(!Array.isArray(a))a=Object.keys(a||{}).map(function(k){return a[k]});var l=[];a.forEach(function(x){if(!x||!x.n||!(+x.p>0))return;var r=Math.max(0,Math.min(90,+x.r||0)),f=Math.round(x.p*(1-r/100));l.push([String(x.n),f,+x.p,r])});if(l.length)n[c]=l});if(Object.keys(n).length){OFF=n;OFFX=1}}catch(e){}}
+function offApply(v){try{if(!v||typeof v!=='object')return;var n={};Object.keys(v).forEach(function(c){var a=v[c];if(!Array.isArray(a))a=Object.keys(a||{}).map(function(k){return a[k]});var l=[];a.forEach(function(x){if(!x||!x.n||!(+x.p>0))return;var r=Math.max(0,Math.min(90,+x.r||0)),f=Math.round(x.p*(1-r/100));l.push([String(x.n),f,+x.p,r])});if(l.length)n[c]=l});if(Object.keys(n).length)OFF=n}catch(e){}}
 function offLoad(){try{fetch(DB+"/tarifsCompte.json").then(function(r){return r.json()}).then(offApply).catch(function(){})}catch(e){}}
 offLoad();
 function menuList(){choose([["Message","msg"],["Achat par compte","acc"]],function(v){if(v=="msg"){openModal("supportModal");menuList()}else{go(gameStep)}});var bs=opts.querySelectorAll("button");if(bs[0])bs[0].className="mb";if(bs[1])bs[1].className="gl"}
 function menuStep(){S={};say("Salama ! Inona no ilainao ?");menuList()}
 function stepGame(){hist=[];go(menuStep)}
 function gIc(){try{return (typeof IMG!=="undefined"&&IMG["Free Fire"])||""}catch(e){return ""}}
-function gameStep(){offLoad();offSync();S={};say("Salama ! Achat par compte. Safidio ny lalao :");choose([["Free Fire","Free Fire",gIc()]],function(){S.jeu="Free Fire";go(catStep)},"gold")}
+function gameStep(){offLoad();S={};say("Salama ! Achat par compte. Safidio ny lalao :");choose([["Free Fire","Free Fire",gIc()]],function(){S.jeu="Free Fire";go(catStep)},"gold")}
 function catStep(){say("Free Fire : safidio ny sokajy :");choose(Object.keys(OFF).map(function(c){return[c,c,gIc()]}),function(c){S.cat=c;go(stepPack)},"gold")}
-function stepPack(){if(authNeed())return;offSync();say("Safidio ny offre :");choose(OFF[S.cat].map(function(p){return[p[0]+" - "+(p[3]?p[2].toLocaleString()+" → ":"")+p[1].toLocaleString()+" Ar"+(p[3]?" (-"+p[3]+"%)":""),p]}),function(p){S.pack=p[0];S.base=p[1];S.pr=p[1];S.qty=1;if(S.cat=="ABONNEMENT"){go(stepQty)}else{go(stepCond)}})}
+function stepPack(){if(authNeed())return;say("Safidio ny offre :");choose(OFF[S.cat].map(function(p){return[p[0]+" - "+(p[3]?p[2].toLocaleString()+" → ":"")+p[1].toLocaleString()+" Ar"+(p[3]?" (-"+p[3]+"%)":""),p]}),function(p){S.pack=p[0];S.base=p[1];S.pr=p[1];S.qty=1;if(S.cat=="ABONNEMENT"){go(stepQty)}else{go(stepCond)}})}
 function stepQty(){say("Firy ny "+S.pack+" tianao ?");opts.innerHTML="";backBtn();
 var bx=document.createElement("div");bx.className="bm frm qtyBox";bx.innerHTML='<h4>Combien en voulez-vous ?</h4><div class="qc"></div><div class="qr"><input type="number" inputmode="numeric" min="1" max="99" placeholder="Quantité personnalisée"><div class="qv">Valider</div></div>';
 var qc=bx.querySelector(".qc"),qi=bx.querySelector("input");
