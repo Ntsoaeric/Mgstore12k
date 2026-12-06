@@ -1,5 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8">
+<html lang="fr"><head>
+<script>
+/* Économie de données : rafraîchissements moins fréquents, en pause quand la page est cachée */
+(function(){var si=window.setInterval,S={loadImages:30000,loadCar:30000,loadTarifs:20000,loadSold:20000,loadPromo:20000,loadHistory:5000,fetchSuivi:5000},H={loadImages:1,loadCar:1,loadTarifs:1,loadSold:1},reg=[];
+window.setInterval=function(f,t){var n=typeof f==='function'?f.name:'';if(n&&S[n]&&t<S[n])t=S[n];if(n&&H[n]){reg.push(f);return si.call(window,function(){if(document.hidden)return;f.apply(this,arguments)},t)}return si.call(window,f,t)};
+document.addEventListener('visibilitychange',function(){if(!document.hidden)reg.forEach(function(f){try{f()}catch(e){}})})})();
+</script>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>document.documentElement.classList.add("iw");setTimeout(function(){document.documentElement.classList.remove("iw")},10000)</script>
 <title>MG STORE</title>
@@ -2483,5 +2490,14 @@ var o=mods();if(o.length){var m=o[o.length-1];try{closeModal(m.id)}catch(e){m.cl
 if(gameOn()){try{closeGame()}catch(e){}}});
 try{new MutationObserver(function(){sync()}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','style']})}catch(e){}
 setInterval(sync,250);sync()})();
+</script>
+<script>
+/* Bouton œil : afficher / masquer le mot de passe */
+(function(){var EY='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+EO='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+['lPass','rPass','nPass','nPass2'].forEach(function(id){var i=document.getElementById(id);if(!i||i.parentNode.querySelector('.pwEye'))return;var b=document.createElement('span');b.className='pwEye';b.setAttribute('role','button');b.setAttribute('aria-label','Afficher le mot de passe');b.innerHTML=EO;
+b.style.cssText='display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;cursor:pointer;opacity:.75;margin-left:2px';
+b.addEventListener('mousedown',function(e){e.preventDefault()});
+b.addEventListener('click',function(){var h=i.type==='password';i.type=h?'text':'password';b.innerHTML=h?EY:EO});i.parentNode.appendChild(b)})})();
 </script>
 </body></html>
