@@ -1500,8 +1500,9 @@ function supRender(list){var box=$('supThread');
 if(!list.length){box.innerHTML='<div class="empty">'+ic('chat','l')+'<br>Aucun message pour le moment.<br>Écrivez-nous, la réponse apparaîtra ici.</div>';return}
 var h='';list.forEach(function(m,i){var t=String(m.message||'').replace(/^\[SUPPORT\]\s*/,'');
 if(t)h+='<div class="sb me"><span>'+esc(t)+'</span><span class="st">'+esc(supTime(m.ts))+'</span></div>';
+var au=supAM()[m.ts];if(au)h+='<div class="sb ad"><b>MG STORE</b><span>'+esc(au.r)+'</span><span class="st">'+esc(supTime(au.t))+'</span></div>';
 if(m.reply){h+='<div class="sb ad"><b>MG STORE</b><span>'+esc(m.reply)+'</span><span class="st">'+esc(supTime(m.replyAt))+'</span></div>'}
-else if(t&&i==list.length-1){h+='<div class="sw">'+ic('clock')+'En attente de réponse</div>'}});
+else if(t&&i==list.length-1&&!(m.replied===true&&au)){h+='<div class="sw">'+ic('clock')+'En attente de réponse</div>'}});
 var sig=h;if(sig===supLast)return;supLast=sig;var atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<80||!box.dataset.k;box.innerHTML=h;box.dataset.k=1;if(atEnd)box.scrollTop=box.scrollHeight}
 function supSeen(){try{return parseInt(localStorage.getItem('mg_sup_seen')||'-1',10)}catch(e){return-1}}
 function supSetSeen(n){try{localStorage.setItem('mg_sup_seen',String(n))}catch(e){}}
@@ -1541,9 +1542,10 @@ function supAutoReply(txt){var rep=supAutoText(txt),off=(typeof ADM!=='undefined
 try{ls=parseInt(localStorage.getItem('mg_sup_auto')||'0',10)}catch(e){}
 if(off&&now-ls>1800000){rep=(rep?rep+'\n\n':'')+(L==='mg'?"MG STORE dia tsy mipetraka amin'izao fotoana izao : hamaly ny admin rehefa miverina.":"MG STORE est hors ligne pour le moment : l'admin répondra dès son retour.");try{localStorage.setItem('mg_sup_auto',String(now))}catch(e){}}
 return rep}
-function supSend(msg,rep,ok,fail){var m1=JSON.parse(JSON.stringify(msg));if(rep){m1.reply=rep;m1.replyAt=Date.now()+1;m1.auto=true}
-function post(b){return fetch(DB+'/messages.json',{method:'POST',body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;return r.json()})}
-post(m1).then(ok).catch(function(){if(!rep){fail();return}post(msg).then(function(j){ok(j);if(j&&j.name)supPatch(j.name,{reply:rep,replyAt:Date.now(),auto:true})}).catch(fail)})}
+function supAM(){try{return JSON.parse(localStorage.getItem('mg_sup_am')||'{}')||{}}catch(e){return{}}}
+function supAMset(ts,r){try{var m=supAM(),k=Object.keys(m);if(k.length>60)k.sort().slice(0,k.length-60).forEach(function(x){delete m[x]});m[ts]={r:r,t:Date.now()+800};localStorage.setItem('mg_sup_am',JSON.stringify(m))}catch(e){}}
+function supSend(msg,rep,ok,fail){if(rep)supAMset(msg.ts,rep);
+fetch(DB+'/messages.json',{method:'POST',body:JSON.stringify(msg)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(ok).catch(function(){if(rep){try{var m=supAM();delete m[msg.ts];localStorage.setItem('mg_sup_am',JSON.stringify(m))}catch(e){}}fail()})}
 function supFaq(i){var f=SUPFAQ[i];if(!f)return;var L=supLang(),msg={tel:devLabel(),dev:devId(),pseudo:supUser(),id:'',jeu:'SUPPORT',message:'[SUPPORT] '+f.q[L],d:new Date().toLocaleString(),replied:true,ts:Date.now()};
 supSend(msg,f.a[L],function(){supPoll(true);try{var t=$('supThread');if(t)t.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},function(){toast('Erreur de connexion','err')})}
 
