@@ -953,7 +953,6 @@ body.fete-noel .carouselSlide.mgS3{--e:"🎄"}body.fete-an .carouselSlide.mgS3{-
 <div class="mo" id="supportModal"><div class="sh">
 <div class="sht"><b>Support MG STORE</b><div class="ic" onclick="closeModal('supportModal')"><svg class="i"><use href="#x"/></svg></div></div>
 <p class="sub" id="supSub" style="margin-top:4px">Nous répondons de 5h à 22h, 7j/7, en général en moins de 10 minutes.</p>
-<div class="langRow" style="margin-top:10px"><div data-l="mg" onclick="setLang('mg')">Malagasy</div><div data-l="fr" onclick="setLang('fr')">Français</div></div>
 <div class="row2"><div class="btn gr sm" onclick="openWhatsApp()"><svg class="i s"><use href="#chat"/></svg>WhatsApp</div><div class="btn sm" onclick="callSupport()"><svg class="i s"><use href="#phone"/></svg>Appeler</div></div>
 <h2 class="supH">Messages avec MG STORE</h2>
 <div class="thr" id="supThread"><div class="empty">Chargement...</div></div>
@@ -1516,7 +1515,8 @@ function supStop(){if(supTimer){clearInterval(supTimer);supTimer=null}}
 function sendSupportMsg(){var txt=$('supMsg').value.trim();if(txt.length<2){toast('Écrivez votre message','err');return}
 var btn=$('supSend');if(btn.classList.contains('busy'))return;btn.classList.add('busy');
 var msg={tel:devLabel(),dev:devId(),pseudo:supUser(),id:'',jeu:'SUPPORT',message:'[SUPPORT] '+txt,d:new Date().toLocaleString(),replied:false,ts:Date.now()};
-fetch(DB+'/messages.json',{method:'POST',body:JSON.stringify(msg)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){$('supMsg').value='';supGrow($('supMsg'));btn.classList.remove('busy');supPoll(true);try{supAuto(j&&j.name,txt)}catch(e){}}).catch(function(){btn.classList.remove('busy');toast('Erreur de connexion','err')})}
+var ar='';try{ar=supAutoReply(txt)}catch(e){}
+supSend(msg,ar,function(){$('supMsg').value='';supGrow($('supMsg'));btn.classList.remove('busy');supPoll(true)},function(){btn.classList.remove('busy');toast('Erreur de connexion','err')})}
 
 /* Réponses automatiques du support : mots-clés + message hors ligne */
 function supLang(){try{return localStorage.getItem('mg_lang')==='mg'?'mg':'fr'}catch(e){return'fr'}}
@@ -1537,14 +1537,15 @@ if(has(/mot de passe|password|mdp|oubli|hadino|tadidy/))add("Sur l'écran de con
 if(has(/[ée]puis|lany|rupture|stock/))add("Un pack épuisé revient dès que possible, vous serez averti.","Ny pack lany dia hiverina haingana ary hotarihana ianao.");
 return r.join('\n\n')}
 function supPatch(key,body){return fetch(DB+'/messages/'+key+'.json',{method:'PATCH',body:JSON.stringify(body)}).then(function(){supPoll(true)}).catch(function(){})}
-function supAuto(key,txt){if(!key)return;var rep=supAutoText(txt),off=(typeof ADM!=='undefined'&&ADM===false),now=Date.now(),ls=0,L=supLang();
+function supAutoReply(txt){var rep=supAutoText(txt),off=(typeof ADM!=='undefined'&&ADM===false),now=Date.now(),ls=0,L=supLang();
 try{ls=parseInt(localStorage.getItem('mg_sup_auto')||'0',10)}catch(e){}
 if(off&&now-ls>1800000){rep=(rep?rep+'\n\n':'')+(L==='mg'?"MG STORE dia tsy mipetraka amin'izao fotoana izao : hamaly ny admin rehefa miverina.":"MG STORE est hors ligne pour le moment : l'admin répondra dès son retour.");try{localStorage.setItem('mg_sup_auto',String(now))}catch(e){}}
-if(!rep)return;
-setTimeout(function(){supPatch(key,{reply:rep,replyAt:Date.now(),auto:true})},1200)}
-function supFaq(i){var f=SUPFAQ[i];if(!f)return;var L=supLang(),q=f.q[L],msg={tel:devLabel(),dev:devId(),pseudo:supUser(),id:'',jeu:'SUPPORT',message:'[SUPPORT] '+q,d:new Date().toLocaleString(),replied:true,ts:Date.now()};
-var box=$('supThread');if(box)box.scrollIntoView&&0;
-fetch(DB+'/messages.json',{method:'POST',body:JSON.stringify(msg)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){supPoll(true);if(j&&j.name)setTimeout(function(){supPatch(j.name,{reply:f.a[L],replyAt:Date.now(),auto:true,faq:true})},700);try{var t=$('supThread');if(t)t.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}).catch(function(){toast('Erreur de connexion','err')})}
+return rep}
+function supSend(msg,rep,ok,fail){var m1=JSON.parse(JSON.stringify(msg));if(rep){m1.reply=rep;m1.replyAt=Date.now()+1;m1.auto=true}
+function post(b){return fetch(DB+'/messages.json',{method:'POST',body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+post(m1).then(ok).catch(function(){if(!rep){fail();return}post(msg).then(function(j){ok(j);if(j&&j.name)supPatch(j.name,{reply:rep,replyAt:Date.now(),auto:true})}).catch(fail)})}
+function supFaq(i){var f=SUPFAQ[i];if(!f)return;var L=supLang(),msg={tel:devLabel(),dev:devId(),pseudo:supUser(),id:'',jeu:'SUPPORT',message:'[SUPPORT] '+f.q[L],d:new Date().toLocaleString(),replied:true,ts:Date.now()};
+supSend(msg,f.a[L],function(){supPoll(true);try{var t=$('supThread');if(t)t.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},function(){toast('Erreur de connexion','err')})}
 
 var ADM=true;
 function admPaint(on){ADM=on;var e=$('admSt');if(e){e.classList.toggle('on',on);e.querySelector('em').textContent=on?'Admin en ligne':'Admin hors ligne'}
