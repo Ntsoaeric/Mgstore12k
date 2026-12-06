@@ -916,7 +916,7 @@ function loadNotifs(){var l=document.getElementById('nfL');fetch(DB+'/notifs.jso
 l.innerHTML=a.length?a.map(function(n){return '<div class=ord><b>'+nfEsc(n.title)+'</b> <small style="color:#94A3B8">'+nfEsc(n.type||'')+'</small><br>'+nfEsc(n.body||'')+'<br><small style="color:#94A3B8">'+new Date(n.ts||0).toLocaleString('fr-FR')+'</small><div class=rb style="margin-top:6px" onclick="delNotif(\''+n.k+'\')">Supprimer</div></div>'}).join(''):'Aucune notification envoyée.'}).catch(function(){l.innerHTML='Erreur de connexion.'})}
 function sendNotif(){var t=document.getElementById('nfT').value.trim(),b=document.getElementById('nfB').value.trim(),y=nfType;if(!t){alert('Titre requis');return}
 fetch(DB+'/notifs.json',{method:'POST',body:JSON.stringify({title:t,body:b,type:y,ts:Date.now()})}).then(function(r){if(!r.ok)throw 0;document.getElementById('nfT').value='';document.getElementById('nfB').value='';loadNotifs();alert('Notification envoyée ')}).catch(function(){alert('Erreur: notification non envoyée')})}
-function delNotif(k){if(!confirm('Supprimer cette notification ?'))return;fetch(DB+'/notifs/'+k+'.json',{method:'DELETE'}).then(loadNotifs)}
+function delNotif(k){mgAsk('Supprimer cette notification ?','Cette action est définitive.','Supprimer',function(){fetch(DB+'/notifs/'+k+'.json',{method:'DELETE'}).then(loadNotifs)},true)}
 </script>
 
 <script>
@@ -1254,11 +1254,23 @@ else if(p.m!==m){p.m=m;if(!base&&m==='apk')push('APK installé',(v.model||'?')+(
 sv(K,S)}).catch(function(){busy=0})}
 setInterval(chk,8000);setTimeout(chk,3000);setInterval(evCard,1500);
 function ov(html){var d=document.createElement('div');d.style.cssText='position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.88);z-index:100002;display:flex;align-items:center;justify-content:center;padding:18px';d.innerHTML='<div style="background:#1E293B;border:1px solid #334155;border-radius:20px;padding:22px 18px;max-width:340px;width:100%;color:#fff;text-align:center">'+html+'<div class=bb style="margin-top:14px" id=ovx>Fermer</div></div>';d.onclick=function(e){if(e.target===d||e.target.id==='ovx')d.remove()};document.body.appendChild(d);return d}
-window.resetPw=function(id){var u=(typeof cliUsers!=='undefined'&&cliUsers&&cliUsers[id])||null;if(!u||!u.email){try{toast('Client introuvable',true)}catch(e){}return}
-if(!confirm('Créer un nouveau mot de passe temporaire pour '+nm(u)+' ?\nL\'ancien mot de passe ne fonctionnera plus.'))return;
+window.resetPw=function(id){var u=(typeof cliUsers!=='undefined'&&cliUsers&&cliUsers[id])||null;if(!u||!u.email){try{toast('Client introuvable',true)}catch(e){}return}mgAsk('Nouveau mot de passe ?','Créer un mot de passe temporaire pour '+nm(u)+'. L\'ancien ne fonctionnera plus.','Créer',function(){window.resetPw2(id)})};
+window.resetPw2=function(id){var u=(typeof cliUsers!=='undefined'&&cliUsers&&cliUsers[id])||null;if(!u||!u.email)return;
 var al='abcdefghjkmnpqrstuvwxyz23456789',a=new Uint8Array(8);crypto.getRandomValues(a);var pw='';for(var i=0;i<8;i++)pw+=al[a[i]%al.length];
 crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(u.email).toLowerCase()+':'+pw)).then(function(h){var hx=Array.from(new Uint8Array(h)).map(function(x){return('0'+x.toString(16)).slice(-2)}).join('');
 return fetch(DB+'/users/'+id+'.json',{method:'PATCH',body:JSON.stringify({pw:hx,pwReset:Date.now()})})}).then(function(r){if(!r.ok)throw 0;var d=ov('<div style="font-weight:800;margin-bottom:8px">Nouveau mot de passe</div><div style="font-size:12px;color:#94A3B8;margin-bottom:10px">'+esc2(nm(u))+' · '+esc2(u.email)+'</div><div style="font-size:26px;font-weight:800;letter-spacing:2px;color:#4ADE80;user-select:all">'+pw+'</div><div style="font-size:12px;color:#94A3B8;margin-top:10px">Omeo ny client ity mot de passe vaovao ity. Tsy hita intsony izany rehefa dingana.</div>')}).catch(function(){try{toast('Erreur de connexion',true)}catch(e){}})};
+})();
+</script>
+<script>
+/* Boîtes de dialogue stylées (remplacent confirm/alert natifs) */
+(function(){
+function box(t,msg,ok,cb,danger,single){var d=document.createElement('div');d.style.cssText='position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(2,6,23,.72);z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)';
+var h=function(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+d.innerHTML='<div style="background:#1E293B;border:1px solid #334155;border-radius:22px;padding:24px 20px 18px;width:100%;max-width:340px;text-align:center;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.6)">'+(t?'<div style="font-size:17px;font-weight:800;margin-bottom:8px;line-height:1.35">'+h(t)+'</div>':'')+'<div style="font-size:13px;color:#94A3B8;line-height:1.6;margin-bottom:18px;white-space:pre-line">'+h(msg)+'</div><div style="display:flex;gap:10px">'+(single?'':'<div data-a="no" style="flex:1;padding:13px 8px;border-radius:14px;background:#334155;font-weight:700;font-size:14px;cursor:pointer">Annuler</div>')+'<div data-a="ok" style="flex:1;padding:13px 8px;border-radius:14px;background:'+(danger?'#DC2626':'#2563EB')+';font-weight:800;font-size:14px;cursor:pointer">'+h(ok||'OK')+'</div></div></div>';
+d.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(a==='ok'){d.remove();if(cb)try{cb()}catch(x){}}else if(a==='no'||e.target===d){d.remove()}});
+document.body.appendChild(d)}
+window.mgAsk=function(t,msg,ok,cb,danger){box(t,msg,ok,cb,danger,false)};
+window.alert=function(m){box('',m,'OK',null,false,true)};
 })();
 </script>
 </body></html>
