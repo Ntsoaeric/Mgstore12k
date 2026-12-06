@@ -1515,7 +1515,23 @@ function supStop(){if(supTimer){clearInterval(supTimer);supTimer=null}}
 function sendSupportMsg(){var txt=$('supMsg').value.trim();if(txt.length<2){toast('Écrivez votre message','err');return}
 var btn=$('supSend');if(btn.classList.contains('busy'))return;btn.classList.add('busy');
 var msg={tel:devLabel(),dev:devId(),pseudo:supUser(),id:'',jeu:'SUPPORT',message:'[SUPPORT] '+txt,d:new Date().toLocaleString(),replied:false,ts:Date.now()};
-fetch(DB+'/messages.json',{method:'POST',body:JSON.stringify(msg)}).then(function(r){if(!r.ok)throw 0;$('supMsg').value='';supGrow($('supMsg'));btn.classList.remove('busy');supPoll(true)}).catch(function(){btn.classList.remove('busy');toast('Erreur de connexion','err')})}
+fetch(DB+'/messages.json',{method:'POST',body:JSON.stringify(msg)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){$('supMsg').value='';supGrow($('supMsg'));btn.classList.remove('busy');supPoll(true);try{supAuto(j&&j.name,txt)}catch(e){}}).catch(function(){btn.classList.remove('busy');toast('Erreur de connexion','err')})}
+
+/* Réponses automatiques du support : mots-clés + message hors ligne */
+function supAutoText(t){var s=String(t||'').toLowerCase(),r=[];
+function has(re){return re.test(s)}
+if(has(/\b(bonjour|salut|bonsoir|hello|salama|manao ahoana|akory)\b/))r.push("Bonjour ! Misaotra nifandray amin'ny MG STORE. Soraty ny fangatahanao, hamaly izahay.");
+if(has(/prix|tarif|vidiny|hotrany|combien|ohatrinona|firy ariary/))r.push("Les prix sont affichés dans la page de chaque jeu (Free Fire / PUBG). Ny vidiny rehetra dia hita ao amin'ny pejin'ny lalao tsirairay.");
+if(has(/paiement|payer|mvola|orange|airtel|solde|recharge|d[ée]p[ôo]t|fandoavam|mandoa|manampy vola|ampidiro/))r.push("Rechargez votre solde avec le bouton « + » en haut de l'écran (MVola / Orange Money), puis commandez. Ampidiro ny solde amin'ny bokotra « + » eo ambony, avy eo mividiana.");
+if(has(/livraison|d[ée]lai|combien de temps|\bela\b|rahoviana|\btonga\b|tsy mbola/))r.push("La livraison se fait en général en 5 à 10 minutes. Ny fanaterana dia matetika 5 ka hatramin'ny 10 minitra.");
+if(has(/mot de passe|password|mdp|oubli|hadino|tadidy/))r.push("Sur l'écran de connexion, touchez « Mot de passe oublié ». Ao amin'ny pejy fidirana, tsindrio ny « Mot de passe oublié » mba hanova ny mot de passe.");
+if(has(/[ée]puis|lany|rupture|stock/))r.push("Un pack épuisé revient dès que possible, vous serez averti. Ny pack lany dia hiverina tsy ho ela ary hotarihana ianao.");
+return r.join('\n\n')}
+function supAuto(key,txt){if(!key)return;var rep=supAutoText(txt),off=(typeof ADM!=='undefined'&&ADM===false),now=Date.now(),ls=0;
+try{ls=parseInt(localStorage.getItem('mg_sup_auto')||'0',10)}catch(e){}
+if(off&&now-ls>1800000){rep=(rep?rep+'\n\n':'')+"MG STORE est hors ligne pour le moment : l'admin répondra dès son retour. MG STORE dia tsy mipetraka amin'izao fotoana izao, hamaly rehefa miverina ny admin.";try{localStorage.setItem('mg_sup_auto',String(now))}catch(e){}}
+if(!rep)return;
+setTimeout(function(){fetch(DB+'/messages/'+key+'.json',{method:'PATCH',body:JSON.stringify({reply:rep,replyAt:Date.now(),auto:true})}).then(function(){supPoll(true)}).catch(function(){})},1200)}
 
 var ADM=true;
 function admPaint(on){ADM=on;var e=$('admSt');if(e){e.classList.toggle('on',on);e.querySelector('em').textContent=on?'Admin en ligne':'Admin hors ligne'}
