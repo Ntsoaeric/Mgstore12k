@@ -953,16 +953,17 @@ body.fete-noel .carouselSlide.mgS3{--e:"🎄"}body.fete-an .carouselSlide.mgS3{-
 <div class="mo" id="supportModal"><div class="sh">
 <div class="sht"><b>Support MG STORE</b><div class="ic" onclick="closeModal('supportModal')"><svg class="i"><use href="#x"/></svg></div></div>
 <p class="sub" id="supSub" style="margin-top:4px">Nous répondons de 5h à 22h, 7j/7, en général en moins de 10 minutes.</p>
+<div class="langRow" style="margin-top:10px"><div data-l="mg" onclick="setLang('mg')">Malagasy</div><div data-l="fr" onclick="setLang('fr')">Français</div></div>
 <div class="row2"><div class="btn gr sm" onclick="openWhatsApp()"><svg class="i s"><use href="#chat"/></svg>WhatsApp</div><div class="btn sm" onclick="callSupport()"><svg class="i s"><use href="#phone"/></svg>Appeler</div></div>
 <h2 class="supH">Messages avec MG STORE</h2>
 <div class="thr" id="supThread"><div class="empty">Chargement...</div></div>
 <div class="cmp"><textarea id="supMsg" rows="1" placeholder="Écrivez votre message" oninput="supGrow(this)"></textarea><div class="snd" id="supSend" role="button" aria-label="Envoyer" onclick="sendSupportMsg()"><svg class="i"><use href="#send"/></svg></div></div>
 <h2 class="supH">Questions fréquentes</h2>
-<div class="faq" onclick="this.classList.toggle('open')"><b>Ma commande est en attente, que faire ?<svg class="i s"><use href="#chev"/></svg></b><p>Ouvrez Commandes : le statut de votre commande s'affiche dans l'Historique.</p></div>
-<div class="faq" onclick="this.classList.toggle('open')"><b>Combien de temps pour recevoir mes diamants ?<svg class="i s"><use href="#chev"/></svg></b><p>Une fois le paiement vérifié, l'admin envoie les diamants en 5 à 10 minutes.</p></div>
-<div class="faq" onclick="this.classList.toggle('open')"><b>Je n'ai pas reçu mes diamants ou UC<svg class="i s"><use href="#chev"/></svg></b><p>Vérifiez que votre UID et votre pseudo sont exacts.</p></div>
-<div class="faq" onclick="this.classList.toggle('open')"><b>Où trouver ma référence ?<svg class="i s"><use href="#chev"/></svg></b><p>Dans le SMS Yas ou Orange Money reçu après le paiement.</p></div>
-<div class="faq" onclick="this.classList.toggle('open')"><b>Comment payer ?<svg class="i s"><use href="#chev"/></svg></b><p>1. Choisissez votre pack. 2. Payez par Yas ou Orange Money. 3. Copiez la référence. 4. Confirmez.</p></div>
+<div class="faq" onclick="supFaq(0)"><b>Ma commande est en attente, que faire ?<svg class="i s"><use href="#chev"/></svg></b></div>
+<div class="faq" onclick="supFaq(1)"><b>Combien de temps pour recevoir mes diamants ?<svg class="i s"><use href="#chev"/></svg></b></div>
+<div class="faq" onclick="supFaq(2)"><b>Je n'ai pas reçu mes diamants ou UC<svg class="i s"><use href="#chev"/></svg></b></div>
+<div class="faq" onclick="supFaq(3)"><b>Où trouver ma référence ?<svg class="i s"><use href="#chev"/></svg></b></div>
+<div class="faq" onclick="supFaq(4)"><b>Comment payer ?<svg class="i s"><use href="#chev"/></svg></b></div>
 <div class="ord" style="margin-top:12px"><div class="kv">WhatsApp<b>034 97 49 171</b></div><div class="kv">Appel / Yas<b>038 95 971 78</b></div><div class="kv">Orange Money<b>032 52 431 25</b></div></div>
 </div></div>
 
@@ -1518,20 +1519,32 @@ var msg={tel:devLabel(),dev:devId(),pseudo:supUser(),id:'',jeu:'SUPPORT',message
 fetch(DB+'/messages.json',{method:'POST',body:JSON.stringify(msg)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){$('supMsg').value='';supGrow($('supMsg'));btn.classList.remove('busy');supPoll(true);try{supAuto(j&&j.name,txt)}catch(e){}}).catch(function(){btn.classList.remove('busy');toast('Erreur de connexion','err')})}
 
 /* Réponses automatiques du support : mots-clés + message hors ligne */
-function supAutoText(t){var s=String(t||'').toLowerCase(),r=[];
+function supLang(){try{return localStorage.getItem('mg_lang')==='mg'?'mg':'fr'}catch(e){return'fr'}}
+var SUPFAQ=[
+{q:{fr:"Ma commande est en attente, que faire ?",mg:"Mbola miandry ny commande-ko, inona no atao?"},a:{fr:"Ouvrez Commandes : le statut de votre commande s'affiche dans l'Historique.",mg:"Sokafy ny Historique : ao no hita ny satan'ny commande-nao."}},
+{q:{fr:"Combien de temps pour recevoir mes diamants ?",mg:"Ela ve vao tonga ny diamondra-ko?"},a:{fr:"Une fois le paiement vérifié, l'admin envoie les diamants en 5 à 10 minutes.",mg:"Rehefa voamarina ny fandoavana, alefan'ny admin ao anatin'ny 5 ka hatramin'ny 10 minitra ny diamondra."}},
+{q:{fr:"Je n'ai pas reçu mes diamants ou UC",mg:"Tsy mbola tonga ny diamondra na UC-ko"},a:{fr:"Vérifiez que votre UID et votre pseudo sont exacts.",mg:"Jereo tsara raha marina ny UID sy ny pseudo-nao."}},
+{q:{fr:"Où trouver ma référence ?",mg:"Aiza no hita ny référence?"},a:{fr:"Dans le SMS Yas ou Orange Money reçu après le paiement.",mg:"Ao amin'ny SMS Yas na Orange Money voaray aorian'ny fandoavana."}},
+{q:{fr:"Comment payer ?",mg:"Ahoana ny fomba fandoavana?"},a:{fr:"1. Choisissez votre pack. 2. Payez par Yas ou Orange Money. 3. Copiez la référence. 4. Confirmez.",mg:"1. Fidio ny pack. 2. Mandoa amin'ny Yas na Orange Money. 3. Adikao ny référence. 4. Ankamafiso."}}];
+function supAutoText(t){var s=String(t||'').toLowerCase(),L=supLang(),r=[];
 function has(re){return re.test(s)}
-if(has(/\b(bonjour|salut|bonsoir|hello|salama|manao ahoana|akory)\b/))r.push("Bonjour ! Misaotra nifandray amin'ny MG STORE. Soraty ny fangatahanao, hamaly izahay.");
-if(has(/prix|tarif|vidiny|hotrany|combien|ohatrinona|firy ariary/))r.push("Les prix sont affichés dans la page de chaque jeu (Free Fire / PUBG). Ny vidiny rehetra dia hita ao amin'ny pejin'ny lalao tsirairay.");
-if(has(/paiement|payer|mvola|orange|airtel|solde|recharge|d[ée]p[ôo]t|fandoavam|mandoa|manampy vola|ampidiro/))r.push("Rechargez votre solde avec le bouton « + » en haut de l'écran (MVola / Orange Money), puis commandez. Ampidiro ny solde amin'ny bokotra « + » eo ambony, avy eo mividiana.");
-if(has(/livraison|d[ée]lai|combien de temps|\bela\b|rahoviana|\btonga\b|tsy mbola/))r.push("La livraison se fait en général en 5 à 10 minutes. Ny fanaterana dia matetika 5 ka hatramin'ny 10 minitra.");
-if(has(/mot de passe|password|mdp|oubli|hadino|tadidy/))r.push("Sur l'écran de connexion, touchez « Mot de passe oublié ». Ao amin'ny pejy fidirana, tsindrio ny « Mot de passe oublié » mba hanova ny mot de passe.");
-if(has(/[ée]puis|lany|rupture|stock/))r.push("Un pack épuisé revient dès que possible, vous serez averti. Ny pack lany dia hiverina tsy ho ela ary hotarihana ianao.");
+function add(fr,mg){r.push(L==='mg'?mg:fr)}
+if(has(/\b(bonjour|salut|bonsoir|hello|salama|manao ahoana|akory)\b/))add("Bonjour ! Merci d'avoir contacté MG STORE. Écrivez votre demande, nous vous répondrons.","Salama! Misaotra nifandray tamin'ny MG STORE. Soraty ny fangatahanao, hamaly izahay.");
+if(has(/prix|tarif|vidiny|hotrany|combien|ohatrinona|firy ariary/))add("Les prix sont affichés dans la page de chaque jeu (Free Fire / PUBG).","Ny vidiny rehetra dia hita ao amin'ny pejin'ny lalao tsirairay (Free Fire / PUBG).");
+if(has(/paiement|payer|mvola|yas|orange|airtel|solde|recharge|d[ée]p[ôo]t|fandoavam|mandoa|ampidiro/))add(SUPFAQ[4].a.fr,SUPFAQ[4].a.mg);
+if(has(/livraison|d[ée]lai|combien de temps|\bela\b|rahoviana|\btonga\b|tsy mbola/))add(SUPFAQ[1].a.fr,SUPFAQ[1].a.mg);
+if(has(/mot de passe|password|mdp|oubli|hadino|tadidy/))add("Sur l'écran de connexion, touchez « Mot de passe oublié ».","Ao amin'ny pejy fidirana, tsindrio ny « Mot de passe oublié » mba hanova ny mot de passe.");
+if(has(/[ée]puis|lany|rupture|stock/))add("Un pack épuisé revient dès que possible, vous serez averti.","Ny pack lany dia hiverina haingana ary hotarihana ianao.");
 return r.join('\n\n')}
-function supAuto(key,txt){if(!key)return;var rep=supAutoText(txt),off=(typeof ADM!=='undefined'&&ADM===false),now=Date.now(),ls=0;
+function supPatch(key,body){return fetch(DB+'/messages/'+key+'.json',{method:'PATCH',body:JSON.stringify(body)}).then(function(){supPoll(true)}).catch(function(){})}
+function supAuto(key,txt){if(!key)return;var rep=supAutoText(txt),off=(typeof ADM!=='undefined'&&ADM===false),now=Date.now(),ls=0,L=supLang();
 try{ls=parseInt(localStorage.getItem('mg_sup_auto')||'0',10)}catch(e){}
-if(off&&now-ls>1800000){rep=(rep?rep+'\n\n':'')+"MG STORE est hors ligne pour le moment : l'admin répondra dès son retour. MG STORE dia tsy mipetraka amin'izao fotoana izao, hamaly rehefa miverina ny admin.";try{localStorage.setItem('mg_sup_auto',String(now))}catch(e){}}
+if(off&&now-ls>1800000){rep=(rep?rep+'\n\n':'')+(L==='mg'?"MG STORE dia tsy mipetraka amin'izao fotoana izao : hamaly ny admin rehefa miverina.":"MG STORE est hors ligne pour le moment : l'admin répondra dès son retour.");try{localStorage.setItem('mg_sup_auto',String(now))}catch(e){}}
 if(!rep)return;
-setTimeout(function(){fetch(DB+'/messages/'+key+'.json',{method:'PATCH',body:JSON.stringify({reply:rep,replyAt:Date.now(),auto:true})}).then(function(){supPoll(true)}).catch(function(){})},1200)}
+setTimeout(function(){supPatch(key,{reply:rep,replyAt:Date.now(),auto:true})},1200)}
+function supFaq(i){var f=SUPFAQ[i];if(!f)return;var L=supLang(),q=f.q[L],msg={tel:devLabel(),dev:devId(),pseudo:supUser(),id:'',jeu:'SUPPORT',message:'[SUPPORT] '+q,d:new Date().toLocaleString(),replied:true,ts:Date.now()};
+var box=$('supThread');if(box)box.scrollIntoView&&0;
+fetch(DB+'/messages.json',{method:'POST',body:JSON.stringify(msg)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){supPoll(true);if(j&&j.name)setTimeout(function(){supPatch(j.name,{reply:f.a[L],replyAt:Date.now(),auto:true,faq:true})},700);try{var t=$('supThread');if(t)t.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}).catch(function(){toast('Erreur de connexion','err')})}
 
 var ADM=true;
 function admPaint(on){ADM=on;var e=$('admSt');if(e){e.classList.toggle('on',on);e.querySelector('em').textContent=on?'Admin en ligne':'Admin hors ligne'}
