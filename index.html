@@ -956,7 +956,7 @@ body.fete-noel .carouselSlide.mgS3{--e:"🎄"}body.fete-an .carouselSlide.mgS3{-
 <div class="row2"><div class="btn gr sm" onclick="openWhatsApp()"><svg class="i s"><use href="#chat"/></svg>WhatsApp</div><div class="btn sm" onclick="callSupport()"><svg class="i s"><use href="#phone"/></svg>Appeler</div></div>
 <h2 class="supH">Messages avec MG STORE</h2>
 <div class="thr" id="supThread"><div class="empty">Chargement...</div></div>
-<div class="cmp"><div class="emjb" onclick="mgEmj('supMsg')">😊</div><textarea id="supMsg" rows="1" placeholder="Écrivez votre message" oninput="supGrow(this)"></textarea><div class="snd" id="supSend" role="button" aria-label="Envoyer" onclick="sendSupportMsg()"><svg class="i"><use href="#send"/></svg></div></div>
+<div class="cmp"><textarea id="supMsg" rows="1" placeholder="Écrivez votre message" oninput="supGrow(this)"></textarea><div class="snd" id="supSend" role="button" aria-label="Envoyer" onclick="sendSupportMsg()"><svg class="i"><use href="#send"/></svg></div></div>
 <h2 class="supH">Questions fréquentes</h2>
 <div class="faq" onclick="supFaq(0)"><b>Ma commande est en attente, que faire ?<svg class="i s"><use href="#chev"/></svg></b></div>
 <div class="faq" onclick="supFaq(1)"><b>Combien de temps pour recevoir mes diamants ?<svg class="i s"><use href="#chev"/></svg></b></div>
@@ -2483,29 +2483,5 @@ var o=mods();if(o.length){var m=o[o.length-1];try{closeModal(m.id)}catch(e){m.cl
 if(gameOn()){try{closeGame()}catch(e){}}});
 try{new MutationObserver(function(){sync()}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','style']})}catch(e){}
 setInterval(sync,250);sync()})();
-</script>
-<script>
-/* Sélecteur d'emojis (client + admin) */
-(function(){
-var C=[
-['😀','😀😃😄😁😆😅😂🤣🥲☺️😊😇🙂🙃😉😌😍🥰😘😗😙😚😋😛😝😜🤪🤨🧐🤓😎🥸🤩🥳😏😒😞😔😟😕🙁☹️😣😖😫😩🥺😢😭😤😠😡🤬🤯😳🥵🥶😱😨😰😥😓🤗🤔🫣🤭🫢🫡🤫🫠🤥😶😐😑😬🙄😯😦😧😮😲🥱😴🤤😪😵🤐🥴🤢🤮🤧😷🤒🤕🤑🤠😈👿👹👺🤡💩👻💀☠️👽👾🤖🎃😺😸😹😻😼😽🙀😿😾'],
-['👋','👋🤚🖐️✋🖖👌🤌🤏✌️🤞🤟🤘🤙👈👉👆🖕👇☝️👍👎✊👊🤛🤜👏🙌👐🤲🤝🙏✍️💅🤳💪🦾🦵🦶👂👃🧠👀👁️👅👄👶👦👧👨👩🧑👴👵🙋🙆🙅🤷🤦💁🙇'],
-['❤️','❤️🧡💛💚💙💜🖤🤍🤎💔❣️💕💞💓💗💖💘💝💟💯💢💥💫💦💨🕳️💬💭💤✅❌⭕❗❓‼️⁉️⚠️🚫🔞♻️✔️➕➖➗✖️💲🔔🔕🆗🆕🆙🆒🆓🔴🟠🟡🟢🔵🟣⚫⚪'],
-['🎉','🎉🎊🎈🎁🎀🏆🥇🥈🥉🏅🎖️🔥✨⭐🌟⚡🌈☀️🌤️⛅☁️🌧️⛈️❄️☃️🌊🎮🕹️🎯🎲♟️🎰🎵🎶🎤🎧📱💻🖥️⌨️🖱️📷📸🎬📺💰💵💴💶💷💳💎⚙️🔧🔨🛠️🔑🔒🔓📦📩📧✉️📝📌📍🔍💡⏰⏳⌛📅📆⚽🏀🏈⚾🎾🏐🎱🥊🏁'],
-['🍎','🍎🍌🍇🍓🍑🍍🥭🍉🍔🍟🍕🌭🌮🍿🍩🍪🎂🍰🍫🍬🍭☕🍵🥤🍺🍻🥂🍷🍚🍜🍝🍣🍗🥩🥚🥖🥐🐶🐱🐭🐹🐰🦊🐻🐼🐨🐯🦁🐮🐷🐸🐵🙈🙉🙊🐔🐧🐦🦅🦋🐝🐞🐢🐍🐙🐬🐳🦈🌹🌷🌻🌸🌼🌳🌴🍀'],
-['🚗','🚗🚕🚙🚌🚓🚑🚒🏍️🚲✈️🚀🛸🚢🏠🏢🏪🏥🏫⛪🕌🗼🗽🌍🌎🌏🗺️🏝️⛰️🌋🇲🇬🇫🇷🇺🇸🇬🇧🇨🇳🇯🇵🇰🇷🇧🇷🇮🇳🇿🇦🇲🇺🇷🇪🇨🇲🇸🇳']
-];
-var P=null,T=null,cur=0;
-function css(){if(document.getElementById('emjCss'))return;var s=document.createElement('style');s.id='emjCss';s.textContent='.emjb{width:38px;min-width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;background:rgba(148,163,184,.16);flex:none}#emjP{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#111827;border-top:1px solid #334155;border-radius:18px 18px 0 0;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));display:none;box-shadow:0 -12px 30px rgba(0,0,0,.5);color:#fff}#emjP .et{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;align-items:center}#emjP .et span{font-size:20px;padding:6px 9px;border-radius:10px;cursor:pointer;flex:none}#emjP .et span.on{background:rgba(239,68,68,.28)}#emjP .et b{margin-left:auto;padding:6px 10px;cursor:pointer;font-size:16px;flex:none}#emjP .eg{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;max-height:210px;overflow-y:auto;-webkit-overflow-scrolling:touch}#emjP .eg span{font-size:24px;text-align:center;padding:6px 0;cursor:pointer;border-radius:8px}#emjP .eg span:active{background:rgba(148,163,184,.25)}';document.head.appendChild(s)}
-function grid(){var g=P.querySelector('.eg'),a=Array.from(C[cur][1]).filter(function(x){return x.trim()});var seen={};g.innerHTML=a.filter(function(x){if(seen[x])return 0;seen[x]=1;return 1}).map(function(x){return'<span>'+x+'</span>'}).join('');g.scrollTop=0;P.querySelectorAll('.et span').forEach(function(s,i){s.classList.toggle('on',i===cur)})}
-function build(){if(P)return;P=document.createElement('div');P.id='emjP';P.innerHTML='<div class="et">'+C.map(function(c){return'<span>'+c[0]+'</span>'}).join('')+'<b>✕</b></div><div class="eg"></div>';document.body.appendChild(P);
-P.addEventListener('mousedown',function(e){e.preventDefault()});
-P.addEventListener('click',function(e){var t=e.target;if(t.tagName==='B'){P.style.display='none';return}
-var tabs=Array.prototype.slice.call(P.querySelectorAll('.et span')),ti=tabs.indexOf(t);if(ti>-1){cur=ti;grid();return}
-if(t.parentNode&&t.parentNode.className==='eg'){var ta=document.getElementById(T);if(!ta)return;var v=ta.value,a=ta.selectionStart==null?v.length:ta.selectionStart,b=ta.selectionEnd==null?v.length:ta.selectionEnd;ta.value=v.slice(0,a)+t.textContent+v.slice(b);var p=a+t.textContent.length;try{ta.setSelectionRange(p,p)}catch(x){}ta.dispatchEvent(new Event('input',{bubbles:true}))}});
-document.addEventListener('click',function(e){if(P&&P.style.display==='block'&&!P.contains(e.target)&&!(e.target.className||'').toString().includes('emjb'))P.style.display='none'},true);
-grid()}
-window.mgEmj=function(id){css();build();if(P.style.display==='block'&&T===id){P.style.display='none';return}T=id;P.style.display='block'}
-})();
 </script>
 </body></html>

@@ -668,7 +668,7 @@ if(m.reply)th+='<div class="cvb ad"><b>MG STORE'+(m.auto?' · réponse auto':'')
 var n=g.items.filter(function(it){return String(it.m.message||'').replace(/^\[SUPPORT\]\s*/,'')}).length;
 h+='<div class="cvc"><div class="cvh">'+admAv(admPhotoByEmail(g.tel),(g.pseudo.charAt(0)||'C').toUpperCase())+'<div class="cvn"><b>'+escH(g.pseudo)+'</b><small>'+escH(g.tel)+' · '+n+' message'+(n>1?'s':'')+'</small></div><span class="cvs '+(g.waiting?'w':'d')+'">'+(g.waiting?'À répondre':'Répondu')+'</span></div>'
 +'<div class="cvt" data-g="'+escH(g.id)+'">'+th+'</div>'
-+'<div class="cvr"><div class="emjb" onclick="mgEmj(\'cvr_'+gi+'\')">😊</div><textarea id="cvr_'+gi+'" data-g="'+escH(g.id)+'" rows="1" placeholder="Répondre en tant que MG STORE..."></textarea><div class="cvsend" onclick="replyGroup('+gi+')">Envoyer</div></div>'
++'<div class="cvr"><textarea id="cvr_'+gi+'" data-g="'+escH(g.id)+'" rows="1" placeholder="Répondre en tant que MG STORE..."></textarea><div class="cvsend" onclick="replyGroup('+gi+')">Envoyer</div></div>'
 +'<div class="cvx" onclick="askDeleteConv(\''+escH(g.id).replace(/\\/g,'\\\\').replace(/'/g,"\\'")+'\')">Supprimer la conversation</div></div>'});
 if(h===lastMsgsSig)return;lastMsgsSig=h;
 var drafts={},scr={};
@@ -927,7 +927,11 @@ function setB(i,n){var t=tabs()[i];if(!t)return;var b=t.querySelector('.tnb');if
 function ordB(){var e=document.getElementById('stWait');if(e)setB(0,parseInt(e.textContent)||0)}
 var w=document.getElementById('stWait');if(w)new MutationObserver(ordB).observe(w,{childList:true,characterData:true,subtree:true});ordB();
 /* Messages = conversations sans réponse */
-function msgB(){fetch(DB+'/messages.json').then(function(r){return r.json()}).then(function(v){var g={};Object.keys(v||{}).forEach(function(k){var m=v[k];if(!m||m.adminOnly)return;var id=m.dev||('t:'+m.tel+'|'+(m.pseudo||''));var o=g[id];if(!o||(m.ts||0)>=(o.ts||0))g[id]=m});var n=0;Object.keys(g).forEach(function(id){if(!g[id].reply)n++});setB(1,n)}).catch(function(){})}
+function msgB(){fetch(DB+'/messages.json').then(function(r){return r.json()}).then(function(v){var g={};Object.keys(v||{}).forEach(function(k){var m=v[k];if(!m||m.adminOnly)return;var id=m.dev||('t:'+m.tel+'|'+(m.pseudo||''));var o=g[id];if(!o||(m.ts||0)>=(o.ts||0))g[id]=m});MSGB=g;var S=msgSeenGet(),vis=document.getElementById('tab-messages'),n=0;if(vis&&vis.style.display==='block'){msgMarkSeen();return}
+Object.keys(g).forEach(function(id){if(!g[id].reply&&(g[id].ts||0)>(S[id]||0))n++});setB(1,n)}).catch(function(){})}
+function msgSeenGet(){try{return JSON.parse(localStorage.getItem('mg_adm_msg_seen')||'{}')||{}}catch(e){return{}}}
+function msgMarkSeen(){try{var S=msgSeenGet();Object.keys(MSGB).forEach(function(id){S[id]=Math.max(S[id]||0,MSGB[id].ts||0)});localStorage.setItem('mg_adm_msg_seen',JSON.stringify(S))}catch(e){}setB(1,0)}
+var MSGB={};var _st0=showTab;showTab=function(id,el){var r=_st0.apply(this,arguments);if(id==='messages'){try{msgB()}catch(e){}}return r};
 setInterval(function(){var c=document.getElementById('adminContent');if(c&&c.style.display==='block'){msgB();ordB()}},4000);setTimeout(msgB,2500);
 /* bouton filtre actif */
 var row=document.querySelectorAll('#tab-commandes>.flex')[1];
@@ -1255,30 +1259,6 @@ if(!confirm('Créer un nouveau mot de passe temporaire pour '+nm(u)+' ?\nL\'anci
 var al='abcdefghjkmnpqrstuvwxyz23456789',a=new Uint8Array(8);crypto.getRandomValues(a);var pw='';for(var i=0;i<8;i++)pw+=al[a[i]%al.length];
 crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(u.email).toLowerCase()+':'+pw)).then(function(h){var hx=Array.from(new Uint8Array(h)).map(function(x){return('0'+x.toString(16)).slice(-2)}).join('');
 return fetch(DB+'/users/'+id+'.json',{method:'PATCH',body:JSON.stringify({pw:hx,pwReset:Date.now()})})}).then(function(r){if(!r.ok)throw 0;var d=ov('<div style="font-weight:800;margin-bottom:8px">Nouveau mot de passe</div><div style="font-size:12px;color:#94A3B8;margin-bottom:10px">'+esc2(nm(u))+' · '+esc2(u.email)+'</div><div style="font-size:26px;font-weight:800;letter-spacing:2px;color:#4ADE80;user-select:all">'+pw+'</div><div style="font-size:12px;color:#94A3B8;margin-top:10px">Omeo ny client ity mot de passe vaovao ity. Tsy hita intsony izany rehefa dingana.</div>')}).catch(function(){try{toast('Erreur de connexion',true)}catch(e){}})};
-})();
-</script>
-<script>
-/* Sélecteur d'emojis (client + admin) */
-(function(){
-var C=[
-['😀','😀😃😄😁😆😅😂🤣🥲☺️😊😇🙂🙃😉😌😍🥰😘😗😙😚😋😛😝😜🤪🤨🧐🤓😎🥸🤩🥳😏😒😞😔😟😕🙁☹️😣😖😫😩🥺😢😭😤😠😡🤬🤯😳🥵🥶😱😨😰😥😓🤗🤔🫣🤭🫢🫡🤫🫠🤥😶😐😑😬🙄😯😦😧😮😲🥱😴🤤😪😵🤐🥴🤢🤮🤧😷🤒🤕🤑🤠😈👿👹👺🤡💩👻💀☠️👽👾🤖🎃😺😸😹😻😼😽🙀😿😾'],
-['👋','👋🤚🖐️✋🖖👌🤌🤏✌️🤞🤟🤘🤙👈👉👆🖕👇☝️👍👎✊👊🤛🤜👏🙌👐🤲🤝🙏✍️💅🤳💪🦾🦵🦶👂👃🧠👀👁️👅👄👶👦👧👨👩🧑👴👵🙋🙆🙅🤷🤦💁🙇'],
-['❤️','❤️🧡💛💚💙💜🖤🤍🤎💔❣️💕💞💓💗💖💘💝💟💯💢💥💫💦💨🕳️💬💭💤✅❌⭕❗❓‼️⁉️⚠️🚫🔞♻️✔️➕➖➗✖️💲🔔🔕🆗🆕🆙🆒🆓🔴🟠🟡🟢🔵🟣⚫⚪'],
-['🎉','🎉🎊🎈🎁🎀🏆🥇🥈🥉🏅🎖️🔥✨⭐🌟⚡🌈☀️🌤️⛅☁️🌧️⛈️❄️☃️🌊🎮🕹️🎯🎲♟️🎰🎵🎶🎤🎧📱💻🖥️⌨️🖱️📷📸🎬📺💰💵💴💶💷💳💎⚙️🔧🔨🛠️🔑🔒🔓📦📩📧✉️📝📌📍🔍💡⏰⏳⌛📅📆⚽🏀🏈⚾🎾🏐🎱🥊🏁'],
-['🍎','🍎🍌🍇🍓🍑🍍🥭🍉🍔🍟🍕🌭🌮🍿🍩🍪🎂🍰🍫🍬🍭☕🍵🥤🍺🍻🥂🍷🍚🍜🍝🍣🍗🥩🥚🥖🥐🐶🐱🐭🐹🐰🦊🐻🐼🐨🐯🦁🐮🐷🐸🐵🙈🙉🙊🐔🐧🐦🦅🦋🐝🐞🐢🐍🐙🐬🐳🦈🌹🌷🌻🌸🌼🌳🌴🍀'],
-['🚗','🚗🚕🚙🚌🚓🚑🚒🏍️🚲✈️🚀🛸🚢🏠🏢🏪🏥🏫⛪🕌🗼🗽🌍🌎🌏🗺️🏝️⛰️🌋🇲🇬🇫🇷🇺🇸🇬🇧🇨🇳🇯🇵🇰🇷🇧🇷🇮🇳🇿🇦🇲🇺🇷🇪🇨🇲🇸🇳']
-];
-var P=null,T=null,cur=0;
-function css(){if(document.getElementById('emjCss'))return;var s=document.createElement('style');s.id='emjCss';s.textContent='.emjb{width:38px;min-width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;background:rgba(148,163,184,.16);flex:none}#emjP{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#111827;border-top:1px solid #334155;border-radius:18px 18px 0 0;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));display:none;box-shadow:0 -12px 30px rgba(0,0,0,.5);color:#fff}#emjP .et{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;align-items:center}#emjP .et span{font-size:20px;padding:6px 9px;border-radius:10px;cursor:pointer;flex:none}#emjP .et span.on{background:rgba(239,68,68,.28)}#emjP .et b{margin-left:auto;padding:6px 10px;cursor:pointer;font-size:16px;flex:none}#emjP .eg{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;max-height:210px;overflow-y:auto;-webkit-overflow-scrolling:touch}#emjP .eg span{font-size:24px;text-align:center;padding:6px 0;cursor:pointer;border-radius:8px}#emjP .eg span:active{background:rgba(148,163,184,.25)}';document.head.appendChild(s)}
-function grid(){var g=P.querySelector('.eg'),a=Array.from(C[cur][1]).filter(function(x){return x.trim()});var seen={};g.innerHTML=a.filter(function(x){if(seen[x])return 0;seen[x]=1;return 1}).map(function(x){return'<span>'+x+'</span>'}).join('');g.scrollTop=0;P.querySelectorAll('.et span').forEach(function(s,i){s.classList.toggle('on',i===cur)})}
-function build(){if(P)return;P=document.createElement('div');P.id='emjP';P.innerHTML='<div class="et">'+C.map(function(c){return'<span>'+c[0]+'</span>'}).join('')+'<b>✕</b></div><div class="eg"></div>';document.body.appendChild(P);
-P.addEventListener('mousedown',function(e){e.preventDefault()});
-P.addEventListener('click',function(e){var t=e.target;if(t.tagName==='B'){P.style.display='none';return}
-var tabs=Array.prototype.slice.call(P.querySelectorAll('.et span')),ti=tabs.indexOf(t);if(ti>-1){cur=ti;grid();return}
-if(t.parentNode&&t.parentNode.className==='eg'){var ta=document.getElementById(T);if(!ta)return;var v=ta.value,a=ta.selectionStart==null?v.length:ta.selectionStart,b=ta.selectionEnd==null?v.length:ta.selectionEnd;ta.value=v.slice(0,a)+t.textContent+v.slice(b);var p=a+t.textContent.length;try{ta.setSelectionRange(p,p)}catch(x){}ta.dispatchEvent(new Event('input',{bubbles:true}))}});
-document.addEventListener('click',function(e){if(P&&P.style.display==='block'&&!P.contains(e.target)&&!(e.target.className||'').toString().includes('emjb'))P.style.display='none'},true);
-grid()}
-window.mgEmj=function(id){css();build();if(P.style.display==='block'&&T===id){P.style.display='none';return}T=id;P.style.display='block'}
 })();
 </script>
 </body></html>
