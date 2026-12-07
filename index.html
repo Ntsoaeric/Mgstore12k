@@ -957,7 +957,7 @@ body .box.gFrame::before,body .box.gFrame::after{display:none!important;content:
 </div>
 </div>
 
-<div class="apkCard" id="apkCard"><div class="aci"><svg class="i"><use href="#dl"/></svg></div><div class="act"><b>Application MG STORE</b><p>Installez l'app pour commander plus vite</p></div><div class="acb" role="button" onclick="installApp()">Télécharger</div></div>
+<div class="apkCard" id="apkCard"><div class="aci"><svg class="i"><use href="#dl"/></svg></div><div class="act"><b>Application MG STORE</b><p>Installez l'app pour commander plus vite</p></div><div class="acb" role="button" onclick="installApp()">Télécharger</div><div class="acx" role="button" onclick="apkDone()">Déjà installée</div></div>
 
 <div class="box lvFrame"><div class="bh"><div class="bi"><svg class="i"><use href="#bolt"/></svg></div><div><b>Livraison rapide</b><p>Paiement Yas ou Orange Money</p></div></div>
 <div class="ct"><svg class="i s"><use href="#phone"/></svg>Yas<b>038 95 971 78</b></div><div class="ct"><svg class="i s"><use href="#phone"/></svg>Orange Money<b>032 52 431 25</b></div></div>
@@ -1185,7 +1185,8 @@ ld.then(function(){if(!firebase.apps.length)firebase.initializeApp(FB_CFG);fireb
 if(u.email)authHash(String(u.email).trim().toLowerCase()).then(function(h){if(/^[0-9a-f]{64}$/.test(h)&&authSession()&&authSession().email===u.email)show('https://www.gravatar.com/avatar/'+h+'?s=96&d=404',false)})}
 function cartBadge(){var b=$('cartBd');if(!b)return;if(CART.length){b.textContent=cartQty();b.classList.add('on')}else b.classList.remove('on')}
 function openCart(){if(authNeed())return;if(!CART.length){toast('Votre panier est vide','err');return}refreshOrder();openModal('panierModal')}
-function isStandalone(){try{return /MGStoreApp/.test(navigator.userAgent)||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
+function isApkWebView(){try{return /MGStoreApp/i.test(navigator.userAgent)||!!window.AndroidBridge||/; wv\)/.test(navigator.userAgent)}catch(e){return false}}
+function isStandalone(){try{return isApkWebView()||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
 function instBox(show,txt,pct){var b=$('instBox');if(!b){b=document.createElement('div');b.id='instBox';b.innerHTML='<b></b><div class="pb"><i></i></div>';document.body.appendChild(b)}b.style.display=show?'block':'none';if(txt)b.querySelector('b').textContent=txt;if(pct!=null)b.querySelector('i').style.width=pct+'%'}
 var instTimer=null;
 function instStart(){var p=8;instBox(true,'Téléchargement de MG STORE…',p);clearInterval(instTimer);instTimer=setInterval(function(){p=Math.min(92,p+Math.random()*9);instBox(true,'Téléchargement de MG STORE…',p)},600);setTimeout(function(){if(instTimer){clearInterval(instTimer);instTimer=null;instBox(false)}},30000)}
@@ -1195,7 +1196,7 @@ var dp=deferredPrompt;deferredPrompt=null;dp.prompt();dp.userChoice.then(functio
 
 /* ===== Installation APK + suivi des installations (visible dans Admin >Installs) ===== */
 function mgDev(){var id=null;try{id=localStorage.getItem('mg_dev');if(!id){id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);localStorage.setItem('mg_dev',id)}}catch(e){id='d'+Math.random().toString(36).slice(2,9)}return id}
-function mgMode(){return /MGStoreApp/.test(navigator.userAgent)?'apk':(isStandalone()?'pwa':'web')}
+function mgMode(){return isApkWebView()?'apk':(isStandalone()?'pwa':'web')}
 function mgModel(){var m=navigator.userAgent.match(/Android[^;)]*;\s*([^)]*?)(\sBuild|\))/);return m?m[1]:(/iPhone|iPad/.test(navigator.userAgent)?'iOS':'?')}
 function mgTrack(extra){try{var d={mode:mgMode(),model:mgModel(),last:Date.now()};if(extra)for(var k in extra)d[k]=extra[k];var first=false;try{first=!localStorage.getItem('mg_dev_ts');if(first)localStorage.setItem('mg_dev_ts','1')}catch(e){}if(first)d.ts=Date.now();fetch(DB+'/installs/'+mgDev()+'.json',{method:'PATCH',body:JSON.stringify(d)}).catch(function(){})}catch(e){}}
 function mgLinkDev(u){if(!u)return;mgTrack({uid:u.id||'',nom:((u.prenom||'')+' '+(u.nom||'')).trim(),email:u.email||'',tel:u.tel||''})}
@@ -1207,7 +1208,7 @@ function installApp(){if(isStandalone()){apkDone();toast('MG STORE est déjà in
 if(/Android/i.test(navigator.userAgent)){mgTrack({mode:'download'});toast('Téléchargement de MG STORE… ouvrez le fichier dans Téléchargements pour installer','ok');instBox(true,'Téléchargement de MG STORE…',100);mgApkDl();setTimeout(function(){instBox(false);apkDone()},2500)}
 else installPWA()}
 window.addEventListener('appinstalled',function(){clearInterval(instTimer);instTimer=null;instBox(true,'MG STORE installée ',100);setTimeout(function(){instBox(false)},2500);deferredPrompt=null;apkDone()});
-setTimeout(function(){if(isStandalone()||apkOk())apkHide()},0);
+setTimeout(function(){if(isStandalone()||apkOk())apkHide();else try{if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(function(a){if(a&&a.length)apkDone()}).catch(function(){})}catch(e){}},0);
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e});
 function toast(msg,type){var t=$('toast');t.innerHTML=ic(type=='err'?'info':'check')+'<span>'+esc(msg)+'</span>';t.className=type||'';t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2500)}
 var SEEDV=null,SEED_FF=[['630 + 63',30000],['740 + 74',35000],['840 + 84',40000],['1290 + 129',50000],['1500 + 150',66000],['2730 + 273',119000],['3810 + 381',165000],['4930 + 493',210000],['5480 + 548',230000],['9220 + 922',386000],['22000 + 2200',890000],['92400 + 9240',3622000]];
@@ -1897,6 +1898,7 @@ header{margin:0 -9px}
 #instBtn.hid{display:none}
 .apkCard{display:flex;align-items:center;gap:12px;margin-top:12px;padding:14px;background:var(--box);border:1px solid var(--border);border-radius:22px}
 .apkCard.hid{display:none}
+.apkCard{flex-wrap:wrap}.apkCard .acx{flex-basis:100%;text-align:center;font-size:12px;color:var(--sub);text-decoration:underline;cursor:pointer;padding-top:2px}
 .apkCard .aci{width:42px;height:42px;flex:none;border-radius:13px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
 .apkCard .act{flex:1;min-width:0}.apkCard .act b{display:block;font-size:14.5px;line-height:1.25}.apkCard .act p{margin:2px 0 0;font-size:12px;color:var(--sub)}
 .apkCard .acb{flex:none;padding:10px 14px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-d));color:#fff;font-weight:800;font-size:13px;cursor:pointer}
