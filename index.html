@@ -1073,7 +1073,7 @@ body .box.gFrame::before,body .box.gFrame::after{display:none!important;content:
 <div class="mo" id="payModal"><div class="sh pyS">
 <div class="sht"><b>2. PAIEMENT</b><div class="ic" onclick="closeModal('payModal')"><svg class="i"><use href="#x"/></svg></div></div>
 <div class="pyst"><div><i class="d ok">&#10003;</i><small>COMMANDE</small></div><s></s><div><i class="d on">2</i><small class="on">PAIEMENT</small></div><s></s><div><i class="d">3</i><small>TERMINÉ</small></div></div>
-<div class="pyam"><small>MONTANT EXACT À ENVOYER</small><b id="payMontant">4 900 Ar</b></div>
+<div class="pyam"><small>MONTANT EXACT À ENVOYER</small><b id="payMontant">4 900 Ar</b><small id="payFeeNote" style="display:block;margin-top:8px;letter-spacing:0;text-transform:none;font-weight:600;opacity:.85"></small></div>
 <div class="pyin">Envoyez le montant exact, puis copiez la référence du SMS de confirmation pour valider votre commande.<br><span id="payJoueur">-</span></div>
 <div class="pyh"><i>1</i>Choisissez votre paiement</div>
 <div class="pyop"><div id="oMVOLA" onclick="setPay('MVOLA');pyUp()"><img id="oMvImg" alt=""><img id="payImg" style="display:none" alt=""><b id="oMVn">MVOLA</b><em>&#10003;</em></div><div id="oORANGE" onclick="setPay('ORANGE');pyUp()"><img id="oOrImg" src="https://i.postimg.cc/sD1MRkyD/FB-IMG-17944664844108804.jpg" alt=""><b>Orange Money</b><em>&#10003;</em></div><div id="oSOLDE" style="grid-column:1/-1" onclick="setPay('SOLDE');pyUp()"><div style="flex:1"><b>SOLDE</b><small id="pSoldeBal" style="display:block;color:var(--sub);font-size:12px;margin-top:2px"></small></div><em>&#10003;</em></div></div>
@@ -1261,14 +1261,14 @@ var order={uid:u.id,jeu:cartUniq('g'),cat:cartUniq('c'),pack:cartPackStr(),pr:to
 return fetch(DB+'/commandes.json',{method:'POST',body:JSON.stringify(order)}).then(function(x){if(!x.ok)throw 0;
 try{var m=JSON.parse(localStorage.getItem('mg_wst')||'{}');if(j&&j.name)m[j.name]='ok';localStorage.setItem('mg_wst',JSON.stringify(m));var refs=JSON.parse(localStorage.getItem('mg_my_refs')||'[]');if(refs.indexOf(r)==-1)refs.push(r);localStorage.setItem('mg_my_refs',JSON.stringify(refs));localStorage.setItem('mg_last_tel',tel);localStorage.setItem('mg_last_ref',r)}catch(e){}
 lastRef=r;$('okRef').textContent='Réf : '+r;$('okJoueur').textContent='Joueur : '+pseudo+' ('+id+')';openModal('okModal');wWatch()})}).catch(function(){toast('Erreur de connexion','err')})})}
-function ussd(){var d=D[payMeth],total=cartTotal();var code=payMeth=='MVOLA'?'*111*1*2*'+d.c+'*'+total+'*2*auto#':'*144*2*'+d.c+'*'+total+'#';location.href='tel:'+encodeURIComponent(code)}
+function ussd(){var d=D[payMeth],total=payTotal();var code=payMeth=='MVOLA'?'*111*1*2*'+d.c+'*'+total+'*2*auto#':'*144*2*'+d.c+'*'+total+'#';location.href='tel:'+encodeURIComponent(code)}
 function mgCopy(t,msg){t=String(t);var ok=function(){toast(msg+' : '+t,'ok')},ko=function(){toast('Copie impossible, copiez manuellement','err')};
 var fb=function(){try{var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,t.length);var r=document.execCommand('copy');a.remove();r?ok():ko()}catch(e){ko()}};
 try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok).catch(fb)}else fb()}catch(e){fb()}}
 function copyNum(){mgCopy(D[payMeth].n.replace(/\s/g,''),'Numéro copié')}
 function copyRechNum(){mgCopy(D[rechMeth].n.replace(/\s/g,''),'Numéro copié')}
 function confirmPay(){if(authNeed())return;var r=$('ref').value.trim(),id=$('pid').value.trim(),tel=$('tel').value.trim(),pseudo=$('pseudo').value.trim(),msgClient=$('orderMsg').value.trim();var r0=mgRef(r,payMeth);if(!r0){mgBad('ref',1);toast(payMeth==='ORANGE'?'Référence invalide : copiez-la exactement depuis le SMS Orange Money':'Référence invalide : 8 à 12 chiffres, exactement comme dans le SMS MVola','err');return}mgBad('ref',0);r=r0;tel=mgTel(tel)||tel;if(!pseudo){toast('Entrez votre pseudo','err');return}lastRef=r;
-var us0=authSession(),order={uid:us0?us0.id:'',jeu:cartUniq('g'),cat:cartUniq('c'),pack:cartPackStr(),pr:cartTotal(),qty:cartQty(),id:id,pseudo:pseudo,tel:tel,meth:D[payMeth].label,r:r,message:msgClient,d:new Date().toLocaleString(),done:false,annule:false,ts:Date.now()};var capImg=window._capImg||'';window._capImg='';if(capImg)order.shot=true;cartClear();
+var us0=authSession(),order={uid:us0?us0.id:'',jeu:cartUniq('g'),cat:cartUniq('c'),pack:cartPackStr(),pr:cartTotal(),pay:payTotal(),qty:cartQty(),id:id,pseudo:pseudo,tel:tel,meth:D[payMeth].label,r:r,message:msgClient,d:new Date().toLocaleString(),done:false,annule:false,ts:Date.now()};var capImg=window._capImg||'';window._capImg='';if(capImg)order.shot=true;cartClear();
 fetch(DB+'/commandes.json',{method:'POST',body:JSON.stringify(order)}).then(function(x){return x.json()}).then(function(j){if(capImg&&j&&j.name){return fetch(DB+'/preuves/'+j.name+'.json',{method:'PUT',body:JSON.stringify({shot:capImg})})}}).catch(function(){toast('Erreur de connexion','err')});
 try{var refs=JSON.parse(localStorage.getItem('mg_my_refs')||'[]');if(refs.indexOf(r)==-1)refs.push(r);localStorage.setItem('mg_my_refs',JSON.stringify(refs));localStorage.setItem('mg_last_tel',tel);localStorage.setItem('mg_last_ref',r)}catch(e){}
 closeModal('payModal');$('okRef').textContent='Réf : '+r;$('okJoueur').textContent='Joueur : '+pseudo+' ('+id+')';openModal('okModal');$('ref').value='';$('orderMsg').value=''}
@@ -2203,11 +2203,11 @@ ap();th()})();
 </script>
 <script>
 (function(){
-window.pyUp=function(){var d=D[payMeth];if(!d)return;var am=fmt(cartTotal());
+window.pyUp=function(){var d=D[payMeth];if(!d)return;var am=fmt(payTotal());
 ['MVOLA','ORANGE'].forEach(function(k){var e=$('o'+k);if(e)e.classList.toggle('on',k==payMeth)});
 var n=$('oMVn');if(n)n.textContent=D.MVOLA.label;
 $('pyChkT').innerHTML='Je confirme avoir envoy\u00e9 <b>'+am+'</b>au num\u00e9ro <b>'+d.n.replace(/\s/g,'')+'</b> ('+d.label+').'};
-window.copyAmt=function(){mgCopy(cartTotal(),'Montant copi\u00e9')};
+window.copyAmt=function(){mgCopy(payTotal(),'Montant copi\u00e9')};
 window.pyPaste=function(){var f=function(t){t=String(t||'');var m=t.match(/(?:r[e\u00e9]f(?:[e\u00e9]rence)?)[^0-9]{0,15}(\d{6,})/i);var r=m?m[1]:((t.match(/\d{8,}/g)||[]).sort(function(a,b){return b.length-a.length})[0]||'');if(r){$('ref').value=r;toast('R\u00e9f\u00e9rence d\u00e9tect\u00e9e : '+r,'ok')}else toast('Aucune r\u00e9f\u00e9rence trouv\u00e9e','err')};
 try{navigator.clipboard.readText().then(f).catch(function(){toast('Collez la r\u00e9f\u00e9rence manuellement','err')})}catch(e){toast('Collez la r\u00e9f\u00e9rence manuellement','err')}};
 var _om2=openModal;openModal=function(i){_om2(i);if(i=='payModal'){$('pyChk').checked=false;pyUp()}};
@@ -2513,5 +2513,16 @@ EO='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentC
 b.style.cssText='display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;cursor:pointer;opacity:.75;margin-left:2px';
 b.addEventListener('mousedown',function(e){e.preventDefault()});
 b.addEventListener('click',function(){var h=i.type==='password';i.type=h?'text':'password';b.innerHTML=h?EY:EO});i.parentNode.appendChild(b)})})();
+</script>
+<script>
+/* Paiement d'une commande : le client envoie prix + frais de retrait (l'opérateur choisi) */
+(function(){
+function feeM(a,m){var T=WFEES[m]||WFEES.MVOLA;for(var i=0;i<T.length;i++)if(a<=T[i][0])return T[i][1];return 0}
+window.payTotal=function(){var p=cartTotal();if(payMeth==='SOLDE'||!WFEES[payMeth])return p;var T=p;for(var i=0;i<8;i++){var n=p+feeM(T,payMeth);if(n===T)break;T=n}return T};
+window.payFeeUpd=function(){try{var m=$('payMontant');if(!m||payMeth==='SOLDE')return;var t=payTotal(),f=t-cartTotal();m.textContent=fmt(t);var n=$('payFeeNote');if(n)n.textContent=f>0?'avec frais de retrait : '+f.toLocaleString()+' Ar':''}catch(e){}};
+var _sp=setPay;setPay=function(m){_sp(m);payFeeUpd()};window.setPay=setPay;
+var _ro=refreshOrder;refreshOrder=function(){_ro.apply(this,arguments);payFeeUpd()};window.refreshOrder=refreshOrder;
+var _pu3=pyUp;pyUp=function(){_pu3.apply(this,arguments);payFeeUpd()};window.pyUp=pyUp;
+})();
 </script>
 </body></html>
