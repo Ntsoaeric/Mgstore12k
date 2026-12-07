@@ -814,7 +814,7 @@ function cats(){return st.game!='ALL'&&DATA[st.game]?Object.keys(DATA[st.game]):
 function packs(){return st.cat&&DATA[st.game]&&DATA[st.game][st.cat]?DATA[st.game][st.cat].map(function(a){return a[0]}):[]}
 function sample(){var g=st.game=='ALL'?games()[0]:st.game,L=DATA[g]||{},c=st.cat||Object.keys(L)[0],arr=L[c]||[],a=null;if(st.packs.length){a=arr.filter(function(x){return x[0]==st.packs[0]})[0]}if(!a)a=arr[0];
 var tg=(st.game=='ALL'?'Tous les jeux':st.game)+(st.cat?' › '+st.cat:'')+(st.packs.length?' › '+st.packs.length+' pack(s)':'');
-var ex=a?'<br>Exemple : '+Number(a[1]).toLocaleString()+' Ar → <b>'+(Math.round(a[1]*(100-st.pct)/100/100)*100).toLocaleString()+' Ar</b>':'';
+var ex='';if(a){var np=Math.round(a[1]*(100-st.pct)/100/50)*50;ex='<br>Exemple : '+Number(a[1]).toLocaleString()+' Ar → <b>'+np.toLocaleString()+' Ar</b>'}
 return '<div class=ord style="margin-top:12px;border-left-color:#E11D2E">'+E(tg)+' : <b>-'+st.pct+'%</b>'+ex+'</div>'}
 function render(){var h='<label>Jeu</label><div class=chips>'+chip(st.game=='ALL','Tous les jeux',"prPick('game',-1)")+games().map(function(g,i){return chip(st.game==g,E(g),"prPick('game',"+i+")")}).join('')+'</div>';
 if(st.game!='ALL'){h+='<label>Catégorie</label><div class=chips>'+chip(!st.cat,'Toutes',"prPick('cat',-1)")+cats().map(function(c,i){return chip(st.cat==c,E(c),"prPick('cat',"+i+")")}).join('')+'</div>'}
