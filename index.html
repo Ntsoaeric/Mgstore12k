@@ -1200,14 +1200,15 @@ function mgModel(){var m=navigator.userAgent.match(/Android[^;)]*;\s*([^)]*?)(\s
 function mgTrack(extra){try{var d={mode:mgMode(),model:mgModel(),last:Date.now()};if(extra)for(var k in extra)d[k]=extra[k];var first=false;try{first=!localStorage.getItem('mg_dev_ts');if(first)localStorage.setItem('mg_dev_ts','1')}catch(e){}if(first)d.ts=Date.now();fetch(DB+'/installs/'+mgDev()+'.json',{method:'PATCH',body:JSON.stringify(d)}).catch(function(){})}catch(e){}}
 function mgLinkDev(u){if(!u)return;mgTrack({uid:u.id||'',nom:((u.prenom||'')+' '+(u.nom||'')).trim(),email:u.email||'',tel:u.tel||''})}
 setTimeout(function(){if(mgMode()!=='web'){var u=authSession();mgTrack(u?{uid:u.id||'',nom:((u.prenom||'')+' '+(u.nom||'')).trim(),email:u.email||'',tel:u.tel||''}:null)}},1500);
-function apkOk(){try{return localStorage.getItem('mg_apk_ok')==='1'}catch(e){return false}}
+try{localStorage.removeItem('mg_apk_ok')}catch(e){}
+function apkOk(){try{return sessionStorage.getItem('mg_apk_ok')==='1'}catch(e){return false}}
 function apkHide(){var c=$('apkCard');if(c)c.classList.add('hid')}
-function apkDone(){try{localStorage.setItem('mg_apk_ok','1')}catch(e){}apkHide()}
+function apkDone(){try{sessionStorage.setItem('mg_apk_ok','1')}catch(e){}apkHide()}
 function installApp(){if(isStandalone()){apkDone();toast('MG STORE est déjà installée','ok');return}
 if(/Android/i.test(navigator.userAgent)){mgTrack({mode:'download'});toast('Téléchargement de MG STORE… ouvrez le fichier dans Téléchargements pour installer','ok');instBox(true,'Téléchargement de MG STORE…',100);mgApkDl();setTimeout(function(){instBox(false);apkDone()},2500)}
 else installPWA()}
 window.addEventListener('appinstalled',function(){clearInterval(instTimer);instTimer=null;instBox(true,'MG STORE installée ',100);setTimeout(function(){instBox(false)},2500);deferredPrompt=null;apkDone()});
-setTimeout(function(){if(isStandalone()||apkOk())apkHide();else try{if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(function(a){if(a&&a.length)apkDone()}).catch(function(){})}catch(e){}},0);
+setTimeout(function(){if(isStandalone()||apkOk())apkHide();},0);
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e});
 function toast(msg,type){var t=$('toast');t.innerHTML=ic(type=='err'?'info':'check')+'<span>'+esc(msg)+'</span>';t.className=type||'';t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2500)}
 var SEEDV=null,SEED_FF=[['630 + 63',30000],['740 + 74',35000],['840 + 84',40000],['1290 + 129',50000],['1500 + 150',66000],['2730 + 273',119000],['3810 + 381',165000],['4930 + 493',210000],['5480 + 548',230000],['9220 + 922',386000],['22000 + 2200',890000],['92400 + 9240',3622000]];
