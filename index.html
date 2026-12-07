@@ -793,7 +793,7 @@ filter:drop-shadow(0 0 4px rgba(255,255,255,.5))}
 .livR .g2{font-size:34px}
 </style>
 <style>
-.lvFrame{border:1.5px solid rgba(56,189,248,.6)!important;box-shadow:0 0 14px rgba(56,189,248,.25)!important}
+.lvFrame{background:var(--box)!important;border:1px solid var(--border)!important;box-shadow:none!important;border-radius:22px!important}
 .gFrame .c:first-child{border-color:rgba(239,68,68,.75)!important;box-shadow:0 0 14px rgba(239,68,68,.3)}
 </style>
 <style id="mgFeteHero">
@@ -1261,7 +1261,7 @@ var order={uid:u.id,jeu:cartUniq('g'),cat:cartUniq('c'),pack:cartPackStr(),pr:to
 return fetch(DB+'/commandes.json',{method:'POST',body:JSON.stringify(order)}).then(function(x){if(!x.ok)throw 0;
 try{var m=JSON.parse(localStorage.getItem('mg_wst')||'{}');if(j&&j.name)m[j.name]='ok';localStorage.setItem('mg_wst',JSON.stringify(m));var refs=JSON.parse(localStorage.getItem('mg_my_refs')||'[]');if(refs.indexOf(r)==-1)refs.push(r);localStorage.setItem('mg_my_refs',JSON.stringify(refs));localStorage.setItem('mg_last_tel',tel);localStorage.setItem('mg_last_ref',r)}catch(e){}
 lastRef=r;$('okRef').textContent='Réf : '+r;$('okJoueur').textContent='Joueur : '+pseudo+' ('+id+')';openModal('okModal');wWatch()})}).catch(function(){toast('Erreur de connexion','err')})})}
-function ussd(){var d=D[payMeth],total=payTotal();var code=payMeth=='MVOLA'?'*111*1*2*'+d.c+'*'+total+'*2*auto#':'*144*2*'+d.c+'*'+total+'#';location.href='tel:'+encodeURIComponent(code)}
+function ussd(){var d=D[payMeth],total=payTotal();var code=payMeth=='MVOLA'?'*111*1*2*'+d.c+'*'+total+'*1*#':'*144*1*'+d.c+'*'+total+'#';location.href='tel:'+encodeURIComponent(code)}
 function mgCopy(t,msg){t=String(t);var ok=function(){toast(msg+' : '+t,'ok')},ko=function(){toast('Copie impossible, copiez manuellement','err')};
 var fb=function(){try{var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,t.length);var r=document.execCommand('copy');a.remove();r?ok():ko()}catch(e){ko()}};
 try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok).catch(fb)}else fb()}catch(e){fb()}}
@@ -1477,7 +1477,7 @@ function chipMark(id,m){document.querySelectorAll('#'+id+' div').forEach(functio
 function rechSet(m){rechMeth=m;chipMark('rechM',m);$('rechNum').textContent=D[m].n;$('rechNm').textContent=D[m].nm}
 function rechAmt(){return parseInt(String($('rechAmt').value).replace(/\D/g,''),10)||0}
 function rechAmtChg(){$('rechRest').style.display=rechAmt()>=WMIN?'block':'none'}
-function ussdCode(m,amt){var c=D[m].c;return m=='MVOLA'?'*111*1*2*'+c+'*'+amt+'*2*auto#':'*144*2*'+c+'*'+amt+'#'}
+function ussdCode(m,amt){var c=D[m].c;return m=='MVOLA'?'*111*1*2*'+c+'*'+amt+'*1*#':'*144*1*'+c+'*'+amt+'#'}
 function rechUssd(){var a=rechAmt();if(a<WMIN){toast('Montant minimum : '+WMIN.toLocaleString()+' Ar','err');return}location.href='tel:'+encodeURIComponent(ussdCode(rechMeth,a))}
 /* Frais de transfert (retrait) par opérateur - modifiez ces tableaux : [montant max, frais] */
 var WFEES={MVOLA:[[5000,150],[10000,275],[20000,600],[25000,650],[50000,1300],[100000,1900],[250000,3400],[500000,4700],[1e12,8800]],ORANGE:[[5000,200],[10000,350],[25000,700],[100000,2000],[500000,5000],[1e12,5000]]};
@@ -2518,8 +2518,8 @@ b.addEventListener('click',function(){var h=i.type==='password';i.type=h?'text':
 /* Paiement d'une commande : le client envoie prix + frais de retrait (l'opérateur choisi) */
 (function(){
 function feeM(a,m){var T=WFEES[m]||WFEES.MVOLA;for(var i=0;i<T.length;i++)if(a<=T[i][0])return T[i][1];return 0}
-window.payTotal=function(){var p=cartTotal();if(payMeth==='SOLDE'||!WFEES[payMeth])return p;var T=p;for(var i=0;i<8;i++){var n=p+feeM(T,payMeth);if(n===T)break;T=n}return T};
-window.payFeeUpd=function(){try{var m=$('payMontant');if(!m||payMeth==='SOLDE')return;var t=payTotal(),f=t-cartTotal();m.textContent=fmt(t);var n=$('payFeeNote');if(n)n.textContent=f>0?'avec frais de retrait : '+f.toLocaleString()+' Ar':''}catch(e){}};
+window.payTotal=function(){var p=cartTotal();return p;if(payMeth==='SOLDE'||!WFEES[payMeth])return p;var T=p;for(var i=0;i<8;i++){var n=p+feeM(T,payMeth);if(n===T)break;T=n}return T};
+window.payFeeUpd=function(){try{var m=$('payMontant');if(!m||payMeth==='SOLDE')return;var t=payTotal(),f=t-cartTotal();m.textContent=fmt(t);var n=$('payFeeNote');if(n)n.textContent=''}catch(e){}};
 var _sp=setPay;setPay=function(m){_sp(m);payFeeUpd()};window.setPay=setPay;
 var _ro=refreshOrder;refreshOrder=function(){_ro.apply(this,arguments);payFeeUpd()};window.refreshOrder=refreshOrder;
 var _pu3=pyUp;pyUp=function(){_pu3.apply(this,arguments);payFeeUpd()};window.pyUp=pyUp;
