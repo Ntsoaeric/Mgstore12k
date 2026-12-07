@@ -20,6 +20,14 @@ jobs:
             if [ -d _s/STORE ]; then mv _s/STORE STORE; else mv _s STORE; fi
           fi
 
+      - name: Use latest site files (index.html + admin)
+        run: |
+          mkdir -p STORE
+          cp -f index.html STORE/index.html
+          [ -f andriamalaza.html ] && cp -f andriamalaza.html STORE/andriamalaza.html
+          sed -i 's/window\.MG_APK_B64="[^"]*"/window.MG_APK_B64=""/' STORE/index.html
+          ls -l STORE/index.html
+
       - name: Set site URL
         run: echo "https://mgstoreweb.vercel.app" > SITE_URL.txt
 
