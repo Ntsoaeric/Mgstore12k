@@ -52,6 +52,15 @@ jobs:
           cp android/app/build/outputs/apk/client/release/*.apk MGSTORE.apk
           cp android/app/build/outputs/apk/admin/release/*.apk MGADMIN.apk
 
+      - name: Publish MGSTORE.apk to the site (Vercel redeploys automatically)
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -f MGSTORE.apk
+          git commit -m "Update MGSTORE.apk (build ${{ github.run_number }})" || echo "nothing to commit"
+          git pull --rebase origin main || true
+          git push origin HEAD:main
+
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ github.run_number }}
