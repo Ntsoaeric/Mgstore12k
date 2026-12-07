@@ -2129,7 +2129,20 @@ function syncDev(){try{if(window.AndroidBridge&&AndroidBridge.setDev)AndroidBrid
 setTimeout(syncDev,2000);setInterval(syncDev,30000);
 var K='mg_ver',APK='https://mgstoreweb.vercel.app/telecharger.html';
 function isApp(){return /MGStoreApp/.test(navigator.userAgent)}
-function showUpd(u){if(document.getElementById('updBn'))return;var d=document.createElement('div');d.id='updBn';
+function forceUpd(u){if(document.getElementById('updForce'))return;
+if(!document.getElementById('updForceCss')){var st=document.createElement('style');st.id='updForceCss';st.textContent='#updForce{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:24px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#updForce .uf{width:100%;max-width:380px;background:var(--card,#131C2E);color:var(--text,#F1F5F9);border:1px solid var(--border,#223049);border-radius:28px;padding:28px 22px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}#updForce .ufi{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:var(--accent-soft,#2A1519);color:var(--accent,#EF4444);display:flex;align-items:center;justify-content:center}#updForce h3{margin:0 0 10px;font-size:22px;font-weight:800;line-height:1.25}#updForce p{margin:0 0 22px;font-size:14.5px;line-height:1.5;color:var(--sub,#94A3B8)}#updForce button{width:100%;border:0;border-radius:16px;padding:16px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--accent,#EF4444),var(--accent-d,#DC2626));cursor:pointer}#updForce button:disabled{opacity:.7}';document.head.appendChild(st)}
+var d=document.createElement('div');d.id='updForce';
+var msg=u.msg?String(u.msg).replace(/[<>&]/g,''):'Une nouvelle version de MG STORE est prête. Mettez à jour pour profiter des dernières améliorations.';
+d.innerHTML='<div class="uf"><div class="ufi"><svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11.5l3 3 3-3"/></svg></div><h3>Nouvelle version disponible</h3><p></p><button type="button">Mettre à jour</button></div>';
+d.querySelector('p').textContent=msg;
+var bt=d.querySelector('button');
+bt.onclick=function(){var prev=null;try{prev=localStorage.getItem(K);localStorage.setItem(K,String(u.v))}catch(e){}
+bt.textContent='Mise à jour…';bt.disabled=true;
+window.__updDone=function(){try{if(prev===null)localStorage.removeItem(K);else localStorage.setItem(K,prev)}catch(e){}bt.disabled=false;bt.textContent='Réessayer';try{toast('Mise à jour impossible : vérifiez internet','err')}catch(e){}};
+try{if(window.AndroidBridge&&AndroidBridge.applyUpdate){AndroidBridge.applyUpdate();return}}catch(e){}
+var url=u.url||APK;try{if(window.AndroidBridge&&AndroidBridge.openUrl){AndroidBridge.openUrl(url);return}}catch(e){}window.open(url,'_blank')};
+document.body.appendChild(d)}
+function showUpd(u){if(document.getElementById('updForce'))return;if(isApp()||window.AndroidBridge){forceUpd(u);return}if(document.getElementById('updBn'))return;var d=document.createElement('div');d.id='updBn';
 var lg=(window.IMAGES&&IMAGES.logo)||'icon-192.png';
 d.innerHTML='<img src="'+lg+'" alt=""><div><b>Mise à jour disponible</b><span>'+(u.msg?String(u.msg).replace(/[<>&]/g,''):'Une nouvelle version de MG STORE est prête.')+'</span></div><button type="button">Mettre à jour</button><i>×</i>';
 d.querySelector('i').onclick=function(){d.remove()};
