@@ -871,6 +871,13 @@ body.fete-noel .carouselSlide.mgS3{--e:"🎄"}body.fete-an .carouselSlide.mgS3{-
 .wBtns .wb svg{width:18px!important;height:18px!important}
 .wBtns .wb.w1{background:linear-gradient(90deg,#0a84ff,#00c8e0)!important;border:0!important}
 </style>
+<style>
+/* Jeux populaires : plus de grand cadre autour des cartes */
+body .box.gFrame{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important}
+body .box.gFrame::before,body .box.gFrame::after{display:none!important;content:none!important}
+/* Mon solde : Recharger en rouge (couleur de la boutique) */
+.wBtns .wb.w1{background:linear-gradient(135deg,#ff2d3d,#b0000f)!important;border:0!important}
+</style>
 </head><body><div id="mgSplash"><div class="sp-w"><div class="sp-ring"></div><img src="https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg" alt=""></div><div class="sp-t">MG <span>STORE</span></div><div class="sp-d"><i></i><i></i><i></i></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
@@ -1011,12 +1018,11 @@ body.fete-noel .carouselSlide.mgS3{--e:"🎄"}body.fete-an .carouselSlide.mgS3{-
 <div class="sht"><b>Recharger mon solde</b><div class="ic" onclick="closeModal('rechModal')"><svg class="i"><use href="#x"/></svg></div></div>
 <label>Montant (Ar)</label><input id="rechAmt" inputmode="numeric" placeholder="Ex : 5000" oninput="rechAmtChg()">
 <div id="rechRest" style="display:none">
-<div class="ord" style="margin-top:12px"><div class="kv" style="padding-top:0">Frais de transfert<b id="rechFee">0 Ar</b></div><div class="kv" style="padding-bottom:0">Total à envoyer<b id="rechTot">0 Ar</b></div></div>
 <label>Mode de paiement</label>
 <div class="chRow" id="rechM"><div data-m="MVOLA" onclick="rechSet('MVOLA')">MVOLA</div><div data-m="ORANGE" onclick="rechSet('ORANGE')">ORANGE MONEY</div></div>
 <div class="ord" style="margin-top:12px"><div class="kv" style="padding-top:0">Numéro de paiement<b id="rechNum" onclick="copyRechNum()" style="display:inline-flex;align-items:center;gap:8px">-</b><span class="pyb sm" onclick="copyRechNum()" style="padding:6px 12px;font-size:12px"><svg class="i s"><use href="#copy"/></svg>Copier</span></div><div class="kv" style="padding-bottom:0">Bénéficiaire<b id="rechNm">-</b></div></div>
 <div class="btn gr" style="margin-top:10px" onclick="rechUssd()"><svg class="i s"><use href="#bolt"/></svg>Envoyer le code USSD</div>
-<p class="sub" style="margin-top:10px">Envoyez le total (montant + frais) au numéro ci-dessus (ou via le code USSD), puis saisissez la référence reçue par SMS.</p>
+<p class="sub" style="margin-top:10px">Envoyez le montant au numéro ci-dessus (ou via le code USSD), puis saisissez la référence reçue par SMS.</p>
 <label>Référence de transaction</label><input id="rechRef" placeholder="Ex : 5443017XX">
 <div class="btn" onclick="sendRech()">Envoyer la demande</div>
 </div>
@@ -1470,17 +1476,14 @@ setTimeout(wWatch,3500);setInterval(wWatch,8000);
 function chipMark(id,m){document.querySelectorAll('#'+id+' div').forEach(function(d){d.classList.toggle('on',d.getAttribute('data-m')===m)})}
 function rechSet(m){rechMeth=m;chipMark('rechM',m);$('rechNum').textContent=D[m].n;$('rechNm').textContent=D[m].nm}
 function rechAmt(){return parseInt(String($('rechAmt').value).replace(/\D/g,''),10)||0}
-/* Frais de transfert (recharge) : le client envoie montant + frais ; seul le montant est crédité. Format : [montant max, frais] */
-var RFEES=[[10000,300],[25000,500],[50000,800],[100000,1500],[250000,2500],[500000,4000],[1e12,6000]];
-function rFee(a){for(var i=0;i<RFEES.length;i++)if(a<=RFEES[i][0])return RFEES[i][1];return 0}
-function rechAmtChg(){var a=rechAmt(),f=a>=WMIN?rFee(a):0;$('rechRest').style.display=a>=WMIN?'block':'none';$('rechFee').textContent='+ '+f.toLocaleString()+' Ar';$('rechTot').textContent=(a+f).toLocaleString()+' Ar'}
+function rechAmtChg(){$('rechRest').style.display=rechAmt()>=WMIN?'block':'none'}
 function ussdCode(m,amt){var c=D[m].c;return m=='MVOLA'?'*111*1*2*'+c+'*'+amt+'*2*auto#':'*144*2*'+c+'*'+amt+'#'}
-function rechUssd(){var a=rechAmt();if(a<WMIN){toast('Montant minimum : '+WMIN.toLocaleString()+' Ar','err');return}location.href='tel:'+encodeURIComponent(ussdCode(rechMeth,a+rFee(a)))}
-/* Frais de transfert (retrait) - modifiez ce tableau : [montant max, frais] */
-var WFEES=[[10000,300],[25000,500],[50000,800],[100000,1500],[250000,2500],[500000,4000],[1e12,6000]];
-function wFee(a){for(var i=0;i<WFEES.length;i++)if(a<=WFEES[i][0])return WFEES[i][1];return 0}
+function rechUssd(){var a=rechAmt();if(a<WMIN){toast('Montant minimum : '+WMIN.toLocaleString()+' Ar','err');return}location.href='tel:'+encodeURIComponent(ussdCode(rechMeth,a))}
+/* Frais de transfert (retrait) par opérateur - modifiez ces tableaux : [montant max, frais] */
+var WFEES={MVOLA:[[5000,150],[10000,275],[20000,600],[25000,650],[50000,1300],[100000,1900],[250000,3400],[500000,4700],[1e12,8800]],ORANGE:[[5000,200],[10000,350],[25000,700],[100000,2000],[500000,5000],[1e12,5000]]};
+function wFee(a){var T=WFEES[typeof retMeth!=='undefined'?retMeth:'MVOLA']||WFEES.MVOLA;for(var i=0;i<T.length;i++)if(a<=T[i][0])return T[i][1];return 0}
 function retAmtChg(){var a=parseInt(String($('retAmt').value).replace(/\D/g,''),10)||0,f=a>0?wFee(a):0;$('retFee').textContent=f.toLocaleString()+' Ar';$('retNet').textContent=Math.max(0,a-f).toLocaleString()+' Ar'}
-function retSet(m){retMeth=m;chipMark('retM',m)}
+function retSet(m){retMeth=m;chipMark('retM',m);try{retAmtChg()}catch(e){}}
 function openRech(){$('rechAmt').value='';$('rechRef').value='';$('rechRest').style.display='none';rechSet(rechMeth);openModal('rechModal')}
 function wPost(t,okMsg,modal){var u=authSession();if(!u)return;t.uid=u.id;t.nom=((u.prenom||'')+' '+(u.nom||'')).trim();t.email=u.email||'';t.status='pending';t.ts=Date.now();t.d=new Date().toLocaleString();
 fetch(DB+'/wallet_tx.json',{method:'POST',body:JSON.stringify(t)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){try{var m=JSON.parse(localStorage.getItem('mg_wst')||'{}');if(j&&j.name)m[j.name]='pending';localStorage.setItem('mg_wst',JSON.stringify(m))}catch(e){}
@@ -1489,7 +1492,7 @@ function sendRech(){var a=parseInt(String($('rechAmt').value).replace(/\D/g,''),
 if(a<WMIN){toast('Montant minimum : '+WMIN.toLocaleString()+' Ar','err');return}
 var r0=mgRef(r,rechMeth);if(!r0){mgBad('rechRef',1);toast('Référence invalide : copiez-la exactement depuis le SMS','err');return}mgBad('rechRef',0);r=r0;
 if(wTx.some(function(t){return t.type==='recharge'&&norm(t.ref)==norm(r)&&t.status!=='refus'})){toast('Référence déjà utilisée','err');return}
-wPost({type:'recharge',amt:a,fee:rFee(a),total:a+rFee(a),meth:D[rechMeth].label,ref:r},'Demande envoyée. Votre solde sera mis à jour dès que MG STORE aura vérifié le paiement.','rechModal')}
+wPost({type:'recharge',amt:a,meth:D[rechMeth].label,ref:r},'Demande envoyée. Votre solde sera mis à jour dès que MG STORE aura vérifié le paiement.','rechModal')}
 function openRetrait(){var c=wCalc(wTx),u=authSession();$('retAvail').textContent=Math.max(0,c.avail).toLocaleString()+' Ar';$('retAmt').value='';$('retTel').value=(u&&u.tel)||'';$('retNom').value='';retAmtChg();retSet(retMeth);openModal('retModal')}
 function sendRetrait(){var c=wCalc(wTx),a=parseInt(String($('retAmt').value).replace(/\D/g,''),10)||0,tel=$('retTel').value.trim();
 if(a<WMIN){toast('Montant minimum : '+WMIN.toLocaleString()+' Ar','err');return}
