@@ -2048,8 +2048,9 @@ function nfSave(){try{localStorage.setItem('mg_nf_read',JSON.stringify(NF.read))
 function nfUid(){try{var u=authSession();return u&&u.id?String(u.id).replace(/[.#$\[\]\/]/g,'_'):''}catch(e){return ''}}
 function nfSyncUser(){try{if(window.AndroidBridge&&AndroidBridge.setUser)AndroidBridge.setUser(nfUid())}catch(e){}}
 function nfFetch(){nfSyncUser();var uid=nfUid(),q='?orderBy=%22%24key%22&limitToLast=30';
-Promise.all([fetch(DB+'/notifs.json'+q).then(function(r){return r.json()}).catch(function(){return null}),uid?fetch(DB+'/unotifs/'+encodeURIComponent(uid)+'.json'+q).then(function(r){return r.json()}).catch(function(){return null}):Promise.resolve(null)]).then(function(res){
-var l=[];nfPromos(l);[res[0],res[1]].forEach(function(v,i){if(v&&!v.error)Object.keys(v).forEach(function(k){var n=v[k];if(n&&n.title&&(n.ts||0)>NF.clr&&Date.now()-(n.ts||0)<864e5){n.k=(i?'u':'g')+k;l.push(n)}})});
+Promise.all([fetch(DB+'/notifs.json'+q).then(function(r){return r.json()}).catch(function(){return null}),uid?fetch(DB+'/unotifs/'+encodeURIComponent(uid)+'.json'+q).then(function(r){return r.json()}).catch(function(){return null}):Promise.resolve(null),fetch(DB+'/appupdate.json').then(function(r){return r.json()}).catch(function(){return null})]).then(function(res){
+var upOk=false;try{var _u=res[2],_c=localStorage.getItem('mg_ver');upOk=!!(_u&&_u.v)&&(_c===null||_c===String(_u.v))}catch(e){}
+var l=[];nfPromos(l);[res[0],res[1]].forEach(function(v,i){if(v&&!v.error)Object.keys(v).forEach(function(k){var n=v[k];if(n&&n.title&&!(upOk&&n.title==='Nouvelle mise à jour')&&(n.ts||0)>NF.clr&&Date.now()-(n.ts||0)<864e5){n.k=(i?'u':'g')+k;l.push(n)}})});
 l.sort(function(a,b){return(b.ts||0)-(a.ts||0)});
 var first=NF.seen===null||NF.seen===undefined,seen=+NF.seen||0,mx=l.reduce(function(m,n){return Math.max(m,n.ts||0)},0);
 var fresh=first?[]:l.filter(function(n){return (n.ts||0)>seen&&!NF.read[n.k]});
