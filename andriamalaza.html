@@ -319,9 +319,13 @@ header b{font-size:26px}
 <div class=gb onclick="addSlide()">Ajouter une Slide / Sary Vaovao</div>
 <div class=bb style="margin-top:8px" onclick="saveCarousel()">Sauvegarder Carousel → Client miova hoazy!</div>
 </div>
-<div class=card style="margin-top:12px"><h3>Bannières Free Fire / PUBG</h3>
+<div class=card style="margin-top:12px"><h3>Bannières des jeux</h3>
 <label>Grande bannière page Free Fire (sary lehibe eo ambonin'ny pack)</label><input id=img_banff placeholder="https://..." oninput="document.getElementById('p_banff').src=this.value"><img id=p_banff class=prev src="">
 <label>Grande bannière page PUBG Mobile</label><input id=img_banpubg placeholder="https://..." oninput="document.getElementById('p_banpubg').src=this.value"><img id=p_banpubg class=prev src="">
+<label>Grande bannière page Arena Breakout</label><input id=img_banab placeholder="https://..." oninput="document.getElementById('p_banab').src=this.value"><img id=p_banab class=prev src="">
+<label>Grande bannière page Blood Strike</label><input id=img_banbs placeholder="https://..." oninput="document.getElementById('p_banbs').src=this.value"><img id=p_banbs class=prev src="">
+<label>Grande bannière page Mobile Legends</label><input id=img_banml placeholder="https://..." oninput="document.getElementById('p_banml').src=this.value"><img id=p_banml class=prev src="">
+<label>Grande bannière page Honor of Kings</label><input id=img_banhok placeholder="https://..." oninput="document.getElementById('p_banhok').src=this.value"><img id=p_banhok class=prev src="">
 <div class=bb style="margin-top:10px" onclick="saveImages()">Sauvegarder Bannières</div>
 </div>
 </div>
@@ -740,8 +744,8 @@ window.setInterval = function(fn, t){
     try{ fn(); }catch(e){}
   }, t);
 };
-function loadImagesAdmin(){fetch(DB+'/images.json').then(r=>r.json()).then(v=>{if(!v)return;if(v.banFF){document.getElementById('img_banff').value=v.banFF;document.getElementById('p_banff').src=v.banFF}if(v.banPUBG){document.getElementById('img_banpubg').value=v.banPUBG;document.getElementById('p_banpubg').src=v.banPUBG}}).catch(()=>{})}
-function saveImages(){var data={banFF:document.getElementById('img_banff').value.trim(),banPUBG:document.getElementById('img_banpubg').value.trim()};fetch(DB+'/images.json',{method:'PATCH',body:JSON.stringify(data)}).then(()=>toast('Bannières sauvegardées!')).catch(()=>toast('Erreur!',true))}
+function loadImagesAdmin(){fetch(DB+'/images.json').then(r=>r.json()).then(v=>{if(!v)return;if(v.banFF){document.getElementById('img_banff').value=v.banFF;document.getElementById('p_banff').src=v.banFF}if(v.banPUBG){document.getElementById('img_banpubg').value=v.banPUBG;document.getElementById('p_banpubg').src=v.banPUBG}['AB','BS','ML','HOK'].forEach(function(k){var u=v['ban'+k],e=document.getElementById('img_ban'+k.toLowerCase()),pv=document.getElementById('p_ban'+k.toLowerCase());if(u&&e){e.value=u;pv.src=u}});}).catch(()=>{})}
+function saveImages(){var data={banFF:document.getElementById('img_banff').value.trim(),banPUBG:document.getElementById('img_banpubg').value.trim()};['AB','BS','ML','HOK'].forEach(function(k){var e=document.getElementById('img_ban'+k.toLowerCase());if(e)data['ban'+k]=e.value.trim()});fetch(DB+'/images.json',{method:'PATCH',body:JSON.stringify(data)}).then(()=>toast('Bannières sauvegardées!')).catch(()=>toast('Erreur!',true))}
 function loadTarifsAdmin(){loadSoldAdmin();fetch(DB+'/tarifs.json').then(r=>r.json()).then(v=>{if(v&&Object.keys(v).length){DATA=v;(function(){var pb=DATA['PUBG Mobile'];if(pb){var ch=false;Object.keys(pb).forEach(function(k){if(k!=='STANDARD UC'){delete pb[k];ch=true}});if(ch)setTimeout(function(){saveTarifs(true)},300)}})();if(!DATA[tarifJeuSel])tarifJeuSel='Free Fire';if(!DATA[tarifJeuSel][tarifCatSel])tarifCatSel=Object.keys(DATA[tarifJeuSel])[0];renderTarifChips();snapT()}}).catch(()=>{})}
 function loadStats(){fetch(DB+'/commandes.json').then(r=>r.json()).then(val=>{var all=val?Object.values(val):[];var totalCA=all.filter(o=>o.done).reduce((s,o)=>s+(o.pr||0),0);var waitCA=all.filter(o=>!o.done&&!o.annule).reduce((s,o)=>s+(o.pr||0),0);document.getElementById('statsBox').innerHTML='Total: <b>'+all.length+'</b><br>Validées: <b>'+all.filter(o=>o.done).length+'</b><br>En Attente: <b>'+all.filter(o=>!o.done&&!o.annule).length+'</b><br>Annulées: <b>'+all.filter(o=>o.annule).length+'</b><br><br>CA Validé: <b style="color:#16A34A">'+totalCA.toLocaleString()+' Ar</b><br>CA en Attente: <b style="color:#EAB308">'+waitCA.toLocaleString()+' Ar</b>';}).catch(()=>document.getElementById('statsBox').innerHTML='Erreur')}
 setInterval(function(){try{if(document.getElementById('adminContent').style.display==='block'){loadOrders();}}catch(e){}},3000);
