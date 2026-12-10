@@ -394,6 +394,9 @@ mgAud={currentTime:0,pause:function(){try{m.gain.cancelScheduledValues(0);m.gain
 var soundOn=true, alertTimer=null, titleTimer=null, knownOrders={}, firstLoadOrders=true, knownMsgs={}, firstLoadMsgs=true;
 var modalAction=null, modalKey=null;
 var tarifJeuSel='Free Fire', tarifCatSel='TOP-UP';
+var NEWGAMES={'Arena Breakout':['BONDS','PASS','PACK'],'Blood Strike':['GOLD'],'Mobile Legends':['DIAMANTS','DIAMANTS ×2','PASS','PACK'],'Honor of Kings':['TOKENS','PACK']};
+var GAMES=['Free Fire','PUBG Mobile'].concat(Object.keys(NEWGAMES));
+function ensureGames(){if(typeof DATA!=='object'||!DATA)return;Object.keys(NEWGAMES).forEach(function(g){if(!DATA[g])DATA[g]={};NEWGAMES[g].forEach(function(c){if(!DATA[g][c])DATA[g][c]=[]})})}
 var carouselData=[
 {img:'https://i.postimg.cc/hj7DfByP/FB-IMG-17944707606484175.jpg',title:'FREE FIRE - STORM',sub:'TWO WORLDS, ONE ARENA - TOP-UP',jeu:'Free Fire'},
 {img:'https://i.postimg.cc/VvCJQMQR/FB-IMG-17944710143334718.jpg',title:'PUBG MOBILE',sub:'UC • PRIME • PASS - TOP-UP',jeu:'PUBG Mobile'}
@@ -490,7 +493,7 @@ function showTab(id,el){['commandes','messages','tarifs','images','stats','clien
 function norm(s){return (s||'').toString().toUpperCase().replace(/[^A-Z0-9]/g,'')}
 function renderTarifChips(){
 var jc=document.getElementById('jeuChips');if(!jc)return;jc.innerHTML='';
-['Free Fire','PUBG Mobile'].forEach(function(j){
+ensureGames();GAMES.forEach(function(j){
 var d=document.createElement('div');d.className='chip'+(j===tarifJeuSel?' on':'');d.textContent=(j==='Free Fire'?'':'')+j;
 d.onclick=function(){collectTarifEditor();tarifJeuSel=j;tarifCatSel=Object.keys(DATA[j])[0];renderTarifChips();};
 jc.appendChild(d);
@@ -535,8 +538,7 @@ h+='<label>Sary URL</label><input value="'+s.img+'" oninput="carouselData['+i+']
 h+='<label>Titre</label><input value="'+(s.title||'')+'" oninput="carouselData['+i+'].title=this.value;renderPreview()">';
 h+='<label>Sous-titre</label><input value="'+(s.sub||'')+'" oninput="carouselData['+i+'].sub=this.value;renderPreview()">';
 h+='<label>Jeu - Raha tsindrina:</label><div class=chips>';
-h+='<div class="chip'+(s.jeu==='Free Fire'?' on':'')+'" onclick="carouselData['+i+'].jeu=\'Free Fire\';renderCarousel();renderPreview();">Free Fire</div>';
-h+='<div class="chip'+(s.jeu==='PUBG Mobile'?' on':'')+'" onclick="carouselData['+i+'].jeu=\'PUBG Mobile\';renderCarousel();renderPreview();">PUBG Mobile</div>';
+GAMES.forEach(function(g){h+='<div class="chip'+(s.jeu===g?' on':'')+'" onclick="carouselData['+i+'].jeu=\''+g+'\';renderCarousel();renderPreview();">'+g+'</div>'});
 h+='<div class="chip'+(!s.jeu||s.jeu==='Aucun'?' on':'')+'" onclick="carouselData['+i+'].jeu=\'Aucun\';renderCarousel();renderPreview();">Aucun</div>';
 h+='</div></div>';
 });
