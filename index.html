@@ -2611,7 +2611,7 @@ body .box.gFrame .g.gL .c .tx .lsub{display:block;color:var(--sub);font-size:15p
 body .box.gFrame .g.gL .c::after{content:"";width:9px;height:9px;flex:none;margin-right:10px;border-right:2px solid var(--sub);border-top:2px solid var(--sub);transform:rotate(45deg)}
 </style>
 <script id="homeViewJs">
-(function(){var V='g';try{V=localStorage.getItem('mg_hview')||'g'}catch(e){}
+(function(){var V='l';try{V=localStorage.getItem('mg_hview')||'l'}catch(e){}
 function ap(){var g=document.getElementById('gHome');if(!g)return;g.className='g'+(V==='l'?' gL':'');var cn=document.getElementById('gCnt');if(cn){var k=g.querySelectorAll('.c').length;cn.textContent=k+(k>1?' jeux':' jeu')}var a=document.getElementById('gvG'),b=document.getElementById('gvL');if(a)a.className=V==='g'?'on':'';if(b)b.className=V==='l'?'on':''}
 window.setHomeView=function(v){V=v;try{localStorage.setItem('mg_hview',v)}catch(e){}ap()};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ap);else ap();
