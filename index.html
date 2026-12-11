@@ -2047,7 +2047,7 @@ new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterD
 <script>
 /* ===== Notifications: diffusées (Admin >Notif) + personnelles (commande terminée / annulée) ===== */
 function fmtOd(t){if(!t)return '';var d=new Date(t),p=function(n){return n<10?'0'+n:n};return p(d.getDate())+'/'+p(d.getMonth()+1)+' à '+p(d.getHours())+':'+p(d.getMinutes())}
-var NF={list:[],read:{},clr:0,seen:null};
+var NF={list:[],read:{},clr:0,seen:null,del:{}};try{NF.del=JSON.parse(localStorage.getItem('mg_nf_del')||'{}')||{}}catch(e){NF.del={}}
 try{NF.read=JSON.parse(localStorage.getItem('mg_nf_read')||'{}');NF.clr=+localStorage.getItem('mg_nf_clr')||0;NF.seen=localStorage.getItem('mg_nf_seen2')}catch(e){}
 function nfSave(){try{localStorage.setItem('mg_nf_read',JSON.stringify(NF.read));localStorage.setItem('mg_nf_clr',String(NF.clr));if(NF.seen!==null&&NF.seen!==undefined)localStorage.setItem('mg_nf_seen2',String(NF.seen))}catch(e){}}
 function nfUid(){try{var u=authSession();return u&&u.id?String(u.id).replace(/[.#$\[\]\/]/g,'_'):''}catch(e){return ''}}
@@ -2056,6 +2056,7 @@ function nfFetch(){nfSyncUser();var uid=nfUid(),q='?orderBy=%22%24key%22&limitTo
 Promise.all([fetch(DB+'/notifs.json'+q).then(function(r){return r.json()}).catch(function(){return null}),uid?fetch(DB+'/unotifs/'+encodeURIComponent(uid)+'.json'+q).then(function(r){return r.json()}).catch(function(){return null}):Promise.resolve(null),fetch(DB+'/appupdate.json').then(function(r){return r.json()}).catch(function(){return null})]).then(function(res){
 var upOk=false;try{var _u=res[2],_c=localStorage.getItem('mg_ver');upOk=!!(_u&&_u.v)&&(_c===null||_c===String(_u.v))}catch(e){}
 var l=[];nfPromos(l);[res[0],res[1]].forEach(function(v,i){if(v&&!v.error)Object.keys(v).forEach(function(k){var n=v[k];if(n&&n.title&&!(upOk&&n.title==='Nouvelle mise à jour')&&(n.ts||0)>NF.clr&&Date.now()-(n.ts||0)<864e5){n.k=(i?'u':'g')+k;l.push(n)}})});
+l=l.filter(function(n){return !NF.del[n.k]});
 l.sort(function(a,b){return(b.ts||0)-(a.ts||0)});
 var first=NF.seen===null||NF.seen===undefined,seen=+NF.seen||0,mx=l.reduce(function(m,n){return Math.max(m,n.ts||0)},0);
 var fresh=first?[]:l.filter(function(n){return (n.ts||0)>seen&&!NF.read[n.k]});
@@ -2079,7 +2080,7 @@ NF.list.forEach(function(n){var g=n.ts>=t0.getTime()?"AUJOURD'HUI":(n.ts>=y0?'HI
 h+='<div class="nfI'+(NF.read[n.k]?'':' un')+'" onclick="nfTap(\''+n.k+'\')">'+nfIcon(n.type)+'<div class="nfT"><div class="nfTop"><b>'+esc(n.title)+'</b><small>'+nfAgo(n.ts)+'</small></div><p>'+esc(n.body||'')+'</p></div></div>'});L.innerHTML=h}
 function nfTap(k){NF.read[k]=1;nfSave();nfBadge();nfRender()}
 function nfReadAll(){NF.list.forEach(function(n){NF.read[n.k]=1});nfSave();nfBadge();nfRender()}
-function nfClear(){NF.clr=Date.now();NF.list=[];nfSave();nfBadge();nfRender()}
+function nfClear(){(NF.list||[]).forEach(function(n){NF.del[n.k]=Date.now()});var ks=Object.keys(NF.del);if(ks.length>300){ks.sort(function(a,b){return NF.del[a]-NF.del[b]}).slice(0,ks.length-300).forEach(function(k){delete NF.del[k]})}try{localStorage.setItem('mg_nf_del',JSON.stringify(NF.del))}catch(e){}NF.clr=Date.now();NF.list=[];nfSave();nfBadge();nfRender()}
 function nfOpen(){openModal('nfModal');nfRender();nfFetch()}
 setTimeout(nfFetch,2500);setInterval(nfFetch,20000);
 if(/MGStoreApp/.test(navigator.userAgent)){var _ib=document.getElementById('instBtn');if(_ib)_ib.style.display='none'}
@@ -2597,7 +2598,7 @@ window.MGPKC={"ml1": "#1c1c1e", "ml2": "#1c1c1e", "ml3": "#1c1c1e", "ml4": "#fff
 window.mgPk=function(g,c,t){var P=window.MGPK,u=String(c||'').toUpperCase(),x=String(t||'').toUpperCase(),k='';
 if(g=='Mobile Legends'){if(u.indexOf('DIAM')>-1)k=(u.indexOf('2')>-1)?'ml2':'ml1';else if(u.indexOf('PASS')>-1)k=/TWILIGHT/.test(x)?'ml4':'ml3';else if(u.indexOf('PACK')>-1)k=/MONTH|MENSUEL/.test(x)?'ml6':'ml5'}
 else if(g=='Blood Strike'){k=/ULTRA|LUCKY|CHEST/.test(x)?'bs8':/LEVEL/.test(x)?'bs9':/PREMIUM/.test(x)?'bs11':/ELITE|STRIKE/.test(x)?'bs10':'bs7'}
-else if(g=='Arena Breakout'){k=u.indexOf('BOND')>-1?'ab12':'ab13'}
+else if(g=='Arena Breakout'){k=u.indexOf('BOND')>-1?'ab12':(u.indexOf('PASS')>-1?'ab13':'')}
 else if(g=='Honor of Kings'){k=u.indexOf('TOKEN')>-1?'hok16':'hok17'}
 else if(g=='Honkai: Star Rail'){k=u.indexOf('SHARD')>-1?'hsr14':'hsr15'}
 return P[k]||null};
@@ -2732,6 +2733,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #bannerBox .gHero .gBan img{animation:mgFadeIn .25s ease both}
 @keyframes mgFadeIn{from{opacity:0}to{opacity:1}}
 #packs .pk .pi canvas.mgCv{display:none!important}
+html body #packs[data-g="PUBG Mobile"] .pk .pi img{padding:0!important;object-fit:contain!important;width:100%!important;height:100%!important}
 #packs[data-ng="1"] .pk .pi img:not([data-mgok]){visibility:hidden!important}
 </style>
 <script id="mgNoFlashJs">
@@ -2742,7 +2744,7 @@ function warmAll(){try{Object.keys(window.MGPK||{}).forEach(function(k){warm(MGP
 warmAll();setInterval(warmAll,2500);
 function wrap(){
  try{
-  if(typeof renderPacks==='function'&&!renderPacks._mg){var _rp=renderPacks;renderPacks=function(){var b=document.getElementById('packs');try{if(b)b.setAttribute('data-ng',(window.NEWG&&typeof sel!=='undefined'&&NEWG[sel])?'1':'0')}catch(e){}var r=_rp.apply(this,arguments);try{fixIcon()}catch(e){}return r};renderPacks._mg=1}
+  if(typeof renderPacks==='function'&&!renderPacks._mg){var _rp=renderPacks;renderPacks=function(){var b=document.getElementById('packs');try{if(b)b.setAttribute('data-ng',(window.NEWG&&typeof sel!=='undefined'&&NEWG[sel])?'1':'0');if(b&&typeof sel!=='undefined')b.setAttribute('data-g',sel)}catch(e){}var r=_rp.apply(this,arguments);try{fixIcon()}catch(e){}return r};renderPacks._mg=1}
   if(typeof setView==='function'&&!setView._mg){var _sv=setView;setView=function(){var r=_sv.apply(this,arguments);try{fixIcon()}catch(e){}return r};setView._mg=1}
  }catch(e){}
 }
