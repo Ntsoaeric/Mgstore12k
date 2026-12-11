@@ -2641,4 +2641,31 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 body.fete-on #carouselHome::before{display:none!important;content:none!important}
 body.fete-on .livS .xl,.livS .xl,.xmas .xl{display:none!important}
 </style>
+<style id="mgPackBlurBg">
+/* Packs : fond adapté aux couleurs de l'image (plus de noir) */
+html body #packs#packs .pk .pi{position:relative!important;overflow:hidden!important;background:transparent!important}
+html body #packs#packs .pk .pi .mgBg{position:absolute;top:-12%;right:-12%;bottom:-12%;left:-12%;z-index:0;background-position:center;background-size:cover;background-repeat:no-repeat;filter:blur(14px) saturate(1.25);-webkit-filter:blur(14px) saturate(1.25);transform:scale(1.15);pointer-events:none}
+html body #packs#packs .pk .pi img:not(.mgx){position:relative!important;z-index:1!important;background:transparent!important}
+html body #packs#packs .pk .pi .pkDur{z-index:4!important}
+</style>
+<script id="mgPackBlurJs">
+(function(){
+function run(){
+  document.querySelectorAll('#packs .pk .pi').forEach(function(pi){
+    var im=pi.querySelector('img');if(!im)return;
+    var s=im.getAttribute('src');if(!s)return;
+    var bg=null;for(var i=0;i<pi.children.length;i++){if(pi.children[i].className==='mgBg'){bg=pi.children[i];break}}
+    if(!bg){bg=document.createElement('div');bg.className='mgBg';pi.insertBefore(bg,pi.firstChild)}
+    if(bg._s!==s){bg._s=s;bg.style.backgroundImage='url("'+s.replace(/"/g,'%22')+'")'}
+  });
+}
+var t=0;function sched(){if(t)return;t=requestAnimationFrame(function(){t=0;run()})}
+function start(){
+  run();
+  new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+  setInterval(run,800);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
 </body></html>
