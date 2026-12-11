@@ -23,7 +23,7 @@
   if(APK&&MAP[pid(o)]){d.set.call(im,MAP[pid(o)]);return}
   d.set.call(im,s==='d'?o:px(o,s));
  }
- function take(im,v){im.__mgo=String(v);im.__mgi=0;apply(im)}
+ function take(im,v){v=String(v);if(im.__mgo===v)return;im.__mgo=v;im.__mgi=0;apply(im)}
  try{Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){if(isPI(v))take(this,v);else{this.__mgo=null;d.set.call(this,v)}}})}catch(e){return}
  Element.prototype.setAttribute=function(n,v){
   try{if(this.tagName==='IMG'&&String(n).toLowerCase()==='src'){if(isPI(v)){take(this,v);return}this.__mgo=null}}catch(e){}
@@ -56,16 +56,16 @@
  }catch(e){}
  function reapply(){var l=document.querySelectorAll('img');for(var i=0;i<l.length;i++){var im=l[i];if(im.__mgo&&MAP[pid(im.__mgo)])apply(im)}}
  function say(m){try{if(window.toast)window.toast(m);else console.log(m)}catch(e){}}
- if(APK){
-  var miss=LIST.some(function(u){return !MAP[pid(u)]});
-  if(miss&&window.fetch){
-   fetch(DBU+'/imgcache.json').then(function(r){return r.ok?r.json():null}).then(function(j){
-    if(!j||typeof j!=='object')return;var ch=false;
-    Object.keys(j).forEach(function(k){if(typeof j[k]==='string'&&j[k].indexOf('data:image')===0&&MAP[k]!==j[k]){MAP[k]=j[k];ch=true}});
-    if(ch){try{localStorage.setItem('mg_imgc',JSON.stringify(MAP))}catch(e){}reapply()}
-   }).catch(function(){});
-  }
+ function loadCache(){
+  if(!window.fetch)return;
+  fetch(DBU+'/imgcache.json?shallow=true').then(function(r){return r.ok?r.json():null}).then(function(keys){
+   if(!keys||typeof keys!=='object')return;
+   var miss=Object.keys(keys).filter(function(k){return !MAP[k]});if(!miss.length)return;
+   return Promise.all(miss.map(function(k){return fetch(DBU+'/imgcache/'+k+'.json').then(function(r){return r.json()}).then(function(v){if(typeof v==='string'&&v.indexOf('data:image')===0)MAP[k]=v}).catch(function(){})})).then(function(){
+    try{localStorage.setItem('mg_imgc',JSON.stringify(MAP))}catch(e){}reapply()})
+  }).catch(function(){});
  }
+ if(APK){loadCache();setTimeout(loadCache,8000);setTimeout(loadCache,25000)}
  /* Recolte : ouvrir le site dans le navigateur avec ?sary=1 -> sauvegarde les sary ao @ Firebase ho an'ny APK */
  function toData(blob){return new Promise(function(ok,ko){
   var u=URL.createObjectURL(blob),im=new Image();
@@ -77,20 +77,27 @@
   var tries=[u,P[0]+encodeURIComponent(u),P[1]+encodeURIComponent(u)];
   return tries.reduce(function(p,t){return p.catch(function(){return fetch(t).then(function(r){if(!r.ok)throw new Error(r.status);return r.blob()}).then(function(b){if(!b||b.size<3000||String(b.type).indexOf('image/')!==0)throw new Error('bad');return b})})},Promise.reject());
  }
- function harvest(){
-  say('Sary : fanombohana ny fitahirizana ho an\'ny APK...');
-  fetch(DBU+'/imgcache.json?shallow=true').then(function(r){return r.ok?r.json():null}).then(function(have){
-   have=have||{};var todo=LIST.filter(function(u){return !have[pid(u)]}),ok=0,fail=0;
-   if(!todo.length){say('Sary : efa voatahiry daholo ('+LIST.length+'/'+LIST.length+') \u2713');return}
+ function harvest(loud){
+  var say2=loud?say:function(){};
+  say2('Sary : fanombohana ny fitahirizana ho an\'ny APK...');
+  var extra=[];
+  fetch(DBU+'/images.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(im){
+   (function walk(o){if(!o)return;if(typeof o==='string'){if(isPI(o))extra.push(o)}else if(typeof o==='object')Object.keys(o).forEach(function(k){walk(o[k])})})(im);
+   return fetch(DBU+'/imgcache.json?shallow=true').then(function(r){return r.ok?r.json():null})
+  }).then(function(have){
+   have=have||{};var seen={},all=LIST.concat(extra).filter(function(u){var k=pid(u);if(!k||seen[k])return false;seen[k]=1;return true});
+   var todo=all.filter(function(u){return !have[pid(u)]}),ok=0,fail=0;
+   if(!todo.length){say2('Sary : efa voatahiry daholo ('+all.length+'/'+all.length+') \u2713');return}
    return todo.reduce(function(p,u){return p.then(function(){
     return getBlob(u).then(toData).then(function(data){
      return fetch(DBU+'/imgcache/'+pid(u)+'.json',{method:'PUT',body:JSON.stringify(data)}).then(function(r){if(!r.ok)throw new Error('write '+r.status);ok++})
     }).catch(function(e){fail++;console.log('sary diso',u,e&&e.message)})})},Promise.resolve()).then(function(){
-     say('Sary voatahiry : '+(LIST.length-todo.length+ok)+'/'+LIST.length+(fail?' \u2014 tsy voatahiry : '+fail:' \u2713'))})
-  }).catch(function(e){say('Sary : tsy afaka mifandray @ Firebase')});
+     say2('Sary voatahiry : '+(all.length-todo.length+ok)+'/'+all.length+(fail?' \u2014 tsy voatahiry : '+fail:' \u2713'))})
+  }).catch(function(e){say2('Sary : tsy afaka mifandray @ Firebase')});
  }
- if(!APK&&/[?&]sary=1/.test(location.search)){window.addEventListener('load',function(){setTimeout(harvest,2500)})}
-
+ if(!APK){window.addEventListener('load',function(){var loud=/[?&]sary=1/.test(location.search);
+  try{if(!loud&&sessionStorage.getItem('mg_h'))return;sessionStorage.setItem('mg_h','1')}catch(e){}
+  setTimeout(function(){harvest(loud)},loud?2500:7000)})}
 })();
 </script>
 <script>
