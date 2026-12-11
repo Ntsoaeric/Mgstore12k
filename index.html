@@ -2661,19 +2661,35 @@ function load(src,cb){
   im.onerror=function(){e.bad=true};
   im.src=src;
 }
+function tiny(src,sx,sy,sw,sh,tw,th){
+  var m=document.createElement('canvas');m.width=tw*4;m.height=th*4;
+  var mx=m.getContext('2d');mx.imageSmoothingEnabled=true;mx.imageSmoothingQuality='high';
+  mx.drawImage(src,sx,sy,sw,sh,0,0,m.width,m.height);
+  var t=document.createElement('canvas');t.width=tw;t.height=th;
+  var tx=t.getContext('2d');tx.imageSmoothingEnabled=true;tx.imageSmoothingQuality='high';
+  tx.drawImage(m,0,0,m.width,m.height,0,0,tw,th);
+  return t;
+}
 function draw(pi,im,cv,W,H,pl,pt,pr,pb){
   var dpr=Math.min(window.devicePixelRatio||1,2);
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
-  var x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.imageSmoothingEnabled=true;
+  var x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
   var cw=W-pl-pr,ch=H-pt-pb,nw=im.naturalWidth,nh=im.naturalHeight;if(!nw||!nh||cw<=0||ch<=0)return;
   var sc=Math.min(cw/nw,ch/nh),iw=nw*sc,ih=nh*sc,ix=pl+(cw-iw)/2,iy=pt+(ch-ih)/2;
   x.clearRect(0,0,W,H);
+  /* côtés gauche/droite : dégradé doux de la couleur moyenne du bord de l'image */
+  if(ix>0.5){
+    var sw=Math.max(2,Math.round(nw*0.02));
+    x.drawImage(tiny(im,0,0,sw,nh,1,10),0,0,1,10,0,iy,ix+1,ih);
+    x.drawImage(tiny(im,nw-sw,0,sw,nh,1,10),0,0,1,10,ix+iw-1,iy,W-(ix+iw)+1,ih);
+  }
   x.drawImage(im,ix,iy,iw,ih);
-  /* étire les pixels du bord gauche/droite/haut/bas pour remplir les vides */
-  if(ix>0.5){x.drawImage(im,0,0,1,nh,0,iy,ix+0.5,ih);x.drawImage(im,nw-1,0,1,nh,ix+iw-0.5,iy,W-(ix+iw)+0.5,ih)}
-  x.drawImage(im,ix>0.5?0:0,0,nw,nh,ix,iy,iw,ih);
-  var d=1/dpr;
-  if(iy>0.5){x.drawImage(cv,0,Math.round(iy*dpr),cv.width,1,0,0,W,iy+0.5);x.drawImage(cv,0,Math.round((iy+ih)*dpr)-1,cv.width,1,0,iy+ih-0.5,W,H-(iy+ih)+0.5)}
+  /* haut/bas : dégradé doux de la rangée du bord */
+  var r=Math.max(3,Math.round(3*dpr));
+  if(iy>0.5){
+    x.drawImage(tiny(cv,0,Math.round(iy*dpr),cv.width,r,16,1),0,0,16,1,0,0,W,iy+1);
+    x.drawImage(tiny(cv,0,Math.round((iy+ih)*dpr)-r,cv.width,r,16,1),0,0,16,1,0,iy+ih-1,W,H-(iy+ih)+1);
+  }
 }
 function run(){
   document.querySelectorAll('#packs .pk .pi').forEach(function(pi){
