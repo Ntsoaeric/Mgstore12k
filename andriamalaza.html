@@ -531,11 +531,16 @@ function delPack(i){collectTarifEditor();DATA[tarifJeuSel][tarifCatSel].splice(i
 function addPack(){var n=document.getElementById('newPackName').value.trim();var pr=parseInt(document.getElementById('newPackPrice').value)||0;if(!n||!pr){toast('Nom + Prix requis!',true);return}collectTarifEditor();DATA[tarifJeuSel][tarifCatSel].push([n,pr]);document.getElementById('newPackName').value='';document.getElementById('newPackPrice').value='';renderTarifChips();saveTarifs(true)}
 function addCat(){var n=document.getElementById('newCatName').value.trim().toUpperCase();if(!n){toast('Nom categorie!',true);return}if(DATA[tarifJeuSel][n]){toast('Deja existant!',true);return}DATA[tarifJeuSel][n]=[];document.getElementById('newCatName').value='';tarifCatSel=n;renderTarifChips();saveTarifs(true)}
 var PREVT=null;
-function nfPost(t,b,y){try{fetch(DB+'/notifs.json',{method:'POST',body:JSON.stringify({title:t,body:b,type:y||'info',ts:Date.now()})}).catch(function(){})}catch(e){}}
+function nfPost(t,b,y){try{
+if(t==='Prix en baisse'||t==='Mise à jour des prix'){var sg=t+'|'+b,now=Date.now(),H={};try{H=JSON.parse(localStorage.getItem('mg_nf_sent')||'{}')||{}}catch(e){H={}}
+Object.keys(H).forEach(function(k){if(now-H[k]>1800000)delete H[k]});
+if(H[sg]&&now-H[sg]<1800000)return;
+H[sg]=now;try{localStorage.setItem('mg_nf_sent',JSON.stringify(H))}catch(e){}}
+fetch(DB+'/notifs.json',{method:'POST',body:JSON.stringify({title:t,body:b,type:y||'info',ts:Date.now()})}).catch(function(){})}catch(e){}}
 function snapT(){try{PREVT=JSON.parse(JSON.stringify(DATA))}catch(e){PREVT=null}}
 function diffNotif(){try{if(!PREVT)return;var dn=[],up=[],fm=function(x){return Number(x).toLocaleString('fr-FR')};Object.keys(DATA).forEach(function(g){Object.keys(DATA[g]||{}).forEach(function(c){var pc=(PREVT[g]||{})[c];if(!pc)return;var m={};pc.forEach(function(p){m[p[0]]=p[1]});(DATA[g][c]||[]).forEach(function(p){if(m[p[0]]==null||!(+p[1]>0)||m[p[0]]===p[1])return;var t=g+' '+c+' '+p[0]+' : '+fm(m[p[0]])+' → '+fm(p[1])+' Ar';(p[1]<m[p[0]]?dn:up).push(t)})})});
 var mk=function(a,t,y){if(!a.length)return;nfPost(t,a.slice(0,4).join(' · ')+(a.length>4?' · +'+(a.length-4)+' autres':''),y)};mk(dn,'Prix en baisse','promo');mk(up,'Mise à jour des prix','info')}catch(e){}}
-function saveTarifs(silent){collectTarifEditor();var _d=true;fetch(DB+'/tarifs.json',{method:'PUT',body:JSON.stringify(DATA)}).then(r=>{if(r&&r.ok===false)throw 0;diffNotif();snapT();if(!silent)toast('Tarifs sauvegardés! Client miova hoazy!')}).catch(()=>{toast('Erreur de connexion',true)})}
+function saveTarifs(silent){collectTarifEditor();var _d=true;fetch(DB+'/tarifs.json',{method:'PUT',body:JSON.stringify(DATA)}).then(r=>{if(r&&r.ok===false)throw 0;var _pv=PREVT;snapT();var _cur=PREVT;PREVT=_pv;try{diffNotif()}catch(e){}PREVT=_cur;if(!silent)toast('Tarifs sauvegardés! Client miova hoazy!')}).catch(()=>{toast('Erreur de connexion',true)})}
 function renderCarousel(){
 var ed=document.getElementById('carouselEditor');if(!ed)return;
 var h='';

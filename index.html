@@ -2058,6 +2058,7 @@ var upOk=false;try{var _u=res[2],_c=localStorage.getItem('mg_ver');upOk=!!(_u&&_
 var l=[];nfPromos(l);[res[0],res[1]].forEach(function(v,i){if(v&&!v.error)Object.keys(v).forEach(function(k){var n=v[k];if(n&&n.title&&!(upOk&&n.title==='Nouvelle mise à jour')&&(n.ts||0)>NF.clr&&Date.now()-(n.ts||0)<864e5){n.k=(i?'u':'g')+k;l.push(n)}})});
 l=l.filter(function(n){return !NF.del[n.k]});
 l.sort(function(a,b){return(b.ts||0)-(a.ts||0)});
+(function(){var m={},r=[];l.forEach(function(n){var sg=(n.title||'')+'|'+(n.body||'');if(m[sg]){(m[sg].alt=m[sg].alt||[]).push(n.k)}else{m[sg]=n;r.push(n)}});l=r})();
 var first=NF.seen===null||NF.seen===undefined,seen=+NF.seen||0,mx=l.reduce(function(m,n){return Math.max(m,n.ts||0)},0);
 var fresh=first?[]:l.filter(function(n){return (n.ts||0)>seen&&!NF.read[n.k]});
 if(first||mx>seen){NF.seen=String(Math.max(mx,seen));nfSave()}
@@ -2080,7 +2081,7 @@ NF.list.forEach(function(n){var g=n.ts>=t0.getTime()?"AUJOURD'HUI":(n.ts>=y0?'HI
 h+='<div class="nfI'+(NF.read[n.k]?'':' un')+'" onclick="nfTap(\''+n.k+'\')">'+nfIcon(n.type)+'<div class="nfT"><div class="nfTop"><b>'+esc(n.title)+'</b><small>'+nfAgo(n.ts)+'</small></div><p>'+esc(n.body||'')+'</p></div></div>'});L.innerHTML=h}
 function nfTap(k){NF.read[k]=1;nfSave();nfBadge();nfRender()}
 function nfReadAll(){NF.list.forEach(function(n){NF.read[n.k]=1});nfSave();nfBadge();nfRender()}
-function nfClear(){(NF.list||[]).forEach(function(n){NF.del[n.k]=Date.now()});var ks=Object.keys(NF.del);if(ks.length>300){ks.sort(function(a,b){return NF.del[a]-NF.del[b]}).slice(0,ks.length-300).forEach(function(k){delete NF.del[k]})}try{localStorage.setItem('mg_nf_del',JSON.stringify(NF.del))}catch(e){}NF.clr=Date.now();NF.list=[];nfSave();nfBadge();nfRender()}
+function nfClear(){(NF.list||[]).forEach(function(n){NF.del[n.k]=Date.now();(n.alt||[]).forEach(function(a){NF.del[a]=Date.now()})});var ks=Object.keys(NF.del);if(ks.length>300){ks.sort(function(a,b){return NF.del[a]-NF.del[b]}).slice(0,ks.length-300).forEach(function(k){delete NF.del[k]})}try{localStorage.setItem('mg_nf_del',JSON.stringify(NF.del))}catch(e){}NF.clr=Date.now();NF.list=[];nfSave();nfBadge();nfRender()}
 function nfOpen(){openModal('nfModal');nfRender();nfFetch()}
 setTimeout(nfFetch,2500);setInterval(nfFetch,20000);
 if(/MGStoreApp/.test(navigator.userAgent)){var _ib=document.getElementById('instBtn');if(_ib)_ib.style.display='none'}
