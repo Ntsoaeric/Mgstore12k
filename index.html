@@ -2642,50 +2642,60 @@ body.fete-on #carouselHome::before{display:none!important;content:none!important
 body.fete-on .livS .xl,.livS .xl,.xmas .xl{display:none!important}
 </style>
 <style id="mgPackEdgeBg">
-html body #packs#packs .pk .pi{overflow:hidden!important}
-html body #packs#packs .pk .pi img{background:transparent!important}
+html body #packs#packs .pk .pi{position:relative!important;overflow:hidden!important}
+html body #packs#packs .pk .pi img{position:relative!important;z-index:1!important;background:transparent!important}
+html body #packs#packs .pk .pi canvas.mgCv{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+html body #packs#packs .pk .pi .pkDur{z-index:4!important}
 </style>
 <script id="mgPackEdgeJs">
 (function(){
-var cache={},pend={};
-function edge(src,cb){
-  if(cache[src]!==undefined){cb(cache[src]);return}
-  if(pend[src]){pend[src].push(cb);return}
-  pend[src]=[cb];
+var imgs={};
+function load(src,cb){
+  var e=imgs[src];
+  if(e&&e.ok){cb(e.im);return}
+  if(e&&e.bad)return;
+  if(e){e.cbs.push(cb);return}
+  e=imgs[src]={cbs:[cb]};
   var im=new Image();
-  if(!/^data:/.test(src))im.crossOrigin='anonymous';
-  im.onload=function(){
-    var c=null;
-    try{
-      var w=40,h=40,cv=document.createElement('canvas');cv.width=w;cv.height=h;
-      var x=cv.getContext('2d');x.drawImage(im,0,0,w,h);
-      var d=x.getImageData(0,0,w,h).data,r=0,g=0,b=0,n=0,t=2;
-      for(var yy=0;yy<h;yy++)for(var xx=0;xx<w;xx++){
-        if(xx<t||yy<t||xx>=w-t||yy>=h-t){var i=(yy*w+xx)*4;if(d[i+3]<20)continue;r+=d[i];g+=d[i+1];b+=d[i+2];n++}
-      }
-      if(n)c='rgb('+Math.round(r/n)+','+Math.round(g/n)+','+Math.round(b/n)+')';
-    }catch(e){c=null}
-    cache[src]=c;(pend[src]||[]).forEach(function(f){f(c)});delete pend[src];
-  };
-  im.onerror=function(){cache[src]=null;(pend[src]||[]).forEach(function(f){f(null)});delete pend[src]};
+  im.onload=function(){e.ok=true;e.im=im;e.cbs.forEach(function(f){f(im)});e.cbs=[]};
+  im.onerror=function(){e.bad=true};
   im.src=src;
+}
+function draw(pi,im,cv,W,H,pl,pt,pr,pb){
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  var x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.imageSmoothingEnabled=true;
+  var cw=W-pl-pr,ch=H-pt-pb,nw=im.naturalWidth,nh=im.naturalHeight;if(!nw||!nh||cw<=0||ch<=0)return;
+  var sc=Math.min(cw/nw,ch/nh),iw=nw*sc,ih=nh*sc,ix=pl+(cw-iw)/2,iy=pt+(ch-ih)/2;
+  x.clearRect(0,0,W,H);
+  x.drawImage(im,ix,iy,iw,ih);
+  /* étire les pixels du bord gauche/droite/haut/bas pour remplir les vides */
+  if(ix>0.5){x.drawImage(im,0,0,1,nh,0,iy,ix+0.5,ih);x.drawImage(im,nw-1,0,1,nh,ix+iw-0.5,iy,W-(ix+iw)+0.5,ih)}
+  x.drawImage(im,ix>0.5?0:0,0,nw,nh,ix,iy,iw,ih);
+  var d=1/dpr;
+  if(iy>0.5){x.drawImage(cv,0,Math.round(iy*dpr),cv.width,1,0,0,W,iy+0.5);x.drawImage(cv,0,Math.round((iy+ih)*dpr)-1,cv.width,1,0,iy+ih-0.5,W,H-(iy+ih)+0.5)}
 }
 function run(){
   document.querySelectorAll('#packs .pk .pi').forEach(function(pi){
     var im=pi.querySelector('img');if(!im)return;
     var s=im.getAttribute('src');if(!s)return;
-    edge(s,function(c){
-      if(!c)return;
-      if(pi.style.getPropertyValue('background')!==c||pi.style.getPropertyPriority('background')!=='important')pi.style.setProperty('background',c,'important');
-      if(im.style.getPropertyValue('background')!==c)im.style.setProperty('background',c,'important');
-    });
+    var W=pi.clientWidth,H=pi.clientHeight;if(W<4||H<4)return;
+    var cs=getComputedStyle(im);
+    if(cs.objectFit==='cover'||cs.objectFit==='fill')return;
+    var pl=parseFloat(cs.paddingLeft)||0,pt=parseFloat(cs.paddingTop)||0,pr=parseFloat(cs.paddingRight)||0,pb=parseFloat(cs.paddingBottom)||0;
+    var key=[s.length,s.slice(-60),W,H,pl,pt,pr,pb].join('|');
+    var cv=null;for(var i=0;i<pi.children.length;i++){if(pi.children[i].className==='mgCv'){cv=pi.children[i];break}}
+    if(!cv){cv=document.createElement('canvas');cv.className='mgCv';pi.insertBefore(cv,pi.firstChild)}
+    if(cv._k===key)return;
+    load(s,function(img){cv._k=key;try{draw(pi,img,cv,W,H,pl,pt,pr,pb)}catch(e){}});
   });
 }
 var t=0;function sched(){if(t)return;t=requestAnimationFrame(function(){t=0;run()})}
 function start(){
   run();
   new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
-  setInterval(run,500);
+  window.addEventListener('resize',sched);
+  setInterval(run,600);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
