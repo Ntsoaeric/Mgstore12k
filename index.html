@@ -1,24 +1,57 @@
 <!DOCTYPE html>
 <html lang="fr"><head>
 <script>
-/* MG STORE : fiabilise les images postimg dans l'APK (WebView) */
+/* MG STORE : fiabilise les images postimg (APK/WebView) */
 (function(){
- function isPI(u){return /^https?:\/\/i\.postimg\.cc\//.test(String(u))}
- try{var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
-  if(d&&d.set){Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){try{if(isPI(v))this.referrerPolicy='no-referrer'}catch(e){}d.set.call(this,v)}})}}catch(e){}
- try{var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){try{if(this.tagName==='IMG'&&String(n).toLowerCase()==='src'&&isPI(v))sa.call(this,'referrerpolicy','no-referrer')}catch(e){}return sa.call(this,n,v)}}catch(e){}
+ var ua=navigator.userAgent||'';
+ var APK=/MGStoreApp/i.test(ua)||!!window.AndroidBridge||/; wv\)/.test(ua)||/androidplatform/.test(location.hostname);
+ var RE=/^https?:\/\/i\.postimg\.cc\//;
+ function isPI(u){return RE.test(String(u))}
  var P=['https://wsrv.nl/?url=','https://images.weserv.nl/?url='];
+ function px(u,k){return P[k]+encodeURIComponent(u)}
+ window.MGP=function(u){return (APK&&isPI(u))?px(u,0):u};
+ var ga=Element.prototype.getAttribute,sa=Element.prototype.setAttribute;
+ var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+ if(!d||!d.set)return;
+ function apply(im){
+  var o=im.__mgo,L=APK?[0,1,'d']:['d',0,1],s=L[Math.min(im.__mgi||0,2)];
+  try{im.referrerPolicy='no-referrer'}catch(e){}
+  d.set.call(im,s==='d'?o:px(o,s));
+ }
+ function take(im,v){im.__mgo=String(v);im.__mgi=0;apply(im)}
+ try{Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){if(isPI(v))take(this,v);else{this.__mgo=null;d.set.call(this,v)}}})}catch(e){return}
+ Element.prototype.setAttribute=function(n,v){
+  try{if(this.tagName==='IMG'&&String(n).toLowerCase()==='src'){if(isPI(v)){take(this,v);return}this.__mgo=null}}catch(e){}
+  return sa.call(this,n,v);
+ };
+ Element.prototype.getAttribute=function(n){
+  try{if(this.__mgo&&this.tagName==='IMG'&&String(n).toLowerCase()==='src')return this.__mgo}catch(e){}
+  return ga.call(this,n);
+ };
  document.addEventListener('error',function(ev){
-  var im=ev.target;if(!im||im.tagName!=='IMG')return;
-  var o=im.getAttribute('data-mgo');
-  if(!o){o=im.getAttribute('src')||'';if(!isPI(o))return;im.setAttribute('data-mgo',o)}
-  var k=+(im.getAttribute('data-mgn')||0);if(k>=P.length)return;
-  im.setAttribute('data-mgn',String(k+1));im.referrerPolicy='no-referrer';
-  im.src=P[k]+encodeURIComponent(o);
+  var im=ev.target;if(!im||im.tagName!=='IMG'||!im.__mgo)return;
+  var i=(im.__mgi||0)+1;if(i>2)return;im.__mgi=i;apply(im);
  },true);
+ function adopt(im){
+  if(im.__mgo)return;var s=ga.call(im,'src');
+  if(s&&isPI(s)){im.__mgo=s;im.__mgi=0;if(APK)apply(im);else{try{im.referrerPolicy='no-referrer'}catch(e){}}}
+ }
+ function scan(n){
+  if(!n||n.nodeType!==1)return;
+  if(n.tagName==='IMG'){adopt(n);return}
+  if(n.querySelectorAll){var l=n.querySelectorAll('img');for(var i=0;i<l.length;i++)adopt(l[i])}
+ }
+ try{
+  new MutationObserver(function(ms){
+   for(var i=0;i<ms.length;i++){var m=ms[i];
+    if(m.type==='childList'){for(var j=0;j<m.addedNodes.length;j++)scan(m.addedNodes[j])}
+    else if(m.target&&m.target.tagName==='IMG')adopt(m.target);
+   }
+  }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+ }catch(e){}
+ if(APK){try{document.documentElement.style.setProperty('--mgLogo','url("'+px('https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg',0)+'")')}catch(e){}}
 })();
 </script>
-
 <script>
 /* Économie de données : rafraîchissements moins fréquents, en pause quand la page est cachée */
 (function(){var si=window.setInterval,S={loadImages:30000,loadCar:30000,loadTarifs:20000,loadSold:20000,loadPromo:20000,loadHistory:5000,fetchSuivi:5000},H={loadImages:1,loadCar:1,loadTarifs:1,loadSold:1},reg=[];
@@ -1142,7 +1175,7 @@ var DB='https://mg-store-882-default-rtdb.firebaseio.com';
 var sel='Free Fire',cat='TOP-UP',pk={n:'100 + 10',pr:4900},qty=1,payMeth='MVOLA',lastRef='',suiviTimer=null,histTimer=null,deferredPrompt=null,curList=[];
 var D={'MVOLA':{n:'038 95 971 78',nm:'NOMENJANAHARY Jules Romain',c:'0389597178',label:'MVOLA',img:'https://i.postimg.cc/P5gpy2gH/FB-IMG-17944664593454604.jpg'},'ORANGE':{n:'032 52 431 25',nm:'LYDIE AIMEE RAKOTONIRINA',c:'0325243125',label:'ORANGE MONEY',img:'https://i.postimg.cc/sD1MRkyD/FB-IMG-17944664844108804.jpg'}};
 var IMG={'Free Fire':'','PUBG Mobile':''};
-var IMAGES={logo:'https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg',ff:IMG['Free Fire'],pubg:IMG['PUBG Mobile'],yas:D.MVOLA.img,orange:D.ORANGE.img};
+var IMAGES={logo:MGP('https://i.postimg.cc/pTdFhgfL/FB-IMG-17941202917422900.jpg'),ff:IMG['Free Fire'],pubg:IMG['PUBG Mobile'],yas:D.MVOLA.img,orange:D.ORANGE.img};
 var IMAGES_BASE=Object.assign({},IMAGES);
 function ic(n,c){if(n=='gem'){if(window.NEWG&&typeof sel!='undefined'&&NEWG[sel]&&IMG[sel]){return '<img referrerpolicy=no-referrer src="'+IMG[sel]+'" style="width:28px;height:28px;object-fit:cover;border-radius:6px">'}if(typeof sel!='undefined'&&sel=='Free Fire'){return '<img referrerpolicy=no-referrer src="https://i.postimg.cc/QtGr8m0R/received-996028922978198.jpg" style="width:28px;height:28px;object-fit:contain;border-radius:6px">'}else{return '<img referrerpolicy=no-referrer src="https://i.postimg.cc/QdJgcFjF/received-1729562692022173.jpg" style="width:28px;height:28px;object-fit:contain;border-radius:6px">'}}return '<svg class="i"><use href="#'+n+'"/></svg>'}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
