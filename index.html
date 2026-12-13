@@ -1000,8 +1000,8 @@ body .box.gFrame::before,body .box.gFrame::after{display:none!important;content:
 <div class="ct"><svg class="i s"><use href="#phone"/></svg>Yas<b>038 95 971 78</b></div><div class="ct"><svg class="i s"><use href="#phone"/></svg>Orange Money<b>032 52 431 25</b></div></div>
 
 <div class="help"><h3>Besoin d'aide ?</h3><p>Contactez-nous directement pour obtenir de l'aide</p>
-<div class="row2"><a class="hb fbk" href="https://www.facebook.com/mgstore882" target="_blank" rel="noopener"><svg class="i f"><use href="#fb"/></svg>MG STORE</a><a class="hb wak" href="https://wa.me/261349749171" target="_blank" rel="noopener"><svg class="i"><use href="#chat"/></svg>034 97 49 171</a></div></div>
-<p class="foot">MG STORE - 034 97 49 171<br>© 2026 MG STORE</p></div>
+<div class="row2"><a class="hb fbk" href="https://www.facebook.com/mgstore882" target="_blank" rel="noopener" onclick="mgGo('fb');return false"><svg class="i f"><use href="#fb"/></svg>MG STORE</a><a class="hb wak" href="https://wa.me/261325243125" target="_blank" rel="noopener" onclick="mgGo('wa');return false"><svg class="i"><use href="#chat"/></svg>032 52 431 25</a></div></div>
+<p class="foot">MG STORE - 032 52 431 25<br>© 2026 MG STORE</p></div>
 
 <div id="pageGame" style="display:none">
 <div class="gameBar"><div class="ic" role="button" aria-label="Retour" onclick="back()"><svg class="i"><use href="#back"/></svg></div><b id="gameTitle">Free Fire</b></div>
@@ -1023,7 +1023,7 @@ body .box.gFrame::before,body .box.gFrame::after{display:none!important;content:
 <div class="faq" onclick="supFaq(2)"><b>Je n'ai pas reçu mes diamants ou UC<svg class="i s"><use href="#chev"/></svg></b></div>
 <div class="faq" onclick="supFaq(3)"><b>Où trouver ma référence ?<svg class="i s"><use href="#chev"/></svg></b></div>
 <div class="faq" onclick="supFaq(4)"><b>Comment payer ?<svg class="i s"><use href="#chev"/></svg></b></div>
-<div class="ord" style="margin-top:12px"><div class="kv">WhatsApp<b>034 97 49 171</b></div><div class="kv">Appel / Yas<b>038 95 971 78</b></div><div class="kv">Orange Money<b>032 52 431 25</b></div></div>
+<div class="ord" style="margin-top:12px"><div class="kv">WhatsApp<b>032 52 431 25</b></div><div class="kv">Appel / Yas<b>038 95 971 78</b></div><div class="kv">Orange Money<b>032 52 431 25</b></div></div>
 </div></div>
 
 <div class="mo" id="nfModal"><div class="sh">
@@ -1397,7 +1397,7 @@ var h='';list.reverse().forEach(function(x){h+=hcCard(x)});
 var op={};[].forEach.call(box.querySelectorAll('.histCard.open'),function(c){op[c.dataset.r]=1});
 box.innerHTML=dr+h;[].forEach.call(box.querySelectorAll('.histCard'),function(c){if(op[c.dataset.r])c.classList.add('open')});hcShots(box)}).catch(function(){box.innerHTML='<div class="empty">Erreur de connexion.</div>'})}
 /* Support & messages */
-function openWhatsApp(){location.href='https://wa.me/261349749171?text='+encodeURIComponent('Bonjour MG STORE, j\'ai besoin d\'aide !')}
+function openWhatsApp(){mgGo('wa','Bonjour MG STORE, j\'ai besoin d\'aide !')}
 function callSupport(){location.href='tel:0389597178'}
 function okMsg(el){el.style.display='block';el.innerHTML='<span class="bdg d">'+ic('check')+'Message envoyé</span>'}
 
@@ -2828,5 +2828,27 @@ if(o.done){P.fin=true;P.tg=100}else{P.tg=ps>=2?50:25}
 CUR={o:o,ps:ps};text(o,ps);show()}).catch(function(){lk=false})}
 setTimeout(poll,3000);setInterval(poll,4000);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')poll()});
+})();
+</script><script id="mgGoJs">
+(function(){
+var WA='261325243125',FB='mgstore882';
+function waUrl(t){return 'https://wa.me/'+WA+(t?'?text='+encodeURIComponent(t):'')}
+function fbUrl(){return 'https://www.facebook.com/'+FB}
+function tryList(list,fb){var done=false,i=0;function vis(){if(document.hidden)done=true}
+document.addEventListener('visibilitychange',vis);
+function next(){if(done){document.removeEventListener('visibilitychange',vis);return}
+if(i>=list.length){document.removeEventListener('visibilitychange',vis);location.href=fb;return}
+location.href=list[i++];setTimeout(next,1300)}
+next()}
+window.mgGo=function(kind,txt){
+var apk=false;try{apk=isApkWebView()}catch(e){}
+var url=kind==='wa'?waUrl(txt):fbUrl();
+if(apk){try{if(window.AndroidBridge&&AndroidBridge.openUrl){AndroidBridge.openUrl(url);return}}catch(e){}window.open(url,'_blank');return}
+if(/Android/i.test(navigator.userAgent)){
+if(kind==='wa'){var q='phone='+WA+(txt?'&text='+encodeURIComponent(txt):'');
+tryList(['intent://send/?'+q+'#Intent;scheme=whatsapp;package=com.whatsapp;end','intent://send/?'+q+'#Intent;scheme=whatsapp;package=com.whatsapp.w4b;end'],url)}
+else{tryList(['intent://www.facebook.com/'+FB+'#Intent;scheme=https;package=com.facebook.lite;end','intent://www.facebook.com/'+FB+'#Intent;scheme=https;package=com.facebook.katana;end'],url)}
+return}
+window.open(url,'_blank')};
 })();
 </script></body></html>
