@@ -275,7 +275,7 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
 try{var q=matchMedia('(prefers-color-scheme: light)');q.addEventListener?q.addEventListener('change',apply):q.addListener&&q.addListener(apply)}catch(e){}
 apply();document.addEventListener('DOMContentLoaded',apply);
 })();
-</script><style id="mgNoImgFrame">img.prev,img.prevContain,.slideCard img,.gameEdit img{border:0!important;outline:0!important;box-shadow:none!important}.slideCard,.gameEdit,.carouselSlide{border:0!important;box-shadow:none!important}#tab-images>.card{background:transparent!important;border:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}#tab-images img.prev,#tab-images img.prevContain,#tab-images .slideCard img,#tab-images .gameEdit img{display:none!important}img.prev[src=""],img.prevContain[src=""]{display:none!important}</style>
+</script><style id="mgNoImgFrame">img.prev,img.prevContain,.slideCard img,.gameEdit img{border:0!important;outline:0!important;box-shadow:none!important}.slideCard,.gameEdit,.carouselSlide{border:0!important;box-shadow:none!important}img.prev[src=""],img.prevContain[src=""]{display:none!important}</style>
 <script>(function(){var Q='img.prev,img.prevContain,.slideCard img,.gameEdit img';document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.matches&&t.matches(Q))t.style.display='none'},true);document.addEventListener('load',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.matches&&t.matches(Q))t.style.display=''},true)})();</script><style id="mgHdrClear">header{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important}</style></head><body>
 <div id=loginScreen>
 <div class=loginBox>
@@ -308,7 +308,7 @@ apply();document.addEventListener('DOMContentLoaded',apply);
 <div class="on" onclick="showTab('commandes',this)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Commandes</span></div>
 <div onclick="showTab('messages',this)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Messages</span></div>
 <div onclick="showTab('tarifs',this)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20M9 3l3 6 3-6M12 21L9 9M12 21l3-12"/></svg><span>Tarifs</span></div>
-<div onclick="showTab('images',this)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><span>Sary / Carousel</span></div>
+
 <div onclick="showTab('stats',this)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Stats</span></div>
 <div onclick="showTab('clients',this)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg><span>Clients</span></div>
 <div onclick="showTab('installs',this)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7m-3-3l3 3 3-3"/></svg><span>Installs</span></div>
@@ -335,29 +335,6 @@ apply();document.addEventListener('DOMContentLoaded',apply);
 <label>Nouveau Pack (Prix Ar)</label><input id=newPackPrice placeholder="Ex: 250000" type=number>
 <div class=gb style="margin-top:8px" onclick="addPack()">Ajouter ce Pack</div>
 <div class=bb style="margin-top:8px" onclick="saveTarifs()">Sauvegarder TOUS les Tarifs</div>
-</div>
-</div>
-<div id=tab-images style="display:none">
-<div class=card style="display:none"><h3>Carousel / Bannière - Aperçu HOTRIN'NY CLIENT!</h3><p>Carousel ambony @ Accueil - 88% + sisiny - Miova isaky ny 3 sec!</p>
-<div class=carouselWrap><div class=carouselTrack id=previewTrack></div></div>
-<div class=carouselDots id=previewDots></div>
-</div>
-<div class=card style="display:none"><h3>Ovay ny Carousel - Ajout / Supprimer</h3><p>Isaky ny slide: Sary + Titre + Sous-titre + Jeu</p>
-<div id=carouselEditor style="margin-top:10px"></div>
-<div class=gb onclick="addSlide()">Ajouter une Slide / Sary Vaovao</div>
-<div class=bb style="margin-top:8px" onclick="saveCarousel()">Sauvegarder Carousel → Client miova hoazy!</div>
-</div>
-<div class=card style="margin-top:12px"><h3>Bannières des jeux</h3>
-<label>Grande bannière page Free Fire (sary lehibe eo ambonin'ny pack)</label><input id=img_banff placeholder="https://..." oninput="document.getElementById('p_banff').src=this.value"><img id=p_banff class=prev src="">
-<label>Grande bannière page PUBG Mobile</label><input id=img_banpubg placeholder="https://..." oninput="document.getElementById('p_banpubg').src=this.value"><img id=p_banpubg class=prev src="">
-<label>Grande bannière page Arena Breakout</label><input id=img_banab placeholder="https://..." oninput="document.getElementById('p_banab').src=this.value"><img id=p_banab class=prev src="">
-<label>Grande bannière page Blood Strike</label><input id=img_banbs placeholder="https://..." oninput="document.getElementById('p_banbs').src=this.value"><img id=p_banbs class=prev src="">
-<label>Grande bannière page Mobile Legends</label><input id=img_banml placeholder="https://..." oninput="document.getElementById('p_banml').src=this.value"><img id=p_banml class=prev src="">
-<label>Grande bannière page Honor of Kings</label><input id=img_banhok placeholder="https://..." oninput="document.getElementById('p_banhok').src=this.value"><img id=p_banhok class=prev src="">
-<label>Grande bannière page Delta Force</label><input id=img_bandf placeholder="https://..." oninput="document.getElementById('p_bandf').src=this.value"><img id=p_bandf class=prev src="">
-<label>Grande bannière page Farlight 84</label><input id=img_banfl placeholder="https://..." oninput="document.getElementById('p_banfl').src=this.value"><img id=p_banfl class=prev src="">
-<label>Grande bannière page Honkai: Star Rail</label><input id=img_banhsr placeholder="https://..." oninput="document.getElementById('p_banhsr').src=this.value"><img id=p_banhsr class=prev src="">
-<div class=bb style="margin-top:10px" onclick="saveImages()">Sauvegarder Bannières</div>
 </div>
 </div>
 <div id=tab-wallet style="display:none">
@@ -389,7 +366,7 @@ apply();document.addEventListener('DOMContentLoaded',apply);
 </div>
 </div>
 <div id=toast></div>
-<div id=bottomBar style="display:none;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#1E293B;border-top:1px solid #334155;padding:10px;justify-content:space-around;font-size:11px;z-index:90"><div onclick="showTab('commandes',document.querySelectorAll('.tabs div')[0])" style="cursor:pointer;text-align:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Commandes</span></div><div onclick="showTab('messages',document.querySelectorAll('.tabs div')[1])" style="cursor:pointer;text-align:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Messages</span></div><div onclick="showTab('tarifs',document.querySelectorAll('.tabs div')[2])" style="cursor:pointer;text-align:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20M9 3l3 6 3-6M12 21L9 9M12 21l3-12"/></svg><span>Tarifs</span></div><div onclick="showTab('images',document.querySelectorAll('.tabs div')[3])" style="cursor:pointer;text-align:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><span>Carousel</span></div><div onclick="showTab('stats',document.querySelectorAll('.tabs div')[4])" style="cursor:pointer;text-align:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Stats</span></div></div>
+<div id=bottomBar style="display:none;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#1E293B;border-top:1px solid #334155;padding:10px;justify-content:space-around;font-size:11px;z-index:90"><div onclick="showTab('commandes',document.querySelectorAll('.tabs div')[0])" style="cursor:pointer;text-align:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Commandes</span></div><div onclick="showTab('messages',document.querySelectorAll('.tabs div')[1])" style="cursor:pointer;text-align:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Messages</span></div><div onclick="showTab('tarifs',document.querySelectorAll('.tabs div')[2])" style="cursor:pointer;text-align:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20M9 3l3 6 3-6M12 21L9 9M12 21l3-12"/></svg><span>Tarifs</span></div><div onclick="showTab('stats',document.querySelectorAll('.tabs div')[3])" style="cursor:pointer;text-align:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Stats</span></div></div>
 <script>
 var ADMIN_UID='IRPaGdlCDjdzvH0NLr3X9WWXt232';
 var FB_KEY='AIzaSyAYDg3sVbWa5fP7iKqcdnYTHe-yaRkya30';
@@ -484,7 +461,7 @@ var n=type=='done'?{title:'Commande terminée ',body:nom+' : votre commande a é
 n.ts=Date.now();fetch(DB+'/unotifs/'+encodeURIComponent(uid)+'.json',{method:'POST',body:JSON.stringify(n)}).catch(function(){})}catch(e){}}
 function toggleEye(){var i=document.getElementById('passInput');i.type=i.type==='password'?'text':'password';}
 function resetLogin(){try{sessionStorage.removeItem('mg_admin_ok');localStorage.removeItem('mg_admin_ok');localStorage.removeItem('mg_adm_rt');}catch(e){}location.reload();}
-function openAdmin(){document.getElementById('loginScreen').style.display='none';var _ac=document.getElementById('adminContent'),_bb=document.getElementById('bottomBar');_ac.style.display='block';_bb.style.display='flex';_ac.classList.add('enter');_bb.classList.add('enter');setTimeout(function(){_ac.classList.remove('enter');_bb.classList.remove('enter')},1400);askNotif();loadOrders();loadTarifsAdmin();loadImagesAdmin();loadCarouselAdmin();loadGameCardsAdmin();renderTarifChips();}
+function openAdmin(){document.getElementById('loginScreen').style.display='none';var _ac=document.getElementById('adminContent'),_bb=document.getElementById('bottomBar');_ac.style.display='block';_bb.style.display='flex';_ac.classList.add('enter');_bb.classList.add('enter');setTimeout(function(){_ac.classList.remove('enter');_bb.classList.remove('enter')},1400);askNotif();loadOrders();loadTarifsAdmin();renderTarifChips();}
 function checkPass(){var em=document.getElementById('emailInput').value.trim(),v=document.getElementById('passInput').value,er=document.getElementById('loginErr');if(!em||!v){er.style.display='block';return}authLogin(em,v).then(function(){er.style.display='none';document.getElementById('passInput').value='';openAdmin();}).catch(function(){er.style.display='block';document.getElementById('passInput').value='';document.getElementById('passInput').focus();});}
 function logout(){try{sessionStorage.removeItem('mg_admin_ok');localStorage.removeItem('mg_admin_ok');localStorage.removeItem('mg_adm_rt');}catch(e){}AUTH={idt:'',rt:'',exp:0};location.reload();}
 try{try{localStorage.removeItem('mg_admin_ok');sessionStorage.removeItem('mg_admin_ok')}catch(e){}var rt='';try{rt=localStorage.getItem('mg_adm_rt')||''}catch(e){}if(rt){AUTH.rt=rt;authRefresh().then(function(){openAdmin()}).catch(function(){AUTH.rt='';try{localStorage.removeItem('mg_adm_rt')}catch(e){}})}}catch(e){}
@@ -523,7 +500,7 @@ function saveImgJeux(){
 }
 fetch(DB+'/carousel.json').then(function(r){return r.json()}).then(function(v){ if(v) ADMIN_CAR=v; renderAdminCar(); });
 function toast(m,e){var t=document.getElementById('toast');t.textContent=m;t.className=e?'err':'';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500)}
-function showTab(id,el){['commandes','messages','tarifs','images','stats','clients','installs','notifs','wallet'].forEach(x=>document.getElementById('tab-'+x).style.display=x==id?'block':'none');document.querySelectorAll('.tabs div').forEach(d=>d.classList.remove('on'));if(el)el.classList.add('on');if(id=='commandes')loadOrders();if(id=='messages')loadMsgs();if(id=='tarifs')renderTarifChips();if(id=='images'){loadImagesAdmin();loadCarouselAdmin();loadGameCardsAdmin();renderCarousel();}if(id=='installs')loadInstalls();if(id=='notifs')loadNotifs();if(id=='stats')loadStats();if(id=='clients')loadClients();if(id=='wallet')loadWallet()}
+function showTab(id,el){['commandes','messages','tarifs','stats','clients','installs','notifs','wallet'].forEach(x=>document.getElementById('tab-'+x).style.display=x==id?'block':'none');document.querySelectorAll('.tabs div').forEach(d=>d.classList.remove('on'));if(el)el.classList.add('on');if(id=='commandes')loadOrders();if(id=='messages')loadMsgs();if(id=='tarifs')renderTarifChips();if(id=='installs')loadInstalls();if(id=='notifs')loadNotifs();if(id=='stats')loadStats();if(id=='clients')loadClients();if(id=='wallet')loadWallet()}
 function norm(s){return (s||'').toString().toUpperCase().replace(/[^A-Z0-9]/g,'')}
 var ORDER_A={'Free Fire':['TOP-UP','LEVEL UP','ABONNEMENT','BOOYAH PASS','LARGAGE'],'PUBG Mobile':['STANDARD UC','PRIME','PASS','PACK']};
 function catKeys(j){var ks=Object.keys(DATA[j]||{}),o=ORDER_A[j]||NEWGAMES[j]||[];return ks.sort(function(x,y){var i=o.indexOf(x),k=o.indexOf(y);if(i<0)i=999;if(k<0)k=999;return i-k})}
@@ -897,7 +874,7 @@ setInterval(function(){if(sig!==JSON.stringify(DATA).length+games().join())rende
 })();
 </script>
 <script>
-(function(){var _st=window.showTab,O=['commandes','messages','tarifs','images','stats','clients','installs','notifs','wallet'];
+(function(){var _st=window.showTab,O=['commandes','messages','tarifs','stats','clients','installs','notifs','wallet'];
 function mark(i){document.querySelectorAll('#bottomBar div').forEach(function(d,k){d.classList.toggle('on',k==i)})}
 window.showTab=function(id,el){_st(id,el);mark(O.indexOf(id))};mark(0)})();
 </script>
@@ -1248,7 +1225,7 @@ window.setFil=function(v){filterOrd=v;try{loadOrders()}catch(e){}var b=document.
 </script>
 <script>
 /* Retour finday admin : depuis un onglet autre que Commandes -> retour à Commandes ; quitter seulement depuis Commandes */
-(function(){var depth=0,ign=0,T=['commandes','messages','tarifs','images','stats','clients','installs','notifs','wallet'];
+(function(){var depth=0,ign=0,T=['commandes','messages','tarifs','stats','clients','installs','notifs','wallet'];
 function cur(){for(var i=0;i<T.length;i++){var e=document.getElementById('tab-'+T[i]);if(e&&e.style.display==='block')return T[i]}return 'commandes'}
 function want(){return cur()==='commandes'?0:1}
 function sync(){try{var w=want();while(depth<w){history.pushState({mgA:1},'');depth++}if(depth>w){var k=depth-w;depth=w;ign++;history.go(-k)}}catch(e){}}
