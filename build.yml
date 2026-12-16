@@ -17,11 +17,17 @@ jobs:
             if [ -d _s/STORE ]; then mv _s/STORE STORE; else mv _s STORE; fi
           fi
           ls
-                 - name: Replace bell with IconNotification
+                       - name: Replace ALL icons with MG
         run: |
-          rm android/app/src/main/res/drawable/ic_notif.xml
-          cp IconNotification.png android/app/src/main/res/drawable/ic_notif.png
-          - name: Set site URL
+          find android/app/src/main/res -type f -name "ic_*" -delete || true
+          for d in android/app/src/main/res/drawable* android/app/src/main/res/mipmap-*; do
+            cp IconNotification.png "$d/ic_notif.png" || true
+            cp IconNotification.png "$d/ic_notification.png" || true
+            cp IconNotification.png "$d/ic_stat.png" || true
+            cp IconNotification.png "$d/ic_bell.png" || true
+          done
+          cp IconNotification.png android/app/src/main/res/drawable/ic_notif.png || true
+                  name: Set site URL
         run: echo "https://mgstoreweb.vercel.app" > SITE_URL.txt
 
       - name: Bump versionCode
