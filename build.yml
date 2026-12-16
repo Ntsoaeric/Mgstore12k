@@ -17,13 +17,11 @@ jobs:
             if [ -d _s/STORE ]; then mv _s/STORE STORE; else mv _s STORE; fi
           fi
           ls
-            - name: Fix notification small icon
+                 - name: Replace bell with IconNotification
         run: |
-          echo "--- LISTE ---"
-          find android -name "*.xml" | grep -i -E "notif|bell|ic_" | head -n 50
-          ls android/app/src/main/res/drawable*/ || true
-          ls android/app/src/main/res/mipmap-*/ || true
-       - name: Set site URL
+          rm android/app/src/main/res/drawable/ic_notif.xml
+          cp IconNotification.png android/app/src/main/res/drawable/ic_notif.png
+          - name: Set site URL
         run: echo "https://mgstoreweb.vercel.app" > SITE_URL.txt
 
       - name: Bump versionCode
