@@ -1,6 +1,6 @@
-/* MG STORE service worker v11 - sûr: pas de réponse redirigée, repli hors-ligne */
-var CACHE='mgstore-v11';
-var SHELL=['./icon-192.png','./icon-512.png','./icon-maskable-512.png','./admin-icon-192.png','./admin-icon-512.png'];
+/* MG STORE service worker v12 - sûr: pas de réponse redirigée, repli hors-ligne */
+var CACHE='mgstore-v12';
+var SHELL=['./icon-192.png','./badge-96.png','./icon-512.png','./icon-maskable-512.png','./admin-icon-192.png','./admin-icon-512.png'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return Promise.all(SHELL.map(function(u){return c.add(u).catch(function(){})}))}).then(function(){return self.skipWaiting()}));
 });
@@ -35,7 +35,7 @@ self.addEventListener('fetch',function(e){
 });
 self.addEventListener('push',function(e){
   var d={};try{d=e.data?e.data.json():{}}catch(x){try{d={body:e.data.text()}}catch(y){}}
-  e.waitUntil(self.registration.showNotification(d.title||'MG STORE',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',data:{url:d.url||'./'}}));
+  e.waitUntil(self.registration.showNotification(d.title||'MG STORE',{body:d.body||'',icon:'icon-192.png',badge:'badge-96.png',data:{url:d.url||'./'}}));
 });
 self.addEventListener('notificationclick',function(e){
   e.notification.close();
