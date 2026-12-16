@@ -1296,7 +1296,7 @@ function packTitle(n){var m=packNums(n);if(!m){var lv=(sel=='Free Fire'&&String(
 var VW='l';try{VW=localStorage.getItem('mg_view')||'l'}catch(e){}
 function applyView(){var p=$('packs');if(p)p.className='g'+(VW=='l'?' L':'');var a=$('vwG'),b=$('vwL');if(a)a.className=VW=='g'?'on':'';if(b)b.className=VW=='l'?'on':''}
 function setView(v){VW=v;try{localStorage.setItem('mg_view',v)}catch(e){}applyView()}
-function renderPacks(){applyView();var box=$('packs');if(!DATA[sel]||!DATA[sel][cat]){box.innerHTML='<div class="empty" style="grid-column:1/-1">'+ic('box','l')+'<br>Aucun pack disponible.</div>';return}curList=DATA[sel][cat];if(curList.length&&curList.every(function(p){return packNums(p[0])})){curList=curList.slice().sort(function(x,y){return (x[1]-y[1])})}var h='';curList.forEach(function(a,i){var so=!!SOLD[soK(a[0])];h+='<div class="pk'+(so?' so':'')+'">'+(so?'<span class="pct" style="background:#64748b">ÉPUISÉ</span>':(a[2]?'<span class="pct">-'+(a[4]||Math.round((1-a[1]/a[2])*100))+'%</span>':''))+'<div class="pi">'+ic('gem','')+pkDur(a[0])+'</div>'+packTitle(a[0])+'<div class="pr">'+a[1].toLocaleString()+' Ar'+(a[2]?'<s class="old">'+a[2].toLocaleString()+' Ar</s>':'')+'</div>'+(a[3]?'<div class="cd" data-end="'+a[3]+'">'+fmtCd(a[3])+'</div>':'')+''+(so?'<div class="btn dis">Épuisé</div>':'<div class="btn" onclick="addIdx('+i+',this)">Ajouter</div>')+'</div>'});box.innerHTML=h}
+function renderPacks(){applyView();var box=$('packs');if(!DATA[sel]||!DATA[sel][cat]){box.innerHTML='<div class="empty" style="grid-column:1/-1">'+ic('box','l')+'<br>Aucun pack disponible.</div>';return}curList=DATA[sel][cat];if(curList.length&&curList.every(function(p){return packNums(p[0])})){curList=curList.slice().sort(function(x,y){return (x[1]-y[1])})}var h='';curList.forEach(function(a,i){var so=!!SOLD[soK(a[0])];h+='<div class="pk'+(so?' so':'')+'">'+(so?'':(a[2]?'<span class="pct">-'+(a[4]||Math.round((1-a[1]/a[2])*100))+'%</span>':''))+'<div class="pi">'+ic('gem','')+pkDur(a[0])+'</div>'+packTitle(a[0])+'<div class="pr">'+a[1].toLocaleString()+' Ar'+(a[2]?'<s class="old">'+a[2].toLocaleString()+' Ar</s>':'')+'</div>'+(a[3]?'<div class="cd" data-end="'+a[3]+'">'+fmtCd(a[3])+'</div>':'')+''+(so?'<div class="btn dis">Épuisé</div>':'<div class="btn" onclick="addIdx('+i+',this)">Ajouter</div>')+'</div>'});box.innerHTML=h}
 function addIdx(i,el){var a=curList[i];if(SOLD[soK(a[0])]){toast('Pack épuisé','err');return}var c=el&&el.closest?el.closest('.pk'):null,im=c&&c.querySelector('img');pkImg=im?im.src:'';add(a[0],a[1])}
 function add(n,pr){if(authNeed())return;n=String(n).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/gu,'').replace(/\s{2,}/g,' ').trim();var go=function(){var x=null;CART.forEach(function(y){if(y.g===sel&&y.c===cat&&y.n===n&&y.pr===pr)x=y});if(x){x.q++;toast('Quantité : x'+x.q,'ok')}else CART.push({g:sel,c:cat,n:n,pr:pr,q:1,img:pkImg||''});pkImg='';cartSave();refreshOrder();cbar()};
 if(CART.length&&CART[0].g!==sel){mgConfirm('!','Autre jeu','Le panier est pour un seul jeu. Vider le panier et commencer avec '+sel+' ?','Oui','Non',function(){CART=[];go()});return}go()}
@@ -2030,7 +2030,7 @@ function mgSpeak(){try{if(!('speechSynthesis' in window))return;speechSynthesis.
 function mgPhone(t,b){
  try{
   if(!('Notification' in window)||Notification.permission!=='granted')return Promise.resolve(false);
-  var o={body:b||'',icon:'icon-192.png',badge:(window.MG_BADGE||'icon-192.png'),tag:'mg-cli',renotify:true,silent:false,vibrate:[250,100,250]};
+  var o={body:b||'',icon:(window.MG_LOGO||(typeof IMAGES!=='undefined'&&IMAGES.logo)||'icon-192.png'),badge:(window.MG_BADGE||'icon-192.png'),tag:'mg-cli',renotify:true,silent:false,vibrate:[250,100,250]};
   if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){
    return navigator.serviceWorker.getRegistration().then(function(r){
     if(r&&r.showNotification)return r.showNotification(t,o).then(function(){return true});
@@ -2161,7 +2161,7 @@ var last=null;
 function pushN(on){
  var title=on?'Boutique en ligne':'Boutique hors ligne',body=on?'MG STORE est ouverte : passez votre commande, livraison en 5 à 10 minutes.':'MG STORE est fermée pour le moment : vos commandes seront livrées à la réouverture.';
  try{if(typeof toast==='function')toast((on?'':'')+title,on?'ok':'err')}catch(e){}
- try{if('Notification' in window&&Notification.permission==='granted'){var o={body:body,icon:'icon-192.png',badge:(window.MG_BADGE||'icon-192.png'),tag:'mg-shop',renotify:true};
+ try{if('Notification' in window&&Notification.permission==='granted'){var o={body:body,icon:(window.MG_LOGO||(typeof IMAGES!=='undefined'&&IMAGES.logo)||'icon-192.png'),badge:(window.MG_BADGE||'icon-192.png'),tag:'mg-shop',renotify:true};
   if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification(title,o)}).catch(function(){new Notification(title,o)});else new Notification(title,o)}}catch(e){}
 }
 function chk(){var e=document.getElementById('admSt');if(!e)return;var on=e.classList.contains('on');if(last===null){last=on;return}if(on!==last){last=on;pushN(on)}}
