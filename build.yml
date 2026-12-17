@@ -26,6 +26,8 @@ jobs:
           </vector>
           EOF
                     cp android/app/src/main/res/drawable/ic_notif.xml android/app/src/main/res/drawable/ic_notification.xml
+                   ls -l android/app/src/main/res/drawable/ic* || true
+          cat android/app/src/main/res/drawable/ic_notif.xml || true
           name: Set site URL
         run: echo "https://mgstoreweb.vercel.app" > SITE_URL.txt
 
