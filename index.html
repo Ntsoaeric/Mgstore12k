@@ -3053,7 +3053,30 @@ body.supOn nav.bar{z-index:103!important}
 html body #supportModal #botModal .sh{height:100%!important;max-height:100%!important;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important}
 #supportModal #botModal .bhL,#supportModal #botModal .bhMsg{display:none!important}
 #supportModal #botModal .botHd{justify-content:flex-end;border:0!important;background:none!important}
-#supportModal.achat #supThread,#supportModal.achat .supBar{display:none!important}
+#supportModal.achat .supBar{display:none!important}
+</style>
+<style>
+#supportModal{background:#03060f!important;--card:#0f172a;--border:#1c2742;--box:#0f172a;--text:#f1f5f9;--sub:#8fa0bd}
+#supportModal .supApp{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:8px 10px;color:var(--text)}
+.supApp>img{width:42px;height:42px;border-radius:50%}.supApp .tx{flex:1}.supApp b{display:block;font-size:17px}.supApp em{font-style:normal;color:#5ec8ff}
+.supApp small{color:#ff4d67;font-weight:700}.supApp.on small{color:#34d399}
+.supApp .act{width:44px;height:44px;border:1px solid var(--border);border-radius:14px;display:flex;align-items:center;justify-content:center}.supApp .act img{width:32px;height:32px;border-radius:50%}
+#supportModal .supBack{margin:12px 0 4px;text-transform:uppercase}
+#supportModal .sb.me{background:linear-gradient(100deg,#1d8cf0,#7b4ff0)!important}
+#supportModal .supBar{background:#0f172a!important}
+#supportModal .supBar .cmp textarea{background:transparent!important;border:0!important}
+#supportModal .supBar .snd{background:linear-gradient(135deg,#1e4f9a,#3b2f8f)!important;width:48px;height:48px}
+#supportModal .supCh.wa{color:#34d399}
+body.supOn nav.bar{background:#0f172a!important;border-color:#1c2742!important}
+body.supOn nav.bar>div.on{background:linear-gradient(180deg,#3b82f6,#2563eb)!important}
+html body #supportModal #botModal .sh{display:flex!important;flex-direction:column}
+html body #supportModal #botModal .sh::before,html body #supportModal #botModal .sh::after{display:none!important}
+#supportModal #botModal .botHd{display:none!important}
+#supportModal .chatWr{flex:1;min-height:0;overflow-y:auto}
+#supportModal .chatWr #botLog{overflow:visible!important;flex:none!important;background:none!important}
+#supportModal .chatWr .thr{flex:none!important;overflow:visible!important}
+#supportModal #botModal #botOpts,#supportModal #botModal #botIn{flex:none;max-height:45vh;overflow-y:auto;background:#0f172a;border:1px solid var(--border);border-radius:22px;padding:10px!important;margin:6px 0 0}
+#supportModal #botModal #botOpts:empty{display:none!important}
 </style>
 <script>
 function supImg(id){try{return sessionStorage.getItem(id)||localStorage.getItem(id)||''}catch(e){return''}}
@@ -3061,11 +3084,19 @@ function supImg(id){try{return sessionStorage.getItem(id)||localStorage.getItem(
 var m=$('supportModal'),sh=m.querySelector('.sh'),bar=sh.querySelector('.supBar'),bot=$('botModal');
 var logo=window.MG_LOGO||(typeof IMAGES!=='undefined'&&IMAGES.logo)||'icon-192.png';
 m.style.setProperty('--av','url("'+logo+'")');
-sh.insertAdjacentHTML('afterbegin','<div class="supBack" role="button">← Retour</div><div class="supTop"><span class="av"><img alt=""><i></i></span><span class="tx"><b>MG STORE</b><small></small></span><span class="act" role="button" aria-label="WhatsApp" onclick="openWhatsApp()"><svg class="i"><use href="#chat"/></svg></span><span class="act" role="button" aria-label="Appeler" onclick="callSupport()"><svg class="i"><use href="#phone"/></svg></span></div>');
+sh.insertAdjacentHTML('afterbegin','<div class="supBack" role="button">← Retour</div><div class="supTop"><span class="av"><img alt=""><i></i></span><span class="tx"><b>MG STORE</b><small></small></span></div>');
 var top=sh.querySelector('.supTop');top.querySelector('img').src=logo;
 if(bot)sh.insertBefore(bot,bar);
+var th=$('supThread'),lg=$('botLog'),wr=document.createElement('div');wr.className='chatWr';lg.parentNode.insertBefore(wr,lg);wr.appendChild(lg);
+function down(){if(m.classList.contains('achat'))wr.scrollTop=wr.scrollHeight}
+new MutationObserver(down).observe(wr,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});
+function place(){if(m.classList.contains('achat')){if(th.parentNode!==wr){wr.insertBefore(th,lg);setTimeout(down,200)}}else if(th.parentNode===wr)sh.insertBefore(th,bot)}
+/* en-tête comme la maquette */
+sh.insertAdjacentHTML('afterbegin','<div class="supApp"><img alt=""><span class="tx"><b>MG <em>STORE</em></b><small></small></span><span class="act" role="button" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg></span><span class="act"><img alt=""></span></div>');
+var app=sh.querySelector('.supApp');[].forEach.call(app.querySelectorAll('img'),function(i){i.src=logo});
+app.querySelector('.act').onclick=function(){var n=$('nvN');if(n)n.click()};
 sh.querySelector('.supBack').onclick=function(){closeModal(m.classList.contains('achat')?'botModal':'supportModal')};
-function paint(){var on=typeof ADM==='undefined'||ADM;top.classList.toggle('on',on);top.querySelector('small').textContent=on?'En ligne · réponse en moins de 10 min':'Hors ligne · nous répondons à la réouverture';document.body.classList.toggle('supOn',m.classList.contains('open'))}
+function paint(){place();var st=typeof ADM==='undefined'||ADM;app.classList.toggle('on',st);app.querySelector('small').textContent=st?'En ligne':'Hors ligne';var on=typeof ADM==='undefined'||ADM;top.classList.toggle('on',on);top.querySelector('small').textContent=on?'En ligne · réponse en moins de 10 min':'Hors ligne · nous répondons à la réouverture';document.body.classList.toggle('supOn',m.classList.contains('open'))}
 var om=openModal,cm=closeModal;
 function leave(){if(m.classList.contains('achat')){m.classList.remove('achat');cm('botModal')}}
 openModal=function(i){if(i==='botModal'){if(!m.classList.contains('open'))om('supportModal');om(i);m.classList.add('achat')}else{if(i==='supportModal')leave();om(i)}paint()};
@@ -3073,6 +3104,19 @@ closeModal=function(i){if(i==='botModal')m.classList.remove('achat');if(i==='sup
 window.supAcc=function(){openBot();setTimeout(function(){[].forEach.call(document.querySelectorAll('#botOpts button'),function(b){if(b.textContent==='Achat par compte')b.click()})},120)};
 document.addEventListener('click',function(e){var d=e.target.closest&&e.target.closest('nav.bar>div');if(d&&d.id!=='nvA'&&m.classList.contains('open'))closeModal('supportModal')},true);
 setInterval(paint,500);paint();
+
+/* puces WhatsApp et Appeler */
+var chips=$('supChips');function extra(){if(chips.querySelector('.wa'))return;chips.insertAdjacentHTML('beforeend','<div class="supCh wa" onclick="openWhatsApp()">WhatsApp</div><div class="supCh" onclick="callSupport()">Appeler</div>')}
+new MutationObserver(extra).observe(chips,{childList:true});extra();
+
+/* achats par compte dans l'Historique */
+var hl=$('histList');hl.insertAdjacentHTML('afterend','<div id="histAcc"></div>');var ha=$('histAcc'),hsig='';
+function hist(){if(!$('histModal').classList.contains('open'))return;var refs=[],tel='';try{refs=JSON.parse(localStorage.getItem('mg_my_refs')||'[]');tel=localStorage.getItem('mg_last_tel')||''}catch(e){}
+fetch(DB+'/commandes.json').then(function(r){return r.json()}).then(function(v){var l=Object.keys(v||{}).map(function(k){return v[k]}).filter(function(o){return o&&o.achat&&(refs.some(function(r){return norm(r)==norm(o.r)})||(tel&&norm(o.tel)==norm(tel)))}).sort(function(a,b){return(b.ts||0)-(a.ts||0)});
+var h=l.length?'<h3 style="color:var(--text);margin:14px 0 8px">Achats par compte</h3>'+l.map(function(o){return '<div class="histCard '+(o.annule?'cancelled':o.done?'done':'')+'"><div class="hh2">'+esc(o.jeu)+' — '+esc(o.pack)+'</div><div class="hrow">'+badge(o)+'<span class="hdt">'+fmtOd(o.ts)+'</span></div><div class="hamt">'+Number(o.pr).toLocaleString()+' Ar</div></div>'}).join(''):'';
+if(h!==hsig){hsig=h;ha.innerHTML=h}}).catch(function(){})}
+var sh0=showHist;showHist=function(){sh0();hist()};
+new MutationObserver(hist).observe($('histModal'),{attributes:true,attributeFilter:['class']});setInterval(hist,5000);
 
 /* envoi d'image */
 var cmp=bar.querySelector('.cmp');
