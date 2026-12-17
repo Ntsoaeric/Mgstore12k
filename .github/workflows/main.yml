@@ -48,6 +48,15 @@ jobs:
         working-directory: android
         run: gradle assembleClientRelease assembleAdminRelease --no-daemon
 
+      - name: Sign APKs with fixed keystore
+        run: |
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/*/ 2>/dev/null | sort -V | tail -1)
+          if [ -z "$BUILD_TOOLS" ]; then BUILD_TOOLS=$(find $HOME -name apksigner -type f 2>/dev/null | head -1 | xargs dirname); fi
+          echo "Using $BUILD_TOOLS"
+          for APK in android/app/build/outputs/apk/client/release/*.apk android/app/build/outputs/apk/admin/release/*.apk; do
+            "$BUILD_TOOLS/apksigner" sign --ks mgstore.jks --ks-key-alias mgstore --ks-pass pass:${{ secrets.KEYSTORE_PASSWORD }} --key-pass pass:${{ secrets.KEYSTORE_PASSWORD }} --out "${APK%.apk}-signed.apk" "$APK"
+            mv "${APK%.apk}-signed.apk" "$APK"
+          done
       - name: Rename APKs
         run: |
           cp android/app/build/outputs/apk/client/release/*.apk MGSTORE.apk
