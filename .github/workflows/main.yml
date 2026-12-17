@@ -62,12 +62,16 @@ jobs:
           cp android/app/build/outputs/apk/client/release/*.apk MGSTORE.apk
           cp android/app/build/outputs/apk/admin/release/*.apk MGADMIN.apk
 
-      - name: Publish MGSTORE.apk to the site (Vercel redeploys automatically)
+      - name: Publish MGSTORE.apk + version.json to the site (Vercel redeploys automatically)
         run: |
+          VC=$(grep -oP 'versionCode \K[0-9]+' android/app/build.gradle | head -1)
+          [ -n "$VC" ] || { echo "versionCode introuvable"; exit 1; }
+          echo "{\"versionCode\": $VC}" > version.json
+          cat version.json
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add -f MGSTORE.apk
-          git commit -m "Update MGSTORE.apk (build ${{ github.run_number }})" || echo "nothing to commit"
+          git add -f MGSTORE.apk version.json
+          git commit -m "Update MGSTORE.apk + version.json (build ${{ github.run_number }}, versionCode $VC)" || echo "nothing to commit"
           git pull --rebase origin main || true
           git push origin HEAD:main
 
