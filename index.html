@@ -1678,7 +1678,7 @@ if(!u&&!refs.length){SUPORD=[];cb();return}
 fetch(DB+'/commandes.json').then(function(r){return r.json()}).then(function(v){SUPORD=[];if(v)Object.keys(v).forEach(function(k){var o=v[k];if(o&&o.done&&!o.annule&&!o.achat&&((u&&o.uid==u.id)||refs.some(function(r){return norm(r)==norm(o.r)})))SUPORD.push({ts:o.doneAt||o.ts||0,o:o})});cb()}).catch(function(){cb()})}
 function supRender(list){var box=$('supThread'),ev=[];
 list.forEach(function(m,i){if(m.auto)return;var t=String(m.message||'').replace(/^\[SUPPORT\]\s*/,'');
-if(t)ev.push({ts:m.ts,h:'<div class="sb me"><span>'+esc(t)+'</span><span class="st">'+esc(supHM(m.ts))+'</span></div>'});
+if(t)ev.push({ts:m.ts,h:'<div class="sb me">'+(m.img&&supImg(m.img)?'<img class="sim" alt="Sary" src="'+supImg(m.img)+'">':'<span>'+esc(t)+'</span>')+'<span class="st">'+esc(supHM(m.ts))+'</span></div>'});
 var au=supAM()[m.ts];if(au)ev.push({ts:m.ts+1,h:'<div class="sb ad"><b>MG STORE</b><span>'+esc(au.r)+'</span><span class="st">'+esc(supHM(au.t))+'</span></div>'});
 if(m.reply)ev.push({ts:m.replyAt||m.ts+2,h:'<div class="sb ad"><b>MG STORE</b><span>'+esc(m.reply)+'</span><span class="st">'+esc(supHM(m.replyAt))+'</span></div>'})});
 SUPORD.forEach(function(x){var o=x.o,ref=String(o.r||'').slice(-6);ev.push({ts:x.ts,h:'<div class="sb ok"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Commande effectuée · #'+esc(ref)+'</b><span>Votre recharge '+esc(String(o.jeu||'').toUpperCase())+' ('+esc(String(o.pack||'').split(/\s*,\s*/)[0])+') a été livrée. Merci de votre confiance !</span><span class="st">'+esc(supHM(x.ts))+'</span></div>'})});
@@ -1913,7 +1913,7 @@ if(o.done||o.annule){finishMsg(o);return}
 if(o.cadre){say("Efa voaray ny identifiants-nao. Hojerena ny equipe ny compte-nao, ary hiseho eto ny hafatra rehefa vita ny commande.");watchDone();return}
 say("Miverina ny commande-nao ("+o.jeu+" - "+o.pack+"). Miandry ny fanamarinan'ny admin...");waitOk()}).catch(stepGame)};
 (function(){var k="";try{k=localStorage.getItem("mg_bot_key")||""}catch(e){}if(!k)return;fetch(DB+"/commandes/"+k+".json").then(function(r){return r.json()}).then(function(o){if(o&&o.cadre&&!log.children.length){S={jeu:o.jeu,cat:o.cat,pack:String(o.pack).replace(/ x\d+$/,""),pr:o.pr,qty:o.qty||1,tel:o.tel,ref:o.r,key:k};watchDone()}}).catch(function(){})})();
-var bar=document.querySelector('.bar');if(bar)bar.insertAdjacentHTML('beforeend','<div id="nvA" onclick="openModal(\'supportModal\')"><svg class="i"><use href="#headset"/></svg>Assistant<i class="nb" id="supBadge"></i></div>');
+var bar=document.querySelector('.bar');if(bar)bar.insertAdjacentHTML('beforeend','<div id="nvA" onclick="openModal(\'supportModal\')"><svg class="i"><use href="#chat"/></svg>Messages<i class="nb" id="supBadge"></i></div>');
 })();
 </script>
 <script>
@@ -3025,6 +3025,69 @@ html,body{overflow-x:clip!important}
  function reapply(){var box=document.getElementById('packs');if(!box||!selKey)return;var k=selKey.split('|'),cur=curKey(0).split('|');if(k[0]!==cur[0]||k[1]!==cur[1]){selKey='';return}var el=box.children[+k[2]];if(el&&!el.classList.contains('so'))el.classList.add('sel')}
  var _rp=window.renderPacks;
  if(typeof _rp==='function'){window.renderPacks=function(){var r=_rp.apply(this,arguments);try{reapply();catTop()}catch(e){}return r}}
+})();
+</script>
+<style>
+body.supOn nav.bar{z-index:103!important}
+#supportModal{padding:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--bg,#07070a)!important}
+#supportModal .sh.supS{height:100%!important;max-height:100%!important;border:0!important;border-radius:0!important;background:transparent!important;padding:10px 14px calc(92px + env(safe-area-inset-bottom,0px))!important;box-sizing:border-box}
+#supportModal .supTop{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:12px;margin-top:10px}
+.supTop .av{position:relative;width:46px;height:46px;flex:none}.supTop .av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.supTop .av i{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#ef4444;border:2px solid var(--card)}
+.supTop.on .av i{background:#10b981}
+.supTop .tx{flex:1;min-width:0}.supTop b{display:block;color:var(--text);font-size:16px}.supTop small{color:var(--sub);font-size:12px}
+.supTop .act{width:36px;height:36px;border-radius:12px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text)}
+.supTop .act svg{width:17px;height:17px}
+.supBack{align-self:flex-start;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:16px;padding:11px 18px;font-weight:800;font-size:13px}
+#supportModal .sht,#supportModal #supSub,#supportModal .supCt{display:none!important}
+#supportModal .sb.ad:not(.ok){align-self:flex-start;max-width:80%;margin-left:36px;position:relative;border-bottom-left-radius:5px}
+#supportModal .sb.ad:not(.ok) b{display:none}
+#supportModal .sb.ad:not(.ok)::before{content:"";position:absolute;left:-36px;bottom:0;width:28px;height:28px;border-radius:50%;background:var(--av) center/cover}
+#supportModal .sb .sim{display:block;max-width:200px;max-height:240px;border-radius:10px}
+#supportModal .supBar{margin:0!important;border:1px solid var(--border)!important;border-radius:22px;padding:10px!important}
+#supportModal .supBar .cmp{align-items:center}
+#supportModal .supPic{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--sub)}
+#supportModal .supPic.busy{opacity:.35}
+#supportModal #botModal{position:static!important;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important}
+#supportModal.achat #botModal.open{display:flex!important;flex:1;min-height:0}
+html body #supportModal #botModal .sh{height:100%!important;max-height:100%!important;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important}
+#supportModal #botModal .bhL,#supportModal #botModal .bhMsg{display:none!important}
+#supportModal #botModal .botHd{justify-content:flex-end;border:0!important;background:none!important}
+#supportModal.achat #supThread,#supportModal.achat .supBar{display:none!important}
+</style>
+<script>
+function supImg(id){try{return sessionStorage.getItem(id)||localStorage.getItem(id)||''}catch(e){return''}}
+(function(){
+var m=$('supportModal'),sh=m.querySelector('.sh'),bar=sh.querySelector('.supBar'),bot=$('botModal');
+var logo=window.MG_LOGO||(typeof IMAGES!=='undefined'&&IMAGES.logo)||'icon-192.png';
+m.style.setProperty('--av','url("'+logo+'")');
+sh.insertAdjacentHTML('afterbegin','<div class="supBack" role="button">← Retour</div><div class="supTop"><span class="av"><img alt=""><i></i></span><span class="tx"><b>MG STORE</b><small></small></span><span class="act" role="button" aria-label="WhatsApp" onclick="openWhatsApp()"><svg class="i"><use href="#chat"/></svg></span><span class="act" role="button" aria-label="Appeler" onclick="callSupport()"><svg class="i"><use href="#phone"/></svg></span></div>');
+var top=sh.querySelector('.supTop');top.querySelector('img').src=logo;
+if(bot)sh.insertBefore(bot,bar);
+sh.querySelector('.supBack').onclick=function(){closeModal(m.classList.contains('achat')?'botModal':'supportModal')};
+function paint(){var on=typeof ADM==='undefined'||ADM;top.classList.toggle('on',on);top.querySelector('small').textContent=on?'En ligne · réponse en moins de 10 min':'Hors ligne · nous répondons à la réouverture';document.body.classList.toggle('supOn',m.classList.contains('open'))}
+var om=openModal,cm=closeModal;
+function leave(){if(m.classList.contains('achat')){m.classList.remove('achat');cm('botModal')}}
+openModal=function(i){if(i==='botModal'){if(!m.classList.contains('open'))om('supportModal');om(i);m.classList.add('achat')}else{if(i==='supportModal')leave();om(i)}paint()};
+closeModal=function(i){if(i==='botModal')m.classList.remove('achat');if(i==='supportModal')leave();cm(i);paint()};
+window.supAcc=function(){openBot();setTimeout(function(){[].forEach.call(document.querySelectorAll('#botOpts button'),function(b){if(b.textContent==='Achat par compte')b.click()})},120)};
+document.addEventListener('click',function(e){var d=e.target.closest&&e.target.closest('nav.bar>div');if(d&&d.id!=='nvA'&&m.classList.contains('open'))closeModal('supportModal')},true);
+setInterval(paint,500);paint();
+
+/* envoi d'image */
+var cmp=bar.querySelector('.cmp');
+cmp.insertAdjacentHTML('afterbegin','<label class="supPic" aria-label="Envoyer une image"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><input type="file" accept="image/*" hidden></label>');
+var pic=cmp.querySelector('.supPic'),inp=pic.querySelector('input');
+function fail(){pic.classList.remove('busy');toast('Image non envoyée, réessayez','err')}
+inp.onchange=function(){var f=inp.files[0];inp.value='';if(!f||pic.classList.contains('busy'))return;pic.classList.add('busy');
+var url=URL.createObjectURL(f),im=new Image();im.onerror=fail;
+im.onload=function(){var k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
+var data=c.toDataURL('image/jpeg',.6),ts=Date.now(),id='chat_'+ts;
+function ok(r){if(!r.ok)throw 0}
+fetch(DB+'/preuves/'+id+'.json',{method:'PUT',body:JSON.stringify({shot:data})}).then(ok).then(function(){
+try{localStorage.setItem(id,data)}catch(e){try{sessionStorage.setItem(id,data)}catch(x){}}
+return fetch(DB+'/messages.json',{method:'POST',body:JSON.stringify({tel:devLabel(),dev:devId(),pseudo:supUser(),id:'',jeu:'SUPPORT',message:'[SUPPORT] 📷 Image ('+id+')',img:id,d:new Date().toLocaleString(),replied:false,ts:ts})}).then(ok)}).then(function(){pic.classList.remove('busy');supPoll(true)}).catch(fail)};
+im.src=url};
 })();
 </script>
 </body></html>
