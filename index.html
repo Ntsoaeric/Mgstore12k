@@ -1131,7 +1131,6 @@ html body .c .img .promoBadge{display:inline-block!important}
 <div class="sht"><b>Mon compte</b><div class="ic" onclick="closeModal('accModal')"><svg class="i"><use href="#x"/></svg></div></div>
 <div class="accTop"><div class="accAv" id="accAv">M</div><div style="min-width:0"><b id="accNm">-</b><small id="accEm"></small></div></div>
 <div class="wCard" id="wCard">
-<div class="wHead"><div class="wLogo"></div><div class="wBrand">MG <em>PAY</em></div></div>
 <div class="wChip"><i></i><svg viewBox="0 0 24 24"><path d="M8 8a6 6 0 0 1 0 8M12 5.5a10 10 0 0 1 0 13"/></svg></div>
 <div class="wLbl"><span>Solde disponible</span><div class="wEye" id="wEye" role="button" aria-label="Afficher / masquer" onclick="wToggleEye()"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M3 3l18 18"/></svg></div></div>
 <div class="wAmt"><b id="wBal">…</b><small>Ar</small></div>
@@ -1146,7 +1145,7 @@ html body .c .img .promoBadge{display:inline-block!important}
 <h2 class="supH">Paramètres</h2>
 <div class="accSet" style="margin:0 0 10px" onclick="openTel()"><span>Numéro de téléphone<small id="accTelV" style="display:block;font-weight:600;color:var(--sub);margin-top:3px">-</small></span><span style="color:#ff5a66;font-size:13px;font-weight:800">Modifier</span></div>
 <div class="ord"><div class="kv" style="padding-top:0">Langue</div><div class="langRow"><div data-l="mg" onclick="setLang('mg')">Malagasy</div><div data-l="fr" onclick="setLang('fr')">Français</div></div></div>
-<div class="accSet" onclick="openModal('setModal')"><span>Paramètres généraux</span><span>›</span></div><div class="btn ol" style="margin-top:14px" onclick="accLogout()">Se déconnecter</div>
+<div class="accSet" onclick="openModal('setModal')"><span>Paramètres généraux</span><span>›</span></div><div class="accOut" onclick="accLogout()"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>Se déconnecter</div>
 </div></div>
 
 <div class="mo" id="telModal"><div class="sh">
@@ -2996,7 +2995,7 @@ im.src=url};
 .wHead{display:flex;align-items:center;gap:12px}
 .wLogo{width:44px;height:44px;border-radius:13px;background:var(--mgLogo,#111) center/cover no-repeat;border:1px solid rgba(255,255,255,.18)}
 .wBrand{font-size:21px;font-weight:800;letter-spacing:.06em}.wBrand em{font-style:normal;color:#ff4d5a}
-.wChip{display:flex;align-items:center;gap:8px;margin:16px 0 14px}
+.wChip{display:flex;align-items:center;gap:8px;margin:0 0 14px}
 .wChip i{display:block;width:46px;height:34px;border-radius:8px;background:linear-gradient(135deg,#f3d27a,#c79a2c);box-shadow:inset 0 0 0 2px rgba(0,0,0,.12)}
 .wChip svg{width:20px;height:20px;fill:none;stroke:#e9cf8a;stroke-width:2;stroke-linecap:round}
 .wLbl{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#d9b8bb}
@@ -3014,9 +3013,6 @@ im.src=url};
 .wActs span{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
 .wActs span.a1{background:linear-gradient(135deg,#ff2d3d,#b0000f);border:0;box-shadow:0 10px 20px -8px #ff2d3d}
 .wActs svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-/* Promo : même style que les autres textes de l'app */
-.promoBadge{font:inherit!important;font-size:11px!important;font-weight:700!important;letter-spacing:.02em!important;background:linear-gradient(135deg,#ff2d3d,#c81626)!important;box-shadow:0 3px 10px rgba(225,29,46,.4)!important}
-.gIc .promoBadge{font-size:10px!important}
 </style>
 <script>(function(){function $(i){return document.getElementById(i)}
 function apply(h){var c=$('wCard');if(!c)return;c.classList.toggle('wHide',h);var t=$('wEyeT');if(t)t.textContent=h?'Afficher':'Masquer'}
@@ -3024,4 +3020,9 @@ window.wToggleEye=function(){var c=$('wCard'),h=!(c&&c.classList.contains('wHide
 function sync(){var n=$('accNm'),w=$('wHolder');if(n&&w&&n.textContent)w.textContent=n.textContent}
 document.addEventListener('DOMContentLoaded',function(){var h=false;try{h=localStorage.getItem('mg_wHide')==='1'}catch(e){}apply(h);var n=$('accNm');if(n)new MutationObserver(sync).observe(n,{childList:true,characterData:true,subtree:true});sync()});
 setInterval(sync,1500)})();</script>
+<style id="mgAccOut">
+.accOut{margin-top:14px;height:56px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:17px;cursor:pointer;background:#fff0f0;color:#d92d20}
+html[data-theme="dark"] .accOut{background:rgba(239,68,68,.14);color:#ff5a66}
+.accOut svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.accOut:active{transform:scale(.98)}
+</style>
 </body></html>
