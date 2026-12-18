@@ -1680,7 +1680,7 @@ if(!u&&!refs.length){SUPORD=[];cb();return}
 fetch(DB+'/commandes.json').then(function(r){return r.json()}).then(function(v){SUPORD=[];if(v)Object.keys(v).forEach(function(k){var o=v[k];if(o&&o.done&&!o.annule&&!o.achat&&((u&&o.uid==u.id)||refs.some(function(r){return norm(r)==norm(o.r)})))SUPORD.push({ts:o.doneAt||o.ts||0,o:o})});cb()}).catch(function(){cb()})}
 function supRender(list){var box=$('supThread'),ev=[];
 list.forEach(function(m,i){if(m.auto)return;var t=String(m.message||'').replace(/^\[SUPPORT\]\s*/,'');
-if(t)ev.push({ts:m.ts,h:'<div class="sb me">'+(m.img&&supImg(m.img)?'<img class="sim" alt="Sary" src="'+supImg(m.img)+'">':'<span>'+esc(t)+'</span>')+'<span class="st">'+esc(supHM(m.ts))+'</span></div>'});
+if(t)ev.push({ts:m.ts,h:'<div class="sb me'+(m.img&&supImg(m.img)?' hasImg':'')+'">'+(m.img&&supImg(m.img)?'<img class="sim" alt="Sary" src="'+supImg(m.img)+'">':'<span>'+esc(t)+'</span>')+'<span class="st">'+esc(supHM(m.ts))+'</span></div>'});
 var au=supAM()[m.ts];if(au)ev.push({ts:m.ts+1,h:'<div class="sb ad"><b>MG STORE</b><span>'+esc(au.r)+'</span><span class="st">'+esc(supHM(au.t))+'</span></div>'});
 if(m.reply)ev.push({ts:m.replyAt||m.ts+2,h:'<div class="sb ad"><b>MG STORE</b><span>'+esc(m.reply)+'</span><span class="st">'+esc(supHM(m.replyAt))+'</span></div>'})});
 SUPORD.forEach(function(x){var o=x.o,ref=String(o.r||'').slice(-6);ev.push({ts:x.ts,h:'<div class="sb ok"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Commande effectuée · #'+esc(ref)+'</b><span>Votre recharge '+esc(String(o.jeu||'').toUpperCase())+' ('+esc(String(o.pack||'').split(/\s*,\s*/)[0])+') a été livrée. Merci de votre confiance !</span><span class="st">'+esc(supHM(x.ts))+'</span></div>'})});
@@ -3025,4 +3025,23 @@ setInterval(sync,1500)})();</script>
 html[data-theme="dark"] .accOut{background:rgba(239,68,68,.14);color:#ff5a66}
 .accOut svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.accOut:active{transform:scale(.98)}
 </style>
+<style id="mgPatch1">
+/* Mon solde : tsy misy puce/emoji intsony */
+.wChip{display:none!important}
+/* Promo : mitovy endrika amin'ny soratra rehetra, maintso fotsiny ny loko */
+.promoBadge{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;color:#22c55e!important;font-family:var(--fd,inherit)!important;font-weight:700!important;font-size:12px!important;letter-spacing:normal!important;text-shadow:0 1px 3px rgba(0,0,0,.75)}
+.gIc .promoBadge{font-size:11px!important;padding:0!important}
+/* Sary alefa ao @messages : tsy misy sisiny mena, tonga dia ny sary */
+#supportModal .sb.me.hasImg,.sb.me.hasImg{background:none!important;padding:0!important;box-shadow:none!important;border:0!important}
+#supportModal .sb .sim,.sb .sim{cursor:zoom-in;border-radius:14px}
+.sb.me.hasImg .st{display:block;text-align:right;margin-top:3px;color:var(--sub,#94a3b8)!important;opacity:.9}
+#mgImgFull{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;background:#000;display:none;align-items:center;justify-content:center}
+#mgImgFull.on{display:flex}
+#mgImgFull img{width:100%;height:100%;object-fit:contain;display:block}
+#mgImgFull .x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:24px;line-height:42px;text-align:center;font-weight:700;z-index:2}
+</style>
+<div id="mgImgFull"><div class="x">&times;</div><img alt="Sary"></div>
+<script>(function(){var o=document.getElementById('mgImgFull'),im=o.querySelector('img');function close(){o.classList.remove('on');im.removeAttribute('src')}
+document.addEventListener('click',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('sim')&&t.src){im.src=t.src;o.classList.add('on');e.preventDefault();e.stopPropagation()}},true);
+o.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})();</script>
 </body></html>
