@@ -1130,10 +1130,17 @@ html body .c .img .promoBadge{display:inline-block!important}
 <div class="mo" id="accModal"><div class="sh">
 <div class="sht"><b>Mon compte</b><div class="ic" onclick="closeModal('accModal')"><svg class="i"><use href="#x"/></svg></div></div>
 <div class="accTop"><div class="accAv" id="accAv">M</div><div style="min-width:0"><b id="accNm">-</b><small id="accEm"></small></div></div>
-<div class="wCard"><div class="wTop"><span>Mon solde</span></div>
+<div class="wCard" id="wCard">
+<div class="wHead"><div class="wLogo"></div><div class="wBrand">MG <em>PAY</em></div></div>
+<div class="wChip"><i></i><svg viewBox="0 0 24 24"><path d="M8 8a6 6 0 0 1 0 8M12 5.5a10 10 0 0 1 0 13"/></svg></div>
+<div class="wLbl"><span>Solde disponible</span><div class="wEye" id="wEye" role="button" aria-label="Afficher / masquer" onclick="wToggleEye()"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M3 3l18 18"/></svg></div></div>
 <div class="wAmt"><b id="wBal">…</b><small>Ar</small></div>
 <div class="wPend" id="wPend" style="display:none"><span></span><b id="wPendN"></b><span>Ar · en attente de validation</span></div>
-<div class="wBtns"><div class="wb w1" onclick="openRech()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Recharger</div><div class="wb" onclick="openRetrait()"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2"/><path d="M7 12h.01M17 12h.01"/></svg>Retrait</div><div class="wb" onclick="openActivity()"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>Activité</div></div></div>
+<div class="wNum" id="wNum">**** **** **** ****</div>
+<div class="wHold"><span>Titulaire</span><b id="wHolder">-</b></div>
+</div>
+<div class="wActs"><div onclick="openRech()"><span class="a1"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Dépôt</div><div onclick="openRetrait()"><span><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>Retrait</div><div onclick="wToggleEye()"><span><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><u id="wEyeT">Masquer</u></div><div onclick="openActivity()"><span><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg></span>Historique</div></div>
+
 <div class="accStats" style="margin-top:12px"><div><b id="accCmd">0</b><span>Commandes</span></div><div><b id="accTot">0 Ar</b><span>Total livré</span></div></div>
 <div class="accSet" id="accSince" style="margin:10px 0 0;display:none;cursor:default"><span>Compte créé le<small id="accSinceV" style="display:block;font-weight:600;color:var(--sub);margin-top:3px">-</small></span></div>
 <h2 class="supH">Paramètres</h2>
@@ -2982,4 +2989,39 @@ return fetch(DB+'/messages.json',{method:'POST',body:JSON.stringify({tel:devLabe
 im.src=url};
 })();
 </script>
+<style id="mgPayCard">
+#accModal .wCard{position:relative;overflow:hidden;border-radius:26px;padding:20px 20px 18px;color:#fff;background:linear-gradient(145deg,#3a0d14 0%,#150709 55%,#050304 100%);border:1.5px solid rgba(255,70,85,.45);box-shadow:0 18px 40px -16px rgba(255,30,45,.45)}
+#accModal .wCard::before{content:"";position:absolute;top:-120px;right:-100px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#ff2d3d 0%,#7a0a14 55%,transparent 70%);opacity:.35;filter:blur(16px)}
+#accModal .wCard>*{position:relative}
+.wHead{display:flex;align-items:center;gap:12px}
+.wLogo{width:44px;height:44px;border-radius:13px;background:var(--mgLogo,#111) center/cover no-repeat;border:1px solid rgba(255,255,255,.18)}
+.wBrand{font-size:21px;font-weight:800;letter-spacing:.06em}.wBrand em{font-style:normal;color:#ff4d5a}
+.wChip{display:flex;align-items:center;gap:8px;margin:16px 0 14px}
+.wChip i{display:block;width:46px;height:34px;border-radius:8px;background:linear-gradient(135deg,#f3d27a,#c79a2c);box-shadow:inset 0 0 0 2px rgba(0,0,0,.12)}
+.wChip svg{width:20px;height:20px;fill:none;stroke:#e9cf8a;stroke-width:2;stroke-linecap:round}
+.wLbl{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#d9b8bb}
+.wEye{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.wEye svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.wEye .sl{display:none}
+#wCard.wHide .wEye .sl{display:block}
+#accModal .wAmt{margin:10px 0 6px}#accModal .wAmt b{font-size:38px}
+#wCard.wHide #wBal{font-size:0!important}#wCard.wHide #wBal::after{content:"* * * * * *";font-size:34px;letter-spacing:2px}
+.wNum{margin:12px 0 14px;font-size:15px;letter-spacing:.22em;color:#e2c3c6;font-weight:700}
+.wHold span{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#c9a3a7}
+.wHold b{display:block;margin-top:3px;font-size:18px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.wActs{display:flex;justify-content:space-between;gap:6px;margin:16px 0 4px}
+.wActs>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;font-weight:700;cursor:pointer;text-align:center}
+.wActs>div:active{transform:scale(.96)}.wActs u{text-decoration:none}
+.wActs span{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.wActs span.a1{background:linear-gradient(135deg,#ff2d3d,#b0000f);border:0;box-shadow:0 10px 20px -8px #ff2d3d}
+.wActs svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Promo : même style que les autres textes de l'app */
+.promoBadge{font:inherit!important;font-size:11px!important;font-weight:700!important;letter-spacing:.02em!important;background:linear-gradient(135deg,#ff2d3d,#c81626)!important;box-shadow:0 3px 10px rgba(225,29,46,.4)!important}
+.gIc .promoBadge{font-size:10px!important}
+</style>
+<script>(function(){function $(i){return document.getElementById(i)}
+function apply(h){var c=$('wCard');if(!c)return;c.classList.toggle('wHide',h);var t=$('wEyeT');if(t)t.textContent=h?'Afficher':'Masquer'}
+window.wToggleEye=function(){var c=$('wCard'),h=!(c&&c.classList.contains('wHide'));apply(h);try{localStorage.setItem('mg_wHide',h?'1':'0')}catch(e){}};
+function sync(){var n=$('accNm'),w=$('wHolder');if(n&&w&&n.textContent)w.textContent=n.textContent}
+document.addEventListener('DOMContentLoaded',function(){var h=false;try{h=localStorage.getItem('mg_wHide')==='1'}catch(e){}apply(h);var n=$('accNm');if(n)new MutationObserver(sync).observe(n,{childList:true,characterData:true,subtree:true});sync()});
+setInterval(sync,1500)})();</script>
 </body></html>
