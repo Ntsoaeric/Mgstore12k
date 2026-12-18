@@ -3120,6 +3120,21 @@ pfPaint();try{accLoad()}catch(e){}avPaint();toast('Photo modifiée','ok')}).catc
 html body .promoBadge,html body .gIc .promoBadge,html body .c .img .promoBadge{display:inline-block!important;background:linear-gradient(135deg,#22c55e,#16a34a)!important;color:#fff!important;border-radius:10px!important;padding:6px 12px!important;font:800 12px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;letter-spacing:.04em!important;text-transform:uppercase!important;text-shadow:none!important;box-shadow:0 4px 12px rgba(34,197,94,.45)!important}
 html body .gIc .promoBadge{font-size:10.5px!important;padding:5px 9px!important;border-radius:9px!important}
 </style>
+<style id="mgLogoCopyCss">
+#toast{z-index:2147483000!important}
+.logo img#logoImg{width:42px!important;height:42px!important;min-width:42px;border-radius:50%!important;object-fit:cover;border:2.5px solid #ef2b3a!important;box-shadow:0 0 0 1px rgba(239,43,58,.25),0 0 14px rgba(239,43,58,.35)!important;cursor:pointer;-webkit-tap-highlight-color:transparent;aspect-ratio:1/1}
+.dnP.cpd{border-color:#22c55e!important;color:#22c55e}
+.dnP.cpd svg{color:#22c55e!important}
+</style>
+<script>
+(function(){
+document.addEventListener('click',function(e){var t=e.target;if(t&&t.id==='logoImg'){e.preventDefault();e.stopPropagation();location.reload()}},true);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.dnP');if(!b)return;
+if(b._o==null)b._o=b.innerHTML;b.classList.add('cpd');
+b.innerHTML='<span style="pointer-events:none">✓ Copié</span>';
+clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove('cpd');b.innerHTML=b._o;b._o=null},1800)},false);
+})();
+</script>
 <div id="mgImgFull"><div class="x">&times;</div><img alt="Sary"></div>
 <script>(function(){var o=document.getElementById('mgImgFull'),im=o.querySelector('img');function close(){o.classList.remove('on');im.removeAttribute('src')}
 document.addEventListener('click',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('sim')&&t.src){im.src=t.src;o.classList.add('on');e.preventDefault();e.stopPropagation()}},true);
