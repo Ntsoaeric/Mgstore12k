@@ -1099,9 +1099,6 @@ html body .c .img .promoBadge{display:inline-block!important}
 </div>
 </div>
 
-<div class="box lvFrame"><div class="bh"><div class="bi"><svg class="i"><use href="#bolt"/></svg></div><div><b>Livraison rapide</b><p>Paiement Yas ou Orange Money</p></div></div>
-<div class="ct"><svg class="i s"><use href="#phone"/></svg>Yas<b>038 95 971 78</b></div><div class="ct"><svg class="i s"><use href="#phone"/></svg>Orange Money<b>037 22 993 44</b></div></div>
-
 <div class="help"><h3>Besoin d'aide ?</h3><p>Contactez-nous directement pour obtenir de l'aide</p>
 <div class="row2"><a class="hb fbk" href="https://www.facebook.com/mgstore882" target="_blank" rel="noopener" onclick="mgGo('fb');return false"><svg class="i f"><use href="#fb"/></svg>MG STORE</a><a class="hb wak" href="https://wa.me/261372299344" target="_blank" rel="noopener" onclick="mgGo('wa');return false"><svg class="i"><use href="#chat"/></svg>037 22 993 44</a></div></div>
 <p class="foot">MG STORE - 037 22 993 44<br>© 2026 MG STORE</p></div>
@@ -1140,6 +1137,9 @@ html body .c .img .promoBadge{display:inline-block!important}
 <div class="wActs"><div onclick="openRech()"><span class="a1"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Dépôt</div><div onclick="openRetrait()"><span><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>Retrait</div><div onclick="wToggleEye()"><span><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><u id="wEyeT">Masquer</u></div><div onclick="openActivity()"><span><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg></span>Historique</div></div>
 
 <div class="accStats" style="margin-top:12px"><div><b id="accCmd">0</b><span>Commandes</span></div><div><b id="accTot">0 Ar</b><span>Total livré</span></div></div>
+<h2 class="supH">Besoin d'aide ?</h2>
+<div class="mgHl" role="button" onclick="mgGo('wa','Bonjour MG STORE, j\'ai besoin d\'aide !')"><span class="mgHi"><svg class="i"><use href="#chat"/></svg></span><span class="mgHt"><b>WhatsApp</b><small>Support 7j/7</small></span><span class="mgHc">›</span></div>
+<div class="mgHl" role="button" onclick="mgGo('fb')"><span class="mgHi"><svg class="i f"><use href="#fb"/></svg></span><span class="mgHt"><b>Facebook</b><small>Page MG STORE</small></span><span class="mgHc">›</span></div>
 <h2 class="supH">Paramètres</h2>
 <div class="ord"><div class="kv" style="padding-top:0">Langue</div><div class="langRow"><div data-l="mg" onclick="setLang('mg')">Malagasy</div><div data-l="fr" onclick="setLang('fr')">Français</div></div></div>
 <div class="accSet" onclick="openModal('setModal')"><span>Paramètres généraux</span><span>›</span></div><div class="accOut" onclick="accLogout()"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>Se déconnecter</div>
@@ -3152,6 +3152,28 @@ body.supOn header{z-index:104!important}
 function hh(){try{var h=document.querySelector('header');if(h&&document.body.classList.contains('supOn')){document.documentElement.style.setProperty('--hdrH',Math.round(h.getBoundingClientRect().bottom)+'px')}}catch(e){}
 ['rechPrev','pyPrev'].forEach(function(i){var e=document.getElementById(i);if(e&&!e.classList.contains('sim'))e.classList.add('sim')})}
 setInterval(hh,400);hh();
+})();
+</script>
+<style id="mgUi4">
+.mgHl{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:0 0 10px;border-radius:22px;background:linear-gradient(145deg,rgba(255,45,61,.12),rgba(255,255,255,.03));border:1px solid rgba(255,60,70,.22);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mgHl:active{transform:scale(.985)}
+.mgHi{width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:rgba(255,45,61,.14);border:1px solid rgba(255,60,70,.3);display:flex;align-items:center;justify-content:center;color:#ff5a66}
+.mgHi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mgHi svg.f{fill:currentColor;stroke:none}
+.mgHt{flex:1;min-width:0}
+.mgHt b{display:block;font-size:19px;font-weight:800}
+.mgHt small{display:block;margin-top:2px;font-size:14px;color:var(--sub);font-weight:600}
+.mgHc{font-size:26px;color:#ff5a66;font-weight:800;line-height:1}
+html:not([data-theme="dark"]) #accModal .mgHl{background:var(--box);border-color:var(--border)}
+html.wH #hBalN{font-size:0!important}html.wH #hBalN::after{content:"* * * *";font-size:14px;letter-spacing:1px}
+html.apkMode .help{display:none!important}
+</style>
+<script>
+(function(){
+try{if(typeof isApkWebView==='function'&&isApkWebView())document.documentElement.classList.add('apkMode')}catch(e){}
+function sy(){var c=document.getElementById('wCard'),h=false;if(c)h=c.classList.contains('wHide');else{try{h=localStorage.getItem('mg_wHide')==='1'}catch(e){}}document.documentElement.classList.toggle('wH',h)}
+document.addEventListener('DOMContentLoaded',function(){var c=document.getElementById('wCard');if(c)new MutationObserver(sy).observe(c,{attributes:true,attributeFilter:['class']});sy()});
+setInterval(sy,700);sy();
 })();
 </script>
 <div id="mgImgFull"><div class="x">&times;</div><img alt="Sary"></div>
