@@ -3135,6 +3135,25 @@ b.innerHTML='<span style="pointer-events:none">✓ Copié</span>';
 clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove('cpd');b.innerHTML=b._o;b._o=null},1800)},false);
 })();
 </script>
+<style id="mgUi3">
+/* avatar header : cadre carré arrondi (tahaka ny bouton) */
+html body #hdrAv{border-radius:16px!important}
+html body #hdrAv img{border-radius:inherit!important}
+/* Messages : tsy asiana ny header anatiny, ilay ivelany no miseho */
+.supApp{display:none!important}
+body.supOn header{z-index:104!important}
+#supportModal .sh.supS{padding-top:calc(var(--hdrH,76px) + 6px)!important}
+/* X hita tsara amin'ny fijerena sary */
+#mgImgFull .x{background:#ef2b3a!important;color:#fff!important;border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.6);width:44px!important;height:44px!important;line-height:40px!important;font-size:26px!important}
+#rechPrev,#pyPrev{cursor:zoom-in}
+</style>
+<script>
+(function(){
+function hh(){try{var h=document.querySelector('header');if(h&&document.body.classList.contains('supOn')){document.documentElement.style.setProperty('--hdrH',Math.round(h.getBoundingClientRect().bottom)+'px')}}catch(e){}
+['rechPrev','pyPrev'].forEach(function(i){var e=document.getElementById(i);if(e&&!e.classList.contains('sim'))e.classList.add('sim')})}
+setInterval(hh,400);hh();
+})();
+</script>
 <div id="mgImgFull"><div class="x">&times;</div><img alt="Sary"></div>
 <script>(function(){var o=document.getElementById('mgImgFull'),im=o.querySelector('img');function close(){o.classList.remove('on');im.removeAttribute('src')}
 document.addEventListener('click',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('sim')&&t.src){im.src=t.src;o.classList.add('on');e.preventDefault();e.stopPropagation()}},true);
