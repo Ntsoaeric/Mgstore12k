@@ -1137,7 +1137,7 @@ html body .c .img .promoBadge{display:inline-block!important}
 <div class="wActs"><div onclick="openRech()"><span class="a1"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Dépôt</div><div onclick="openRetrait()"><span><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>Retrait</div><div onclick="wToggleEye()"><span><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><u id="wEyeT">Masquer</u></div><div onclick="openActivity()"><span><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg></span>Historique</div></div>
 
 <div class="accStats" style="margin-top:12px"><div><b id="accCmd">0</b><span>Commandes</span></div><div><b id="accTot">0 Ar</b><span>Total livré</span></div></div>
-<h2 class="supH">Besoin d'aide ?</h2>
+<h2 class="supH mgHh">Besoin d'aide ?</h2>
 <div class="mgHl" role="button" onclick="mgGo('wa','Bonjour MG STORE, j\'ai besoin d\'aide !')"><span class="mgHi"><svg class="i"><use href="#chat"/></svg></span><span class="mgHt"><b>WhatsApp</b><small>Support 7j/7</small></span><span class="mgHc">›</span></div>
 <div class="mgHl" role="button" onclick="mgGo('fb')"><span class="mgHi"><svg class="i f"><use href="#fb"/></svg></span><span class="mgHt"><b>Facebook</b><small>Page MG STORE</small></span><span class="mgHc">›</span></div>
 <h2 class="supH">Paramètres</h2>
@@ -3176,6 +3176,13 @@ document.addEventListener('DOMContentLoaded',function(){var c=document.getElemen
 setInterval(sy,700);sy();
 })();
 </script>
+<style id="mgUi5">
+.mgHh,.mgHl{display:none!important}
+html.apkMode .mgHh{display:block!important}
+html.apkMode .mgHl{display:flex!important}
+html body .promoBadge,html body .gIc .promoBadge,html body .c .img .promoBadge{font-family:var(--fd,system-ui),system-ui,sans-serif!important;font-weight:800!important;font-style:normal!important;font-size:11.5px!important;letter-spacing:.06em!important;line-height:1!important;text-transform:uppercase!important}
+html body .gIc .promoBadge{font-size:10px!important}
+</style>
 <div id="mgImgFull"><div class="x">&times;</div><img alt="Sary"></div>
 <script>(function(){var o=document.getElementById('mgImgFull'),im=o.querySelector('img');function close(){o.classList.remove('on');im.removeAttribute('src')}
 document.addEventListener('click',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('sim')&&t.src){im.src=t.src;o.classList.add('on');e.preventDefault();e.stopPropagation()}},true);
