@@ -1129,25 +1129,36 @@ html body .c .img .promoBadge{display:inline-block!important}
 </div></div>
 <div class="mo" id="accModal"><div class="sh">
 <div class="sht"><b>Mon compte</b><div class="ic" onclick="closeModal('accModal')"><svg class="i"><use href="#x"/></svg></div></div>
-<div class="accTop"><div class="accAv" id="accAv">M</div><div style="min-width:0"><b id="accNm">-</b><small id="accEm"></small></div></div>
+<div class="accTop"><div class="accAv" id="accAv">M</div><div style="min-width:0"><b id="accNm">-</b><small id="accEm"></small></div><div class="accMod" role="button" onclick="openProf()"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Modifier</div></div>
 <div class="wCard" id="wCard">
 <div class="wChip"><i></i><svg viewBox="0 0 24 24"><path d="M8 8a6 6 0 0 1 0 8M12 5.5a10 10 0 0 1 0 13"/></svg></div>
 <div class="wLbl"><span>Solde disponible</span><div class="wEye" id="wEye" role="button" aria-label="Afficher / masquer" onclick="wToggleEye()"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M3 3l18 18"/></svg></div></div>
 <div class="wAmt"><b id="wBal">…</b><small>Ar</small></div>
 <div class="wPend" id="wPend" style="display:none"><span></span><b id="wPendN"></b><span>Ar · en attente de validation</span></div>
-<div class="wNum" id="wNum">**** **** **** ****</div>
+<div class="wNum" id="wNum">PROMO</div>
 <div class="wHold"><span>Titulaire</span><b id="wHolder">-</b></div>
 </div>
 <div class="wActs"><div onclick="openRech()"><span class="a1"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Dépôt</div><div onclick="openRetrait()"><span><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>Retrait</div><div onclick="wToggleEye()"><span><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><u id="wEyeT">Masquer</u></div><div onclick="openActivity()"><span><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg></span>Historique</div></div>
 
 <div class="accStats" style="margin-top:12px"><div><b id="accCmd">0</b><span>Commandes</span></div><div><b id="accTot">0 Ar</b><span>Total livré</span></div></div>
-<div class="accSet" id="accSince" style="margin:10px 0 0;display:none;cursor:default"><span>Compte créé le<small id="accSinceV" style="display:block;font-weight:600;color:var(--sub);margin-top:3px">-</small></span></div>
 <h2 class="supH">Paramètres</h2>
-<div class="accSet" style="margin:0 0 10px" onclick="openTel()"><span>Numéro de téléphone<small id="accTelV" style="display:block;font-weight:600;color:var(--sub);margin-top:3px">-</small></span><span style="color:#ff5a66;font-size:13px;font-weight:800">Modifier</span></div>
 <div class="ord"><div class="kv" style="padding-top:0">Langue</div><div class="langRow"><div data-l="mg" onclick="setLang('mg')">Malagasy</div><div data-l="fr" onclick="setLang('fr')">Français</div></div></div>
 <div class="accSet" onclick="openModal('setModal')"><span>Paramètres généraux</span><span>›</span></div><div class="accOut" onclick="accLogout()"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>Se déconnecter</div>
 </div></div>
 
+<div class="mo" id="profModal"><div class="sh">
+<div class="pfHead"><div class="pfBack" role="button" aria-label="Retour" onclick="closeModal('profModal')"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></div><b>Profil</b><span></span></div>
+<div class="pfBody">
+<div class="pfAvW"><div class="pfAv" id="pfAv" role="button" onclick="$('pfFile').click()">M</div><div class="pfCam" role="button" onclick="$('pfFile').click()"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div></div>
+<input type="file" id="pfFile" accept="image/*" style="display:none" onchange="pfPhoto(this)">
+<div class="pfNm" id="pfNm">-</div>
+<div class="pfVer"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Client vérifié</div>
+<div class="pfSec">Informations</div>
+<div class="pfRow"><svg class="pfI" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><div class="pfTx"><small>Nom complet</small><b id="pfName">-</b><input id="pfNameIn" maxlength="40" placeholder="Prénom et nom" autocomplete="name" style="display:none"></div><span class="pfMod" id="pfNameBtn" role="button" onclick="pfNameEdit()"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><i>Modifier</i></span></div>
+<div class="pfRow"><svg class="pfI" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><div class="pfTx"><small>Téléphone</small><b id="accTelV">-</b></div><span class="pfCp" role="button" aria-label="Copier" onclick="pfCopy()"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><span class="pfMod" role="button" onclick="openTel()"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><i>Modifier</i></span></div>
+<div class="pfRow" id="accSince" style="display:none"><svg class="pfI" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><div class="pfTx"><small>Compte créé le</small><b id="accSinceV">-</b></div></div>
+<div class="aerr" id="pfErr" style="text-align:center;margin-top:12px"></div>
+</div></div></div>
 <div class="mo" id="telModal"><div class="sh">
 <div class="sht"><b>Numéro de téléphone</b><div class="ic" onclick="closeModal('telModal')"><svg class="i"><use href="#x"/></svg></div></div>
 <label>Nouveau numéro</label><input id="telNew" type="tel" inputmode="tel" placeholder="Ex : 034 00 000 00" autocomplete="tel">
@@ -3039,6 +3050,71 @@ html[data-theme="dark"] .accOut{background:rgba(239,68,68,.14);color:#ff5a66}
 #mgImgFull.on{display:flex}
 #mgImgFull img{width:100%;height:100%;object-fit:contain;display:block}
 #mgImgFull .x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:24px;line-height:42px;text-align:center;font-weight:700;z-index:2}
+</style>
+<script>
+function openProf(){var u=authSession();if(!u)return;pfPaint();$('pfErr').textContent='';pfNameCancel();openModal('profModal')}
+function pfFull(u){return((u.prenom||'')+' '+(u.nom||'')).trim()}
+function pfPaint(){var u=authSession();if(!u)return;var nm=pfFull(u)||'Mon compte';$('pfNm').textContent=nm;$('pfName').textContent=nm;
+avSet($('pfAv'),u,(nm.charAt(0)||'M').toUpperCase());try{accTelPaint()}catch(e){}}
+function pfNameCancel(){var i=$('pfNameIn');if(!i)return;i.style.display='none';$('pfName').style.display='';$('pfNameBtn').querySelector('i').textContent='Modifier';$('pfNameBtn').dataset.on=''}
+function pfNameEdit(){var u=authSession();if(!u)return;var b=$('pfNameBtn'),i=$('pfNameIn');
+if(!b.dataset.on){i.value=pfFull(u);i.style.display='block';$('pfName').style.display='none';b.querySelector('i').textContent='Enregistrer';b.dataset.on='1';i.focus();return}
+var v=i.value.replace(/\s+/g,' ').trim(),er=$('pfErr');er.textContent='';
+if(v.length<2){er.textContent='Entrez un nom valide';return}
+var k=v.indexOf(' '),pr=k<0?v:v.slice(0,k),nm=k<0?'':v.slice(k+1);
+if(pr===u.prenom&&nm===(u.nom||'')){pfNameCancel();return}
+b.style.pointerEvents='none';
+fetch(DB+'/users/'+u.id+'.json',{method:'PATCH',body:JSON.stringify({prenom:pr,nom:nm})}).then(function(x){if(!x.ok)throw 0;
+u.prenom=pr;u.nom=nm;try{localStorage.setItem('mg_user',JSON.stringify(u))}catch(e){}
+pfNameCancel();pfPaint();try{accLoad()}catch(e){}avPaint();toast('Nom modifié','ok')}).catch(function(){er.textContent='Erreur de connexion'}).then(function(){b.style.pointerEvents=''})}
+function pfCopy(){var u=authSession();if(!u||!u.tel)return;try{navigator.clipboard.writeText(String(u.tel));toast('Numéro copié','ok')}catch(e){}}
+function pfPhoto(inp){var f=inp.files&&inp.files[0];inp.value='';var u=authSession(),er=$('pfErr');if(!f||!u)return;er.textContent='';
+if(!/^image\//.test(f.type)){er.textContent='Choisissez une image';return}
+var rd=new FileReader();rd.onerror=function(){er.textContent='Image illisible'};rd.onload=function(){var im=new Image();im.onerror=function(){er.textContent='Image illisible'};im.onload=function(){
+var S=256,c=document.createElement('canvas');c.width=c.height=S;var x=c.getContext('2d'),m=Math.min(im.width,im.height),sx=(im.width-m)/2,sy=(im.height-m)/2;
+x.fillStyle='#fff';x.fillRect(0,0,S,S);x.drawImage(im,sx,sy,m,m,0,0,S,S);var d=c.toDataURL('image/jpeg',.82);
+fetch(DB+'/users/'+u.id+'.json',{method:'PATCH',body:JSON.stringify({photo:d})}).then(function(r){if(!r.ok)throw 0;
+u.photo=d;try{localStorage.setItem('mg_user',JSON.stringify(u))}catch(e){}
+try{sessionStorage.setItem('mg_ph_'+u.id,d)}catch(e){}
+pfPaint();try{accLoad()}catch(e){}avPaint();toast('Photo modifiée','ok')}).catch(function(){er.textContent='Erreur de connexion'})};im.src=rd.result};rd.readAsDataURL(f)}
+</script>
+<style id="mgProfCss">
+/* PROMO pill (mitovy amin'ny sary) */
+#accModal .wNum{display:inline-block;margin:12px 0 14px;padding:9px 20px;border-radius:14px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 6px 16px -6px rgba(34,197,94,.6)}
+/* bouton Modifier */
+#accModal .accTop{position:relative}
+#accModal .accMod{margin-left:auto;flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:9px 12px;border-radius:999px;background:#f1f2f4;color:#111827;font-weight:800;font-size:13px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#accModal .accMod svg,.pfMod svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#accModal .accTop>div:nth-child(2){flex:1 1 auto;min-width:0}#accModal .accTop{gap:12px}#accModal .accTop small{font-size:12.5px}
+/* page Profil */
+#profModal{align-items:stretch}
+#profModal .sh{max-width:480px!important;height:100%;max-height:100%;border-radius:0!important;padding:0 0 calc(24px + env(safe-area-inset-bottom,0px));animation:none}
+.pfHead{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border,rgba(128,128,128,.2));position:sticky;top:0;background:var(--card);z-index:2}
+.pfHead b{font-size:20px;font-weight:800}
+.pfHead span,.pfBack{width:40px;height:40px}
+.pfBack{display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%}
+.pfBack svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pfBody{padding:28px 22px 0}
+.pfAvW{position:relative;width:120px;height:120px;margin:0 auto}
+.pfAv{width:120px;height:120px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800;color:#6b7280;background:#f3f4f6;box-shadow:0 0 0 5px var(--card),0 0 0 6.5px rgba(128,128,128,.3);cursor:pointer}
+.pfAv img{width:100%;height:100%;object-fit:cover;display:block}
+.pfCam{position:absolute;right:0;bottom:2px;width:36px;height:36px;border-radius:50%;background:var(--accent,#e11d2e);color:#fff;display:flex;align-items:center;justify-content:center;border:3px solid var(--card);cursor:pointer}
+.pfCam svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pfNm{text-align:center;font-size:22px;font-weight:800;margin-top:18px}
+.pfVer{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;color:var(--sub);font-size:15px;font-weight:600}
+.pfVer svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pfSec{margin:34px 0 8px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+.pfRow{display:flex;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--border,rgba(128,128,128,.2))}
+.pfRow:last-of-type{border-bottom:0}
+.pfI{width:24px;height:24px;flex:0 0 24px;fill:none;stroke:var(--sub);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pfTx{flex:1;min-width:0}
+.pfTx small{display:block;font-size:14px;color:var(--sub);font-weight:600}
+.pfTx b{display:block;margin-top:3px;font-size:20px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.pfTx input{width:100%;box-sizing:border-box;margin-top:4px;font-size:17px;padding:10px 12px;border-radius:12px}
+.pfMod{display:flex;align-items:center;gap:7px;padding:11px 16px;border-radius:999px;background:rgba(128,128,128,.16);font-weight:800;font-size:14.5px;cursor:pointer;flex:0 0 auto}
+.pfMod i{font-style:normal}
+.pfCp{display:flex;width:36px;height:36px;align-items:center;justify-content:center;color:var(--sub);cursor:pointer;flex:0 0 36px}
+.pfCp svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <div id="mgImgFull"><div class="x">&times;</div><img alt="Sary"></div>
 <script>(function(){var o=document.getElementById('mgImgFull'),im=o.querySelector('img');function close(){o.classList.remove('on');im.removeAttribute('src')}
