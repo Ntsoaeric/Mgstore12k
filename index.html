@@ -1298,7 +1298,6 @@ html body #cartBar .cbBtn{background:#fff;color:#C8101F;padding:12px 18px;border
 <div class="mo" id="nfModal"><div class="sh">
 <div class="sht nfHd"><b>Notifications</b><span class="nfFerm nfX" role="button" aria-label="Fermer" onclick="closeModal('nfModal')"><svg class="i"><use href="#x"/></svg></span></div>
 <div class="nfBar"><span class="nfRd" onclick="nfReadAll()">✓ Tout marquer comme lu</span><span class="nfCl" onclick="nfClear()">Vider</span></div>
-<div class="nfBar nfPf"><span class="nfRd" onclick="closeModal('nfModal');openModal('setModal')">Préférences</span></div>
 <div id="nfList" style="padding-top:6px"></div>
 </div></div>
 <div class="mo" id="accModal"><div class="sh">
@@ -1550,7 +1549,7 @@ function mgDF(d){try{var f=d&&d['Delta Force'];if(f&&(f['PASS']||f['CARTES'])){f
 function loadTarifs(){fetch(DB+'/tarifs.json').then(function(r){return r.json()}).then(function(val){if(val&&Object.keys(val).length){var sg=JSON.stringify(val),ch=sg!==TSIG;TSIG=sg;DATA=mgDF(seedFF(val));applyPromo();if(ch&&$('pageGame').style.display=='block'){renderCats();renderPacks()}}}).catch(function(){})}
 loadTarifs();setInterval(loadTarifs,5000);
 /* Thème */
-function applyTheme(t){if(t=='auto'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);var tb=$('themeBtn');if(tb)tb.innerHTML=ic(t=='dark'?'sun':'moon','');try{localStorage.setItem('mg_theme',t)}catch(e){}}
+function applyTheme(t){if(t=='auto'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);try{var tm=document.querySelector('meta[name="theme-color"]');if(tm)tm.setAttribute('content',t=='dark'?'#000000':'#ffffff')}catch(e){}var tb=$('themeBtn');if(tb)tb.innerHTML=ic(t=='dark'?'sun':'moon','');try{localStorage.setItem('mg_theme',t)}catch(e){}}
 function toggleTheme(){applyTheme((document.documentElement.getAttribute('data-theme')||'light')=='dark'?'light':'dark')}
 function setTheme(t){if(t=='auto'){try{localStorage.removeItem('mg_theme')}catch(e){}var h=new Date().getHours();applyTheme(h>=18||h<6?'dark':'light')}else applyTheme(t)}
 (function(){var s=null;try{s=localStorage.getItem('mg_theme')}catch(e){}if(s)applyTheme(s);else{var h=new Date().getHours();if(h>=18||h<6)applyTheme('dark')}})();
@@ -3113,9 +3112,9 @@ window.open(url,'_blank')};
 #packs .pk{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s,box-shadow .2s,background .2s}
 #packs .pk .pct,#packs.L .pk .pct{top:10px!important;right:10px!important;left:auto!important;font-size:11px!important;padding:3px 9px!important;border-radius:999px;line-height:1.2;z-index:5;background:rgba(239,68,68,.16)!important;color:#ff6b6b!important;border:1px solid rgba(239,68,68,.35)}
 #packs .pk.so .pct{background:#64748b!important;color:#fff!important;border-color:transparent}
-#packs .pk:not(.sel) .btn:not(.dis){display:none!important}
+#packs:not(.L) .pk:not(.sel) .btn:not(.dis){display:none!important}
 #packs .pk.sel{border-color:var(--accent,#e11d2e)!important;box-shadow:0 0 0 1px var(--accent,#e11d2e),0 12px 28px -14px var(--accent,#e11d2e)!important}
-#packs .pk.sel .btn:not(.dis){display:block!important;animation:mgBtnIn .22s ease both}
+#packs .pk.sel .btn:not(.dis),#packs.L .pk .btn:not(.dis){display:block!important;animation:mgBtnIn .22s ease both}
 @keyframes mgBtnIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 html,body{overflow-x:clip!important}
 #cats{position:-webkit-sticky!important;position:sticky!important;top:var(--catTop,84px);z-index:55;margin-left:-12px;margin-right:-12px;padding:8px 12px!important;background:var(--bg,#0b0f19);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
@@ -3466,11 +3465,19 @@ function clean(n){return String(n).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF
 window.pkBadges=function(){try{if(!P||typeof curList==='undefined'||!curList)return;var cs=P.querySelectorAll('.pk');
 Array.prototype.forEach.call(cs,function(c,i){var a=curList[i],q=0;if(a)CART.forEach(function(y){if(y.g===sel&&y.c===cat&&y.n===clean(a[0])&&y.pr===a[1])q+=y.q});
 var b=c.querySelector('.pkQ');if(q){if(!b){b=document.createElement('span');b.className='pkQ';c.appendChild(b)}var t='\u00d7'+q;if(b.textContent!==t){b.textContent=t;b.style.animation='none';void b.offsetWidth;b.style.animation=''}}else if(b)b.remove()})}catch(e){}};
-if(P)P.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.pk');if(!c||c.classList.contains('so')||P.classList.contains('L'))return;if(e.target.closest('.btn'))return;
-var was=c.classList.contains('sel');Array.prototype.forEach.call(P.querySelectorAll('.pk.sel'),function(x){x.classList.remove('sel')});if(!was)c.classList.add('sel')});
+
 var _ai=window.addIdx;if(typeof _ai==='function')window.addIdx=function(i,el){var b0=cartQty();_ai(i,el);var c=el&&el.closest?el.closest('.pk'):null;
 if(c&&cartQty()>b0){var b=c.querySelector('.btn');if(b){var t=b.getAttribute('data-t')||b.textContent;b.setAttribute('data-t',t);b.classList.add('okd');b.textContent='\u2713 Ajout\u00e9';setTimeout(function(){b.classList.remove('okd');b.textContent=t;c.classList.remove('sel')},1300)}}pkBadges()};
 var _rp=window.renderPacks;if(typeof _rp==='function')window.renderPacks=function(){var r=_rp.apply(this,arguments);pkBadges();return r};
 var _cb=window.cbar;if(typeof _cb==='function')window.cbar=function(){var r=_cb.apply(this,arguments);pkBadges();return r};
 })();
-</script></body></html>
+</script><style id="mgThemeFix">
+html:not([data-theme="dark"]) body nav.bar{background:#fff!important;border:1px solid var(--border)!important;box-shadow:0 14px 34px -12px rgba(15,23,42,.22)!important}
+html:not([data-theme="dark"]) body nav.bar>div{color:#64748b!important}
+html:not([data-theme="dark"]) body nav.bar>div.on,html:not([data-theme="dark"]) body nav.bar>#nvH,html:not([data-theme="dark"]) body nav.bar>#nvH.on{color:#0f172a!important}
+html:not([data-theme="dark"]) body nav.bar>div.on svg{filter:none}
+html:not([data-theme="dark"]) body nav.bar>div.on::after{background:#EF2B3C;box-shadow:none}
+html:not([data-theme="dark"]) .bar .nb{box-shadow:0 0 0 2px #fff!important}
+html:not([data-theme="dark"]) body #nfModal .nfX{background:rgba(15,23,42,.06)}
+</style>
+</body></html>
