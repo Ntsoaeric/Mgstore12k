@@ -11,7 +11,7 @@ label{font-size:12px;font-weight:900;display:block;margin:12px 0 5px}input,texta
 .stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}.stat div{background:#1E293B;border:1px solid #334155;border-radius:12px;padding:12px;text-align:center}.stat b{font-size:20px;display:block}.stat span{font-size:11px;color:#94A3B8}
 img.prev{width:100%;height:90px;object-fit:cover;border-radius:10px;margin-top:6px;border:1px solid #334155;display:block}
 img.prevContain{width:100%;height:90px;object-fit:contain;background:#fff;border-radius:10px;margin-top:6px;border:1px solid #334155;display:block}
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#16A34A;color:#fff;padding:14px 18px;border-radius:14px;font-weight:900;font-size:13px;opacity:0;transition:.3s;z-index:99999;text-align:center;max-width:92%}#toast.show{opacity:1}#toast.err{background:#EF4444}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#16A34A;color:#fff;padding:14px 18px;border-radius:14px;font-weight:900;font-size:13px;opacity:0;transition:.3s;z-index:2147483647;text-align:center;max-width:92%}#toast.show{opacity:1}#toast.err{background:#EF4444}
 .badge{display:inline-block;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:900}.badge.wait{background:#EAB308;color:#111}.badge.done{background:#16A34A}.badge.cancel{background:#DC2626}
 .chips{display:flex;gap:8px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding-bottom:4px;margin:6px 0 10px}
 .chip{background:#0F172A;border:1px solid #334155;padding:11px 16px;border-radius:20px;font-size:12px;font-weight:900;cursor:pointer;flex-shrink:0;color:#CBD5E1}
@@ -1532,15 +1532,19 @@ window.loyGive=function(id){var r=compute().filter(function(x){return x.id===id}
 window.loyClose=closeDlg;
 window.loyType=function(t){gType=t;$('loyT1').classList.toggle('on',t==='solde');$('loyT2').classList.toggle('on',t==='cadeau');$('loyAmt').style.display=t==='solde'?'':'none';$('loyGift').style.display=t==='cadeau'?'':'none'};
 function genCode(){var s='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',c='MG-';for(var i=0;i<6;i++)c+=s.charAt(Math.floor(Math.random()*s.length));return c}
-window.loyCreate=function(){if(!give)return;var r=give,amt=0,gift='';
- if(gType==='solde'){amt=parseInt($('loyAmt').value,10);if(!(amt>0)){toast('Montant invalide',true);return}}else{gift=$('loyGift').value.trim();if(gift.length<2){toast('Décrivez le cadeau',true);return}}
+window.loyErr=function(m){try{toast(m,true)}catch(e){}var d=$('loyDlg');if(!d)return;var e=$('loyErr');if(!e){e=document.createElement('div');e.id='loyErr';e.style.cssText='margin-top:10px;padding:10px;border-radius:10px;background:#7F1D1D;color:#fff;font-weight:700;font-size:13px;word-break:break-word';var c=d.querySelector('.card');if(c)c.appendChild(e)}e.textContent=m};
+function loyChk(x,what){if(x&&x.ok)return x;var st=x?x.status:0;throw new Error(what+' : '+(st===401||st===403?'permission refusée ('+st+') - reconnectez-vous en admin':st?'erreur '+st:'pas de connexion'))}
+window.loyCreate=function(){if(!give||LOY.creating)return;var r=give,amt=0,gift='';
+ if(gType==='solde'){amt=parseInt($('loyAmt').value,10);if(!(amt>0)){window.loyErr('Montant invalide');return}}else{gift=$('loyGift').value.trim();if(gift.length<2){window.loyErr('Décrivez le cadeau');return}}
  var code=genCode(),nm=nmOf(r.u),val=gType==='solde'?amt.toLocaleString()+' Ar':gift,ms=r.pend[0]||0,ts=Date.now();
  var rec={uid:r.id,nom:nm,type:gType,amt:amt,gift:gift,used:false,ts:ts,ms:ms};
- fetch(DB+'/bonus_codes/'+code+'.json',{method:'PUT',body:JSON.stringify(rec)}).then(function(x){if(!x.ok)throw 0;LOY.codes[code]=rec;
+ var btn=document.querySelector('#loyDlg .gb');if(btn)btn.textContent='Envoi en cours...';LOY.creating=true;
+ var e0=$('loyErr');if(e0)e0.remove();
+ fetch(DB+'/bonus_codes/'+code+'.json',{method:'PUT',body:JSON.stringify(rec)}).then(function(x){loyChk(x,'Création du code');LOY.codes[code]=rec;
   var text="Votre bonus MG STORE est prêt !\nCode : "+code+"\nValeur : "+val+"\n\nPour l'utiliser : Mon compte › Points fidélité › saisissez le code puis appuyez sur Utiliser.\nCe code est personnel et utilisable une seule fois.\n\nVonona ny bonus-nao ! Code : "+code+". Ampidiro ao amin'ny Mon compte › Points fidélité, avy eo tsindrio hoe Utiliser. Indray mandeha ihany no azo ampiasaina.";
   var jobs=[sendClient(r.id,nm,'Votre code bonus est prêt','Code '+code+' ('+val+'). Ouvrez Mon compte › Points fidélité pour l\'utiliser. Vonona ny bonus-nao !',text)];
-  if(ms)jobs.push(fetch(DB+'/loyalty/'+encodeURIComponent(r.id)+'/ms/'+ms+'.json',{method:'PATCH',body:JSON.stringify({rewarded:true,code:code,rewardedAt:ts})}).then(function(){var m=(LOY.loy[r.id]&&LOY.loy[r.id].ms||{})[ms];if(m)m.rewarded=true}));
-  return Promise.all(jobs)}).then(function(){var d=$('loyDlg');if(d)d.querySelector('.card').innerHTML='<h3 style="margin:0 0 8px">Code envoyé</h3><div style="font-size:26px;font-weight:900;letter-spacing:2px;text-align:center;margin:10px 0">'+escH(code)+'</div><small style="color:#94A3B8">Le client a reçu le code par message et notification. Il fonctionne une seule fois.</small><div class=gb style="margin-top:12px" onclick="loyClose()">Fermer</div>';window.loyRender()}).catch(function(){toast('Erreur de connexion',true)})};
+  if(ms)jobs.push(fetch(DB+'/loyalty/'+encodeURIComponent(r.id)+'/ms/'+ms+'.json',{method:'PATCH',body:JSON.stringify({rewarded:true,code:code,rewardedAt:ts})}).then(function(x){if(x&&x.ok){var m=(LOY.loy[r.id]&&LOY.loy[r.id].ms||{})[ms];if(m)m.rewarded=true}}).catch(function(){}));
+  return Promise.all(jobs)}).then(function(){LOY.creating=false;var d=$('loyDlg');if(d)d.querySelector('.card').innerHTML='<h3 style="margin:0 0 8px">Code envoyé</h3><div style="font-size:26px;font-weight:900;letter-spacing:2px;text-align:center;margin:10px 0">'+escH(code)+'</div><small style="color:#94A3B8">Le client a reçu le code par message et notification. Il fonctionne une seule fois.</small><div class=gb style="margin-top:12px" onclick="loyClose()">Fermer</div>';try{toast('Code '+code+' envoyé')}catch(e){}try{window.loyRender()}catch(e){}}).catch(function(err){LOY.creating=false;var b2=document.querySelector('#loyDlg .gb');if(b2)b2.textContent='Créer le code et envoyer au client';window.loyErr((err&&err.message)||'Erreur de connexion')})};
 setTimeout(function(){check()},7000);
 setInterval(function(){var c=$('adminContent');if(c&&c.style.display==='block')check().then(function(){var t=$('tab-loyal');if(t&&t.style.display==='block')window.loyRender()})},90000);
 })();

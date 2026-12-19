@@ -3493,6 +3493,7 @@ html:not([data-theme="dark"]) body #nfModal .nfX{background:rgba(15,23,42,.06)}
 [data-theme="dark"]{--pkimg:#1a1f2c}
 html body #packs#packs .pk .pi,html body #packs#packs .pk .pi.mgW,html body #packs#packs .pk .pi:has(img){background:var(--pkimg)!important}
 html body #packs#packs .pk .pi img,html body #packs#packs .pk .pi.mgW img,html body #packs#packs .pk .pi:has(img) img{background:transparent!important}
+html body #packs#packs .pk .pi:has(img[src*="kgmL1Bzw"]),html body #packs#packs .pk .pi:has(img[src*="fySvZftH"]){background:#000!important}
 @keyframes mgUp{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
 .mgAn{animation:mgUp .45s cubic-bezier(.2,.8,.25,1) backwards}
 </style>
@@ -3524,6 +3525,7 @@ function fix(im){
  var u=im.getAttribute('src')||'',dd=DEC[u];if(!dd){for(var k in C){if(C[k]===u){dd={t:'t'};break}}}
  if(!dd||dd.t==='x')return;var p=im.parentElement;if(!p)return;
  var col=dd.t==='c'?dd.bg:'var(--pkimg)';
+ if(/kgmL1Bzw|fySvZftH/.test(u))col='#000';
  if(p.style.getPropertyValue('background')!==col||p.style.getPropertyPriority('background')!=='important')p.style.setProperty('background',col,'important');
  if(im.style.getPropertyValue('background')!=='transparent')im.style.setProperty('background','transparent','important');
 }
