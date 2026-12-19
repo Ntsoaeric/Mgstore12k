@@ -1313,6 +1313,14 @@ html body #cartBar .cbBtn{background:#fff;color:#C8101F;padding:12px 18px;border
 <div class="wActs"><div onclick="openRech()"><span class="a1"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Dépôt</div><div onclick="openRetrait()"><span><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>Retrait</div><div onclick="wToggleEye()"><span><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><u id="wEyeT">Masquer</u></div><div onclick="openActivity()"><span><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg></span>Historique</div></div>
 
 <div class="accStats" style="margin-top:12px"><div><b id="accCmd">0</b><span>Commandes</span></div><div><b id="accTot">0 Ar</b><span>Total livré</span></div></div>
+<div class="loyCard" id="loyCard" style="display:none">
+<div class="loyTop"><span class="loyIc"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><div class="loyTt"><b>Points fidélité</b><small>1 commande livrée = 1 point</small></div><div class="loyPts"><b id="loyN">0</b><span>/ <i id="loyG">100</i></span></div></div>
+<div class="loyBar"><i id="loyFill"></i></div>
+<div class="loyHint" id="loyHint"></div>
+<div class="loyCode"><input id="loyIn" placeholder="Code bonus (ex : MG-AB12CD)" maxlength="12" autocapitalize="characters" autocomplete="off"><button type="button" id="loyBtn" onclick="loyUse()">Utiliser</button></div>
+<div class="loyList" id="loyList"></div>
+<div class="loyInfo">À chaque palier de points, MG STORE vous offre un bonus. Vous recevez un message et une notification, puis un code personnel à saisir ici (utilisable une seule fois).</div>
+</div>
 <h2 class="supH mgHh">Besoin d'aide ?</h2>
 <div class="mgHl" role="button" onclick="mgGo('wa','Bonjour MG STORE, j\'ai besoin d\'aide !')"><span class="mgHi"><svg class="i"><use href="#chat"/></svg></span><span class="mgHt"><b>WhatsApp</b><small>Support 7j/7</small></span><span class="mgHc">›</span></div>
 <div class="mgHl" role="button" onclick="mgGo('fb')"><span class="mgHi"><svg class="i f"><use href="#fb"/></svg></span><span class="mgHt"><b>Facebook</b><small>Page MG STORE</small></span><span class="mgHc">›</span></div>
@@ -1885,7 +1893,7 @@ function supTime(ts){if(!ts)return'';var d=new Date(ts),n=new Date(),p=function(
 function supGrow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,110)+'px'}
 function supFetch(cb){var dev=devId();
 fetch(DB+'/messages.json?orderBy=%22dev%22&equalTo=%22'+encodeURIComponent(dev)+'%22').then(function(r){return r.json()}).then(function(v){if(v&&v.error)throw 0;cb(v)}).catch(function(){fetch(DB+'/messages.json').then(function(r){return r.json()}).then(cb).catch(function(){cb(undefined)})})}
-function supList(val){var dev=devId();if(!val)return[];return Object.keys(val).map(function(k){return val[k]}).filter(function(m){return m&&m.dev==dev}).sort(function(a,b){return(a.ts||0)-(b.ts||0)})}
+function supList(val){var dev=devId();if(!val)return[];return Object.keys(val).map(function(k){var o=val[k];if(o&&typeof o==='object')o._k=k;return o}).filter(function(m){return m&&m.dev==dev}).sort(function(a,b){return(a.ts||0)-(b.ts||0)})}
 var SUPD=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],SUPM=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'],SUPORD=[],supOrdT=0;
 function supDay(ts){var d=new Date(ts);return SUPD[d.getDay()]+' '+d.getDate()+' '+SUPM[d.getMonth()]}
 function supHM(ts){if(!ts)return'';var d=new Date(ts),p=function(x){return('0'+x).slice(-2)};return p(d.getHours())+':'+p(d.getMinutes())}
@@ -1894,7 +1902,7 @@ if(!u&&!refs.length){SUPORD=[];cb();return}
 fetch(DB+'/commandes.json').then(function(r){return r.json()}).then(function(v){SUPORD=[];if(v)Object.keys(v).forEach(function(k){var o=v[k];if(o&&o.done&&!o.annule&&!o.achat&&((u&&o.uid==u.id)||refs.some(function(r){return norm(r)==norm(o.r)})))SUPORD.push({ts:o.doneAt||o.ts||0,o:o})});cb()}).catch(function(){cb()})}
 function supRender(list){var box=$('supThread'),ev=[];
 list.forEach(function(m,i){if(m.auto)return;var t=String(m.message||'').replace(/^\[SUPPORT\]\s*/,'');
-if(t)ev.push({ts:m.ts,h:'<div class="sb me'+(m.img&&supImg(m.img)?' hasImg':'')+'">'+(m.img&&supImg(m.img)?'<img class="sim" alt="Sary" src="'+supImg(m.img)+'">':'<span>'+esc(t)+'</span>')+'<span class="st">'+esc(supHM(m.ts))+'</span></div>'});
+if(t)ev.push({ts:m.ts,h:'<div class="sb me'+(m.img&&supImg(m.img)?' hasImg':'')+'" data-k="'+esc(m._k||'')+'">'+(m.img&&supImg(m.img)?'<img class="sim" alt="Sary" src="'+supImg(m.img)+'">':'<span>'+esc(t)+'</span>')+'<span class="st">'+esc(supHM(m.ts))+'</span></div>'});
 var au=supAM()[m.ts];if(au)ev.push({ts:m.ts+1,h:'<div class="sb ad"><b>MG STORE</b><span>'+esc(au.r)+'</span><span class="st">'+esc(supHM(au.t))+'</span></div>'});
 if(m.replyImg)ev.push({ts:m.replyAt||m.ts+2,h:'<div class="sb ad hasImg"><img class="sim" data-ri="'+esc(m.replyImg)+'" alt="Sary"><span class="st">'+esc(supHM(m.replyAt))+'</span></div>'});if(m.reply&&!(m.replyImg&&m.reply==='\ud83d\udcf7 Image'))ev.push({ts:(m.replyAt||m.ts+2)+1,h:'<div class="sb ad"><b>MG STORE</b><span>'+esc(m.reply)+'</span><span class="st">'+esc(supHM(m.replyAt))+'</span></div>'})});
 SUPORD.forEach(function(x){var o=x.o,ref=String(o.r||'').slice(-6);ev.push({ts:x.ts,h:'<div class="sb ok"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Commande effectuée · #'+esc(ref)+'</b><span>Votre recharge '+esc(String(o.jeu||'').toUpperCase())+' ('+esc(String(o.pack||'').split(/\s*,\s*/)[0])+') a été livrée. Merci de votre confiance !</span><span class="st">'+esc(supHM(x.ts))+'</span></div>'})});
@@ -2323,7 +2331,7 @@ function nfSyncUser(){try{if(window.AndroidBridge&&AndroidBridge.setUser)Android
 function nfFetch(){nfSyncUser();var uid=nfUid(),q='?orderBy=%22%24key%22&limitToLast=30';
 Promise.all([fetch(DB+'/notifs.json'+q).then(function(r){return r.json()}).catch(function(){return null}),uid?fetch(DB+'/unotifs/'+encodeURIComponent(uid)+'.json'+q).then(function(r){return r.json()}).catch(function(){return null}):Promise.resolve(null),fetch(DB+'/appupdate.json').then(function(r){return r.json()}).catch(function(){return null})]).then(function(res){
 var upOk=false;try{var _u=res[2],_c=localStorage.getItem('mg_ver');upOk=!!(_u&&_u.v)&&(_c===null||_c===String(_u.v))}catch(e){}
-var l=[];nfPromos(l);nfWelcome(l);[res[0],res[1]].forEach(function(v,i){if(v&&!v.error)Object.keys(v).forEach(function(k){var n=v[k];if(n&&n.title&&!(upOk&&n.title==='Nouvelle mise à jour')&&(n.ts||0)>NF.clr&&Date.now()-(n.ts||0)<864e5){n.k=(i?'u':'g')+k;l.push(n)}})});
+var l=[];nfPromos(l);nfWelcome(l);[res[0],res[1]].forEach(function(v,i){if(v&&!v.error)Object.keys(v).forEach(function(k){var n=v[k];if(n&&n.title&&!(upOk&&n.title==='Nouvelle mise à jour')&&(n.ts||0)>NF.clr&&Date.now()-(n.ts||0)<(n.type==='loyal'?6048e5:864e5)){n.k=(i?'u':'g')+k;l.push(n)}})});
 l=l.filter(function(n){return !NF.del[n.k]});
 l.sort(function(a,b){return(b.ts||0)-(a.ts||0)});
 (function(){var m={},r=[];l.forEach(function(n){var sg=(n.title||'')+'|'+(n.body||'');if(m[sg]){(m[sg].alt=m[sg].alt||[]).push(n.k)}else{m[sg]=n;r.push(n)}});l=r})();
@@ -2333,7 +2341,7 @@ if(first||mx>seen){NF.seen=String(Math.max(mx,seen));nfSave()}
 NF.list=l;nfBadge();if($('nfModal').classList.contains('open'))nfRender();
 if(fresh.length){try{mgChime(fresh[0].title,'MG STORE')}catch(e){}toast(fresh[0].title,'ok')}})}
 function nfPromos(l){try{var now=NOW();Object.keys(PROMO||{}).forEach(function(k){var p=PROMO[k];if(!p||!(p.pct>0)||(p.end&&p.end<=now))return;var g=p.game||k,tg=p.label||(p.packs&&p.packs.length?(g=='ALL'?'':g+' : ')+p.packs.join(', '):p.cat?g+' - '+p.cat:(g=='ALL'?'Tous les jeux':g));var ts=parseInt(String(k).slice(1),36);if(!(ts>1e12&&ts<2e12))ts=p.ts||(now-60000);if(ts<=NF.clr||Date.now()-ts>864e5)return;l.push({title:'Promo -'+Number(p.pct)+'%',body:tg+(p.end?' · jusqu\'au '+fmtOd(p.end):''),type:'promo',go:{game:p.game||'',cat:p.cat||''},ts:ts,k:'pr'+k+'_'+p.pct+'_'+(p.end||0)})})}catch(e){}}
-function nfPrune(){var t=Date.now()-864e5;NF.list=(NF.list||[]).filter(function(n){return n.type==='welcome'||(n.ts||0)>t})}
+function nfPrune(){var t=Date.now()-864e5;NF.list=(NF.list||[]).filter(function(n){return n.type==='welcome'||(n.type==='loyal'&&(n.ts||0)>Date.now()-6048e5)||(n.ts||0)>t})}
 setInterval(function(){try{nfBadge();if($('nfModal').classList.contains('open'))nfRender()}catch(e){}},60000);
 function nfBadge(){nfPrune();var n=NF.list.filter(function(x){return !NF.read[x.k]}).length,b=$('nfBd');if(!b)return;b.textContent=n>9?'9+':String(n);b.style.display=n?'flex':'none'}
 function nfAgo(ts){var d=Date.now()-ts,h=Math.floor(d/36e5);if(d<6e4)return "à l'instant";if(h<1)return 'il y a '+Math.floor(d/6e4)+' min';if(h<24)return 'il y a '+h+' h';return new Date(ts).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}
@@ -2422,7 +2430,7 @@ function syncDev(){try{if(window.AndroidBridge&&AndroidBridge.setDev)AndroidBrid
 setTimeout(syncDev,2000);setInterval(syncDev,30000);
 var K='mg_ver',APK='https://mgstoreweb.vercel.app/telecharger.html';
 function isApp(){return /MGStoreApp/.test(navigator.userAgent)}
-function forceUpd(u){if(document.getElementById('updForce'))return;
+function forceUpd(u){if(document.getElementById('updForce')||isApp()||window.AndroidBridge)return;
 if(!document.getElementById('updForceCss')){var st=document.createElement('style');st.id='updForceCss';st.textContent='#updForce{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:24px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#updForce .uf{width:100%;max-width:380px;background:var(--card,#131C2E);color:var(--text,#F1F5F9);border:1px solid var(--border,#223049);border-radius:28px;padding:28px 22px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}#updForce .ufi{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:var(--accent-soft,#2A1519);color:var(--accent,#EF4444);display:flex;align-items:center;justify-content:center}#updForce h3{margin:0 0 10px;font-size:22px;font-weight:800;line-height:1.25}#updForce p{margin:0 0 22px;font-size:14.5px;line-height:1.5;color:var(--sub,#94A3B8)}#updForce button{width:100%;border:0;border-radius:16px;padding:16px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--accent,#EF4444),var(--accent-d,#DC2626));cursor:pointer}#updForce button:disabled{opacity:.7}';document.head.appendChild(st)}
 var d=document.createElement('div');d.id='updForce';
 var msg=u.msg?String(u.msg).replace(/[<>&]/g,''):'Une nouvelle version de MG STORE est prête. Mettez à jour pour profiter des dernières améliorations.';
@@ -2435,7 +2443,7 @@ window.__updDone=function(){try{if(prev===null)localStorage.removeItem(K);else l
 try{if(window.AndroidBridge&&AndroidBridge.applyUpdate){AndroidBridge.applyUpdate();return}}catch(e){}
 var url=u.url||APK;try{if(window.AndroidBridge&&AndroidBridge.openUrl){AndroidBridge.openUrl(url);return}}catch(e){}window.open(url,'_blank')};
 document.body.appendChild(d)}
-function showUpd(u){if(document.getElementById('updForce'))return;if(isApp()||window.AndroidBridge){forceUpd(u);return}if(document.getElementById('updBn'))return;var d=document.createElement('div');d.id='updBn';
+function showUpd(u){if(document.getElementById('updForce'))return;if(isApp()||window.AndroidBridge||(typeof isApkWebView==='function'&&isApkWebView()))return;if(document.getElementById('updBn'))return;var d=document.createElement('div');d.id='updBn';
 var lg=(window.IMAGES&&IMAGES.logo)||'icon-192.png';
 d.innerHTML='<img src="'+lg+'" alt=""><div><b>Mise à jour disponible</b><span>'+(u.msg?String(u.msg).replace(/[<>&]/g,''):'Une nouvelle version de MG STORE est prête.')+'</span></div><button type="button">Mettre à jour</button><i>×</i>';
 d.querySelector('i').onclick=function(){d.remove()};
@@ -3490,36 +3498,149 @@ html body #packs#packs .pk .pi img,html body #packs#packs .pk .pi.mgW img,html b
 </style>
 <script id="mgThemeFix2js">
 (function(){
-var C={},DONE={};
-function proc(im){
+var C={},DEC={};
+function prep(im){
+ var u=im.getAttribute('src')||'';if(!u)return;
+ if(C[u]&&im.getAttribute('src')===u){im.src=C[u];return}
+ if(DEC[u])return;
+ if(!im.complete||!im.naturalWidth){if(!im.dataset.mgl){im.dataset.mgl=1;im.addEventListener('load',function(){delete im.dataset.mgl;go()},{once:true})}return}
  try{
-  var u=im.currentSrc||im.src;if(!u||DONE[u]||im.dataset.mgt)return;
-  if(C[u]){im.dataset.mgt='1';im.src=C[u];return}
-  if(!im.complete||!im.naturalWidth)return;
-  var w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,240/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
+  var w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,240/Math.max(w,h));w=Math.max(1,Math.round(w*k));h=Math.max(1,Math.round(h*k));
   var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.drawImage(im,0,0,w,h);
   var d=x.getImageData(0,0,w,h),a=d.data;
-  var px=[[1,1],[w-2,1],[1,h-2],[w-2,h-2]].map(function(p){var i=(p[1]*w+p[0])*4;return[a[i],a[i+1],a[i+2],a[i+3]]});
-  if(px.some(function(p){return p[3]<200}))return;
+  var px=[[1,1],[w-2,1],[1,h-2],[w-2,h-2],[Math.floor(w/2),1],[Math.floor(w/2),h-2]].map(function(p){var i=(p[1]*w+p[0])*4;return[a[i],a[i+1],a[i+2],a[i+3]]});
+  if(px.some(function(p){return p[3]<200})){DEC[u]={t:'t'};return}
   var lum=px.map(function(p){return(p[0]+p[1]+p[2])/3}),mx=Math.max.apply(0,lum),mn=Math.min.apply(0,lum);
-  var mode=mx<45?'b':(mn>235?'w':'');if(!mode)return;
-  for(var i=0;i<a.length;i+=4){
-   var r=a[i],g=a[i+1],b=a[i+2];
-   if(mode==='b'){var al=Math.max(r,g,b);al=al<14?0:Math.min(255,al*1.15);if(al>0){var f=255/Math.max(r,g,b);a[i]=Math.min(255,r*f);a[i+1]=Math.min(255,g*f);a[i+2]=Math.min(255,b*f)}a[i+3]=al}
-   else{var m=Math.min(r,g,b),al2=255-m;al2=al2<12?0:Math.min(255,al2*1.1);if(al2>0){var q=255/al2;a[i]=Math.max(0,255-(255-r)*q);a[i+1]=Math.max(0,255-(255-g)*q);a[i+2]=Math.max(0,255-(255-b)*q)}a[i+3]=al2}
-  }
-  x.putImageData(d,0,0);var o=c.toDataURL('image/png');C[u]=o;DONE[o]=1;im.dataset.mgt='1';im.src=o;
- }catch(e){}
+  var mode=mx<48?'b':(mn>232?'w':'');
+  if(!mode){var sp=0,r0=px[0];px.forEach(function(p){sp=Math.max(sp,Math.abs(p[0]-r0[0])+Math.abs(p[1]-r0[1])+Math.abs(p[2]-r0[2]))});
+   DEC[u]=sp<60?{t:'c',bg:'rgb('+r0[0]+','+r0[1]+','+r0[2]+')'}:{t:'x'};return}
+  for(var i=0;i<a.length;i+=4){var r=a[i],g=a[i+1],b=a[i+2];
+   if(mode==='b'){var m=Math.max(r,g,b),al=m<14?0:Math.min(255,m*1.15);if(m>0){var f=255/m;a[i]=Math.min(255,r*f);a[i+1]=Math.min(255,g*f);a[i+2]=Math.min(255,b*f)}a[i+3]=al}
+   else{var n=Math.min(r,g,b),q=255-n,al2=q<12?0:Math.min(255,q*1.1);if(q>0){var z=255/q;a[i]=Math.max(0,255-(255-r)*z);a[i+1]=Math.max(0,255-(255-g)*z);a[i+2]=Math.max(0,255-(255-b)*z)}a[i+3]=al2}}
+  x.putImageData(d,0,0);C[u]=c.toDataURL('image/png');DEC[u]={t:'t'};im.src=C[u];
+ }catch(e){DEC[u]={t:'x'}}
 }
-function scan(){var l=document.querySelectorAll('#packs .pk .pi img');Array.prototype.forEach.call(l,function(im){if(DONE[im.src]){return}if(im.complete)proc(im);else im.addEventListener('load',function(){proc(im)},{once:true})})}
-var P=document.getElementById('packs');
-if(P){var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(scan,30)}).observe(P,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});}
-setInterval(scan,1200);scan();
+function fix(im){
+ var u=im.getAttribute('src')||'',dd=DEC[u];if(!dd){for(var k in C){if(C[k]===u){dd={t:'t'};break}}}
+ if(!dd||dd.t==='x')return;var p=im.parentElement;if(!p)return;
+ var col=dd.t==='c'?dd.bg:'var(--pkimg)';
+ if(p.style.getPropertyValue('background')!==col||p.style.getPropertyPriority('background')!=='important')p.style.setProperty('background',col,'important');
+ if(im.style.getPropertyValue('background')!=='transparent')im.style.setProperty('background','transparent','important');
+}
+var busy=false;
+function go(){if(busy)return;busy=true;try{Array.prototype.forEach.call(document.querySelectorAll('#packs .pk .pi img'),function(im){prep(im);fix(im)})}catch(e){}busy=false}
+var P=document.getElementById('packs'),t=0;
+if(P)new MutationObserver(function(){clearTimeout(t);t=setTimeout(go,40)}).observe(P,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style']});
+setInterval(go,1000);go();
 /* animation d'entrée */
-function anim(id){var e=document.getElementById(id);if(!e)return;var ch=Array.prototype.slice.call(e.children);ch.forEach(function(c,i){c.classList.remove('mgAn');void c.offsetWidth;c.style.animationDelay=(i*70)+'ms';c.classList.add('mgAn')});
- var pk=e.querySelectorAll('#packs .pk');Array.prototype.forEach.call(pk,function(c,i){c.classList.remove('mgAn');void c.offsetWidth;c.style.animationDelay=(180+Math.min(i,10)*55)+'ms';c.classList.add('mgAn')})}
+function anim(id){var e=document.getElementById(id);if(!e)return;Array.prototype.forEach.call(e.children,function(c,i){c.classList.remove('mgAn');void c.offsetWidth;c.style.animationDelay=(i*70)+'ms';c.classList.add('mgAn')});
+ Array.prototype.forEach.call(e.querySelectorAll('#packs .pk'),function(c,i){c.classList.remove('mgAn');void c.offsetWidth;c.style.animationDelay=(180+Math.min(i,10)*55)+'ms';c.classList.add('mgAn')})}
 ['pageGame','pageHome'].forEach(function(id){var e=document.getElementById(id);if(!e)return;var was=e.style.display!=='none';new MutationObserver(function(){var on=e.style.display!=='none';if(on&&!was)anim(id);was=on}).observe(e,{attributes:true,attributeFilter:['style']})});
-var cats=document.getElementById('cats');if(cats)cats.addEventListener('click',function(){setTimeout(function(){var pk=document.querySelectorAll('#packs .pk');Array.prototype.forEach.call(pk,function(c,i){c.classList.remove('mgAn');void c.offsetWidth;c.style.animationDelay=(Math.min(i,10)*45)+'ms';c.classList.add('mgAn')})},30)});
+var cats=document.getElementById('cats');if(cats)cats.addEventListener('click',function(){setTimeout(function(){Array.prototype.forEach.call(document.querySelectorAll('#packs .pk'),function(c,i){c.classList.remove('mgAn');void c.offsetWidth;c.style.animationDelay=(Math.min(i,10)*45)+'ms';c.classList.add('mgAn')})},30)});
+})();
+</script>
+<style id="mgMsgCss">
+#supThread .sb.me[data-k]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#mgMsgAct{position:fixed;inset:0;z-index:2147483300;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:24px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:mgUp .2s ease both}
+#mgMsgAct .ma{width:100%;max-width:300px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:22px;padding:8px;box-shadow:0 20px 50px -10px rgba(0,0,0,.5)}
+#mgMsgAct .ma button{display:block;width:100%;border:0;background:none;color:var(--text);font:700 15px system-ui,sans-serif;padding:15px 16px;border-radius:14px;text-align:left;cursor:pointer}
+#mgMsgAct .ma button:active{background:var(--box)}
+#mgMsgAct .ma button.rd{color:#ef4444}
+#mgMsgAct .ma textarea{width:100%;box-sizing:border-box;min-height:90px;border:1px solid var(--border);background:var(--input);color:var(--text);border-radius:14px;padding:12px;font:14px/1.4 system-ui,sans-serif;resize:none;margin:6px 0}
+#mgMsgAct .mr{display:flex;gap:8px}#mgMsgAct .mr button{text-align:center;background:var(--box)}#mgMsgAct .mr button.ok{background:var(--accent);color:#fff}
+</style>
+<script id="mgMsgJs">
+(function(){
+var T=document.getElementById('supThread');if(!T)return;
+var tm=null,sx=0,sy=0;
+function close(){var o=document.getElementById('mgMsgAct');if(o)o.remove()}
+function done(){try{supLast=''}catch(e){}try{supPoll(true)}catch(e){}}
+function del(k,b){fetch(DB+'/messages/'+k+'.json',{method:'DELETE'}).then(function(r){if(!r.ok)throw 0;if(b&&b.remove)b.remove();toast('Message supprimé','ok');done()}).catch(function(){toast('Impossible de supprimer','err')})}
+function edit(k,txt){fetch(DB+'/messages/'+k+'.json',{method:'PATCH',body:JSON.stringify({message:'[SUPPORT] '+txt,edited:true})}).then(function(r){if(!r.ok)throw 0;toast('Message modifié','ok');done()}).catch(function(){toast('Impossible de modifier','err')})}
+function menu(b){
+ if(document.getElementById('mgMsgAct'))return;var k=b.dataset.k;if(!k)return;
+ var img=b.classList.contains('hasImg'),sp=b.querySelector('span:not(.st)'),txt=sp?sp.textContent:'';
+ var o=document.createElement('div');o.id='mgMsgAct';
+ o.innerHTML='<div class="ma">'+(img?'':'<button class="md">Modifier</button>')+'<button class="rd mx">Supprimer</button></div>';
+ o.addEventListener('click',function(e){if(e.target===o)close()});
+ document.body.appendChild(o);
+ try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
+ o.querySelector('.mx').onclick=function(){close();del(k,b)};
+ var m=o.querySelector('.md');if(m)m.onclick=function(){var c=o.querySelector('.ma');c.innerHTML='<textarea maxlength="500"></textarea><div class="mr"><button class="no">Annuler</button><button class="ok">Enregistrer</button></div>';var ta=c.querySelector('textarea');ta.value=txt;ta.focus();c.querySelector('.no').onclick=close;c.querySelector('.ok').onclick=function(){var v=ta.value.trim();if(v.length<1){toast('Écrivez votre message','err');return}close();edit(k,v)}}
+}
+function start(e){var b=e.target.closest&&e.target.closest('.sb.me[data-k]');if(!b||!b.dataset.k)return;var p=e.touches?e.touches[0]:e;sx=p.clientX;sy=p.clientY;clearTimeout(tm);tm=setTimeout(function(){menu(b)},520)}
+function cancel(){clearTimeout(tm)}
+T.addEventListener('touchstart',start,{passive:true});
+T.addEventListener('touchmove',function(e){var p=e.touches[0];if(Math.abs(p.clientX-sx)>10||Math.abs(p.clientY-sy)>10)cancel()},{passive:true});
+T.addEventListener('touchend',cancel);T.addEventListener('touchcancel',cancel);
+T.addEventListener('mousedown',start);T.addEventListener('mouseup',cancel);T.addEventListener('mouseleave',cancel);
+T.addEventListener('contextmenu',function(e){var b=e.target.closest&&e.target.closest('.sb.me[data-k]');if(b){e.preventDefault();menu(b)}});
+})();
+</script>
+<style id="mgLoyCss">
+.loyCard{margin-top:12px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:14px;box-shadow:var(--sh)}
+.loyTop{display:flex;align-items:center;gap:12px}
+.loyIc{width:42px;height:42px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+.loyIc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.loyTt{flex:1;min-width:0}.loyTt b{display:block;font-size:15px}.loyTt small{color:var(--sub);font-size:12px}
+.loyPts{text-align:right;font-weight:800}.loyPts b{font-size:26px;line-height:1}.loyPts span{color:var(--sub);font-size:13px}.loyPts i{font-style:normal}
+.loyBar{height:9px;border-radius:6px;background:var(--box);margin:12px 0 8px;overflow:hidden}
+.loyBar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#EF2B3C,#FBBF24);transition:width .6s cubic-bezier(.2,.8,.25,1)}
+.loyHint{font-size:12.5px;color:var(--sub);line-height:1.45}
+.loyHint.ok{color:#16a34a;font-weight:700}
+.loyCode{display:flex;gap:8px;margin-top:12px}
+.loyCode input{flex:1;min-width:0;height:46px;border-radius:14px;border:1px solid var(--border);background:var(--input);color:var(--text);padding:0 14px;font:700 14px system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase}
+.loyCode button{height:46px;padding:0 18px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-d));color:#fff;font:800 14px system-ui,sans-serif;cursor:pointer}
+.loyCode button:disabled{opacity:.6}
+.loyList{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.loyList span{padding:8px 12px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font:800 12.5px system-ui,sans-serif;cursor:pointer}
+.loyInfo{margin-top:10px;font-size:11.5px;color:var(--sub);line-height:1.5}
+</style>
+<script id="mgLoyJs">
+(function(){
+var G=100,busy=false;
+function g(i){return document.getElementById(i)}
+function uid(){try{var u=authSession();return u&&u.id?String(u.id):''}catch(e){return''}}
+function gj(p){return fetch(DB+p).then(function(r){return r.json()}).then(function(v){return(v&&v.error)?null:v})}
+function val(c){return c.type==='cadeau'?(c.gift||'Cadeau'):(Number(c.amt)||0).toLocaleString()+' Ar'}
+function mtxt(nm,n){var p=(nm.split(' ')[0])||'';return "Félicitations "+p+" !\nVous avez atteint "+n+" points de fidélité ("+n+" commandes livrées).\n\nBonus : MG STORE vous offre un cadeau. Notre équipe vous envoie votre code bonus dans cette conversation.\nPour l'utiliser : Mon compte › Points fidélité › saisissez le code puis appuyez sur Utiliser.\nLe code est personnel et utilisable une seule fois.\n\nArahaba "+p+" ! Nahatratra "+n+" point ianao. Hahazo code bonus eto amin'ny resaka eto ianao. Ampidiro ao amin'ny Mon compte › Points fidélité ilay code, avy eo tsindrio hoe Utiliser. Indray mandeha ihany no azo ampiasaina ny code."}
+function mk(u,m,n){var nm=((u.prenom||'')+' '+(u.nom||'')).trim()||'Client',ts=Date.now();
+ return fetch(DB+'/loyalty/'+encodeURIComponent(u.id)+'/ms/'+m+'.json',{method:'PUT',body:JSON.stringify({ts:ts,nom:nm,pts:n,seen:false,by:'client'})}).then(function(r){if(!r.ok)throw 0;
+  fetch(DB+'/unotifs/'+encodeURIComponent(u.id)+'.json',{method:'POST',body:JSON.stringify({title:'Félicitations ! '+n+' points atteints',body:'Vous avez atteint '+n+' points de fidélité. Ouvrez Messages pour découvrir votre bonus. Arahaba ! Nahatratra '+n+' point ianao.',type:'loyal',ts:ts})}).catch(function(){});
+  fetch(DB+'/messages.json',{method:'POST',body:JSON.stringify({tel:'MG STORE',dev:'u_'+u.id,pseudo:nm,id:'',jeu:'SUPPORT',message:'',reply:mtxt(nm,n),replied:true,replyAt:ts,adminOnly:true,d:new Date().toLocaleString(),ts:ts+1})}).catch(function(){})})}
+function paint(n,pend,codes){var c=g('loyCard');if(!c)return;c.style.display='';var cur=n%G;g('loyN').textContent=n;g('loyG').textContent=(Math.floor(n/G)+1)*G;g('loyFill').style.width=Math.round(cur/G*100)+'%';
+ var h=g('loyHint'),left=G-cur;
+ if(pend){h.className='loyHint ok';h.textContent='Palier atteint ! MG STORE prépare votre bonus : votre code arrive dans Messages.'}
+ else{h.className='loyHint';h.textContent='Plus que '+left+' commande'+(left>1?'s':'')+' livrée'+(left>1?'s':'')+' pour votre prochain bonus.'}
+ var l=g('loyList');l.innerHTML=(codes||[]).map(function(x){return '<span data-c="'+x.k+'">'+x.k+' · '+val(x)+'</span>'}).join('');
+ Array.prototype.forEach.call(l.children,function(e){e.onclick=function(){g('loyIn').value=e.dataset.c}})}
+window.loyLoad=function(){var id=uid(),c=g('loyCard');if(!id){if(c)c.style.display='none';return}if(busy)return;busy=true;
+ var u=authSession();
+ Promise.all([gj('/loyalty_cfg.json').catch(function(){return null}),
+  gj('/commandes.json?orderBy=%22uid%22&equalTo=%22'+encodeURIComponent(id)+'%22').then(function(v){if(v===null)throw 0;return v}).catch(function(){return gj('/commandes.json')}),
+  gj('/loyalty/'+encodeURIComponent(id)+'.json').catch(function(){return null}),
+  gj('/bonus_codes.json?orderBy=%22uid%22&equalTo=%22'+encodeURIComponent(id)+'%22').then(function(v){if(v===null)throw 0;return v}).catch(function(){return gj('/bonus_codes.json')})
+ ]).then(function(r){if(r[0]&&r[0].goal>0)G=Number(r[0].goal);
+  var n=0;Object.keys(r[1]||{}).forEach(function(k){var o=r[1][k];if(o&&o.uid===id&&o.done&&!o.annule&&!o.achat)n++});
+  var have=(r[2]&&r[2].ms)||{},top=Math.floor(n/G),jobs=[],newest=0;
+  for(var m=1;m<=top;m++)if(!have[m]){newest=m;have[m]={rewarded:false};jobs.push(mk({id:id,prenom:u.prenom,nom:u.nom},m,m*G))}
+  var codes=[];Object.keys(r[3]||{}).forEach(function(k){var x=r[3][k];if(x&&x.uid===id&&!x.used){x.k=k;codes.push(x)}});
+  var pend=Object.keys(have).some(function(m){return have[m]&&!have[m].rewarded});
+  paint(n,pend,codes);return Promise.all(jobs)}).catch(function(){}).then(function(){busy=false})};
+window.loyUse=function(){var id=uid();if(!id){toast('Connectez-vous','err');return}var code=(g('loyIn').value||'').trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');if(code.length<6){toast('Saisissez votre code bonus','err');return}
+ var b=g('loyBtn');if(b.disabled)return;b.disabled=true;var u=authSession();
+ gj('/bonus_codes/'+encodeURIComponent(code)+'.json').then(function(c){
+  if(!c){toast('Code invalide','err');return}
+  if(c.uid!==id){toast("Ce code n'est pas pour votre compte",'err');return}
+  if(c.used){toast('Code déjà utilisé','err');return}
+  var nm=((u.prenom||'')+' '+(u.nom||'')).trim(),ts=Date.now(),p;
+  if(c.type==='cadeau'){p=fetch(DB+'/messages.json',{method:'POST',body:JSON.stringify({tel:devLabel(),dev:devId(),pseudo:supUser(),id:'',jeu:'SUPPORT',message:'[SUPPORT] Cadeau bonus utilisé : '+code+' - '+(c.gift||''),d:new Date().toLocaleString(),replied:false,ts:ts})})}
+  else{p=fetch(DB+'/wallet_tx/bonus_'+code.replace(/-/g,'')+'.json',{method:'PUT',body:JSON.stringify({type:'bonus',amt:Number(c.amt)||0,meth:'BONUS',ref:code,uid:id,nom:nm,email:u.email||'',status:'ok',ts:ts,d:new Date().toLocaleString()})})}
+  return p.then(function(r){if(!r.ok)throw 0;return fetch(DB+'/bonus_codes/'+encodeURIComponent(code)+'.json',{method:'PATCH',body:JSON.stringify({used:true,usedAt:ts,usedBy:id})})}).then(function(){
+   g('loyIn').value='';toast(c.type==='cadeau'?'Cadeau validé ! MG STORE vous contactera.':'Bonus ajouté : '+val(c),'ok');
+   try{wFetch(function(l){if(l){hdrBal(l);wPaint(l)}})}catch(e){}window.loyLoad()})
+ }).catch(function(){toast('Erreur de connexion','err')}).then(function(){b.disabled=false})};
+var _om=window.openModal;if(typeof _om==='function')window.openModal=function(id){var r=_om.apply(this,arguments);if(id==='accModal')setTimeout(window.loyLoad,50);return r};
 })();
 </script>
 </body></html>
