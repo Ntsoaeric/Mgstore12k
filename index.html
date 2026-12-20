@@ -1104,15 +1104,29 @@ html body #nvU img.nvav{width:24px!important;height:24px!important;border-radius
 html body #nfModal #nfList .nfI .nfX{padding:0!important;overflow:hidden;background:none!important;border:2px solid #E11D2E;border-radius:50%;width:40px!important;height:40px!important;pointer-events:none;box-shadow:0 0 14px -4px rgba(239,43,58,.7)}
 html body #nfModal #nfList .nfI .nfX img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 /* réduction visible + footer CGU */
-html body .pk .pct{display:flex;flex-direction:column;align-items:center;line-height:1;padding:6px 10px 5px;border-radius:12px;background:linear-gradient(145deg,#ff4a58,#c9101f);color:#fff;border:1.5px solid rgba(255,255,255,.4);box-shadow:0 6px 16px -4px rgba(239,43,58,.75);top:8px;right:8px}
-html body .pk .pct b{font-size:16px;font-weight:900;letter-spacing:-.3px}
-html body .pk .pct small{font-size:7.5px;font-weight:800;letter-spacing:.7px;margin-top:3px;opacity:.95}
-html body #packs.L .pk .pct{padding:4px 8px;border-radius:10px;top:-8px}
-html body #packs.L .pk .pct b{font-size:12px}html body #packs.L .pk .pct small{display:none}
+html body #packs .pk .pct,html body #packs.L .pk .pct{display:flex!important;flex-direction:column;align-items:center;line-height:1!important;padding:5px 9px 4px!important;border-radius:11px!important;background:linear-gradient(145deg,#ff3b4a,#d1101f)!important;color:#fff!important;border:0!important;box-shadow:0 4px 12px -3px rgba(239,43,58,.7);top:8px!important;right:8px!important;left:auto!important;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+html body #packs .pk .pct b{font-size:14px;font-weight:900;color:#fff!important;letter-spacing:0}
+html body #packs .pk .pct small{font-size:7.5px;font-weight:800;letter-spacing:.6px;margin-top:2px;color:#fff!important;opacity:1}
+html body #packs.L .pk .pct{top:-8px!important;right:auto!important;left:6px!important;padding:3px 8px 3px!important}
+html body #packs.L .pk .pct small{display:none}
+html body #packs .pk.so .pct{background:#64748b!important}
+.foot .ftC{display:block;margin-bottom:10px;font-size:12.5px;color:var(--sub)}
 .foot{margin-top:22px;padding-bottom:6px}
 .foot a{color:var(--sub);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 #cguModal .cguB{padding:6px 18px 30px;font-size:13.5px;line-height:1.65;color:var(--sub)}
 #cguModal .cguB h4{color:var(--text,inherit);font-size:14.5px;margin:18px 0 4px}
+/* Paramètres généraux : style Accessibilité */
+html body #setModal .sg{padding:6px 4px 14px}
+html body #setModal .sg h3{font-size:17px;font-weight:600;color:var(--sub);margin:0 0 12px}
+html body #setModal .sg h3 span{color:#E11D2E;font-weight:800;font-size:19px}
+html body #setModal .sk{display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--card);border:1px solid var(--border)}
+html body #setModal .sk div{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 0;border-radius:999px;color:var(--sub);font-weight:600;font-size:16px}
+html body #setModal .sk div.on{background:linear-gradient(180deg,#EC2C3D,#C81626);color:#fff;box-shadow:0 8px 18px -8px rgba(239,43,58,.8)}
+html body #setModal .sb{width:54px;height:54px;border-radius:50%;font-size:26px;font-weight:500;flex:none}
+html body #setModal .szL{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-top:8px}
+html body #setModal .szP{display:flex;gap:8px;margin-top:16px}
+html body #setModal .szP div{flex:1;text-align:center;padding:13px 0;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--sub);font-weight:700;font-size:14px}
+html body #setModal .szP div.on{background:linear-gradient(180deg,#EC2C3D,#C81626);color:#fff;border-color:transparent}
 </style><style id="mgMaintCss">
 /* Page de maintenance (boutique hors ligne) */
 #mgMaint{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));background:radial-gradient(120% 55% at 50% 0%,#2a0a10 0%,#0b0507 55%,#050304 100%);overflow:auto;-webkit-overflow-scrolling:touch}
@@ -1281,7 +1295,7 @@ html body #cartBar .cbBtn{background:#fff;color:#C8101F;padding:12px 18px;border
 
 <div class="help"><h3>Besoin d'aide ?</h3><p>Contactez-nous directement pour obtenir de l'aide</p>
 <div class="row2"><a class="hb fbk" href="https://www.facebook.com/mgstore882" target="_blank" rel="noopener" onclick="mgGo('fb');return false"><svg class="i f"><use href="#fb"/></svg>MG STORE</a><a class="hb wak" href="https://wa.me/261325243125" target="_blank" rel="noopener" onclick="mgGo('wa');return false"><svg class="i"><use href="#chat"/></svg>032 52 431 25</a></div></div>
-<p class="foot"><a href="#" onclick="openModal('cguModal');return false">Conditions générales d'utilisation</a></p></div>
+<p class="foot"><span class="ftC">© <span id="ftYr">2026</span> MG STORE</span><a href="#" onclick="openModal('cguModal');return false">Conditions générales d'utilisation</a></p></div>
 
 <div id="pageGame" style="display:none">
 <div class="gameBar"><div class="mgBack" role="button" tabindex="0" aria-label="Accueil" onclick="back()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Accueil</span></div><b id="gameTitle">Free Fire</b></div>
@@ -2337,7 +2351,9 @@ function nfWelcomeMark(id){try{var k=String(id).replace(/[.#$\[\]\/]/g,'_'),m=JS
 function nfWelcome(l){try{var u=nfUid();if(!u)return;var m=JSON.parse(localStorage.getItem('mg_nf_welcome')||'{}')||{},ts=m[u];if(!ts)return;l.push({title:'Bienvenue chez MG STORE',body:'Félicitations pour votre inscription ! Vous gagnez aussi des points de fidélité à chaque commande livrée.',type:'welcome',ts:ts,k:'wl'+u})}catch(e){}}
 function nfSyncUser(){try{if(window.AndroidBridge&&AndroidBridge.setUser)AndroidBridge.setUser(nfUid())}catch(e){}}
 function nfFetch(){nfSyncUser();var uid=nfUid(),q='?orderBy=%22%24key%22&limitToLast=30';
-Promise.all([fetch(DB+'/notifs.json'+q).then(function(r){return r.json()}).catch(function(){return null}),uid?fetch(DB+'/unotifs/'+encodeURIComponent(uid)+'.json'+q).then(function(r){return r.json()}).catch(function(){return null}):Promise.resolve(null),fetch(DB+'/appupdate.json').then(function(r){return r.json()}).catch(function(){return null})]).then(function(res){
+Promise.all([fetch(DB+'/notifs.json'+q).then(function(r){return r.json()}).catch(function(){return null}),uid?fetch(DB+'/unotifs/'+encodeURIComponent(uid)+'.json'+q).then(function(r){return r.json()}).catch(function(){return null}):Promise.resolve(null),fetch(DB+'/appupdate.json').then(function(r){return r.json()}).catch(function(){return null}),uid?fetch(DB+'/users/'+encodeURIComponent(uid)+'/nfdel.json').then(function(r){return r.json()}).catch(function(){return null}):Promise.resolve(null),uid?fetch(DB+'/users/'+encodeURIComponent(uid)+'/nfclr.json').then(function(r){return r.json()}).catch(function(){return null}):Promise.resolve(null)]).then(function(res){
+try{var _rd=res[3];if(_rd&&typeof _rd==='object'&&!_rd.error)Object.keys(_rd).forEach(function(k){if(!NF.del[k])NF.del[k]=_rd[k]});var _rc=+res[4]||0;if(_rc>NF.clr)NF.clr=_rc;localStorage.setItem('mg_nf_del',JSON.stringify(NF.del));nfSave()}catch(e){}
+
 var upOk=false;try{var _u=res[2],_c=localStorage.getItem('mg_ver');upOk=!!(_u&&_u.v)&&(_c===null||_c===String(_u.v))}catch(e){}
 var l=[];nfPromos(l);nfWelcome(l);[res[0],res[1]].forEach(function(v,i){if(v&&!v.error)Object.keys(v).forEach(function(k){var n=v[k];if(n&&n.title&&!(upOk&&n.title==='Nouvelle mise à jour')&&(n.ts||0)>NF.clr&&Date.now()-(n.ts||0)<(n.type==='loyal'?6048e5:864e5)){n.k=(i?'u':'g')+k;l.push(n)}})});
 l=l.filter(function(n){return !NF.del[n.k]});
@@ -2374,9 +2390,10 @@ if(!c)cs.slice().sort(lg).some(function(k){var q=nfNorm(k);if(q&&tx.indexOf(q)>-
 return {g:g,c:c}}catch(e){return null}}
 function nfGo(t){closeModal('nfModal');go(t.g);if(t.c&&DATA[t.g]&&DATA[t.g][t.c]){cat=t.c;renderCats();renderPacks();scrollTo(0,0)}}
 function nfTap(k){NF.read[k]=1;nfSave();nfBadge();var n=(NF.list||[]).filter(function(x){return x.k===k})[0];if(n&&(n.type==='done'||n.type==='cancel'||/commande/i.test(n.title||'')&&/(termin|annul|livr|refus|valid)/i.test(n.title||''))){closeModal('nfModal');showHist();return}var t=n?nfTarget(n):null;if(t)nfGo(t);else nfRender()}
-function nfDel(k){var n=(NF.list||[]).filter(function(x){return x.k===k})[0];NF.del[k]=Date.now();if(n)(n.alt||[]).forEach(function(a){NF.del[a]=Date.now()});var ks=Object.keys(NF.del);if(ks.length>300){ks.sort(function(a,b){return NF.del[a]-NF.del[b]}).slice(0,ks.length-300).forEach(function(q){delete NF.del[q]})}try{localStorage.setItem('mg_nf_del',JSON.stringify(NF.del))}catch(e){}NF.list=(NF.list||[]).filter(function(x){return x.k!==k});nfBadge();nfRender()}
+function nfPush(){try{var u=nfUid();if(!u||u==='guest')return;var d={};Object.keys(NF.del).forEach(function(k){d[String(k).replace(/[.#$\[\]\/]/g,'_')]=NF.del[k]});fetch(DB+'/users/'+encodeURIComponent(u)+'/nfdel.json',{method:'PUT',body:JSON.stringify(d)}).catch(function(){});fetch(DB+'/users/'+encodeURIComponent(u)+'/nfclr.json',{method:'PUT',body:JSON.stringify(NF.clr||0)}).catch(function(){})}catch(e){}}
+function nfDel(k){var n=(NF.list||[]).filter(function(x){return x.k===k})[0];NF.del[k]=Date.now();if(n)(n.alt||[]).forEach(function(a){NF.del[a]=Date.now()});var ks=Object.keys(NF.del);if(ks.length>300){ks.sort(function(a,b){return NF.del[a]-NF.del[b]}).slice(0,ks.length-300).forEach(function(q){delete NF.del[q]})}try{localStorage.setItem('mg_nf_del',JSON.stringify(NF.del))}catch(e){}NF.list=(NF.list||[]).filter(function(x){return x.k!==k});nfBadge();nfRender();nfPush()}
 function nfReadAll(){NF.list.forEach(function(n){NF.read[n.k]=1});nfSave();nfBadge();nfRender()}
-function nfClear(){(NF.list||[]).forEach(function(n){NF.del[n.k]=Date.now();(n.alt||[]).forEach(function(a){NF.del[a]=Date.now()})});var ks=Object.keys(NF.del);if(ks.length>300){ks.sort(function(a,b){return NF.del[a]-NF.del[b]}).slice(0,ks.length-300).forEach(function(k){delete NF.del[k]})}try{localStorage.setItem('mg_nf_del',JSON.stringify(NF.del))}catch(e){}NF.clr=Date.now();NF.list=[];nfSave();nfBadge();nfRender()}
+function nfClear(){(NF.list||[]).forEach(function(n){NF.del[n.k]=Date.now();(n.alt||[]).forEach(function(a){NF.del[a]=Date.now()})});var ks=Object.keys(NF.del);if(ks.length>300){ks.sort(function(a,b){return NF.del[a]-NF.del[b]}).slice(0,ks.length-300).forEach(function(k){delete NF.del[k]})}try{localStorage.setItem('mg_nf_del',JSON.stringify(NF.del))}catch(e){}NF.clr=Date.now();NF.list=[];nfSave();nfBadge();nfRender();nfPush()}
 function nfOpen(){openModal('nfModal');nfRender();nfFetch()}
 setTimeout(nfFetch,2500);setInterval(nfFetch,20000);
 if(/MGStoreApp/.test(navigator.userAgent)){var _ib=document.getElementById('instBtn');if(_ib)_ib.style.display='none'}
@@ -2491,8 +2508,8 @@ if(document.body)chk();else document.addEventListener('DOMContentLoaded',functio
 </script>
 <div class="mo" id="setModal"><div class="sh">
 <div class="sht"><div class="mgBack" role="button" tabindex="0" aria-label="Retour" onclick="closeModal('setModal')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Retour</span></div><b style="flex:1;margin-left:4px">Paramètres généraux</b></div>
-<div class="sg"><h3>Taille de l'interface<span id="szV">90 %</span></h3><div class="sr"><div class="sb" onclick="setSz(-5)">&minus;</div><input id="szR" type="range" min="70" max="130" step="5" value="90" oninput="setSz(0,+this.value)"><div class="sb" onclick="setSz(5)">+</div></div><div class="sp">Agrandit ou réduit les textes et les boutons sur tout le site.</div></div>
-<div class="sg"><h3>Thème</h3><div class="sk" id="thK"><div data-t="auto" onclick="setTh('auto')">Auto</div><div data-t="dark" onclick="setTh('dark')">Sombre</div><div data-t="light" onclick="setTh('light')">Clair</div></div><div class="sp">« Auto » suit le mode clair ou sombre de votre téléphone.</div></div>
+<div class="sg"><h3>Thème</h3><div class="sk" id="thK"><div data-t="light" onclick="setTh('light')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Clair</div><div data-t="dark" onclick="setTh('dark')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Sombre</div></div></div>
+<div class="sg"><h3>Zoom<span id="szV">100 %</span></h3><div class="sr"><div class="sb" onclick="setSz(-5)">&minus;</div><input id="szR" type="range" min="10" max="200" step="5" value="100" oninput="setSz(0,+this.value)"><div class="sb" onclick="setSz(5)">+</div></div><div class="szL"><span>10 %</span><span>200 %</span></div><div class="szP" id="szP"><div onclick="setSz(0,50)">50 %</div><div onclick="setSz(0,75)">75 %</div><div onclick="setSz(0,100)">100 %</div><div onclick="setSz(0,125)">125 %</div><div onclick="setSz(0,150)">150 %</div></div></div>
 <div class="sg"><h3>Mode fête</h3><div class="sk" id="feK"><div data-t="on" onclick="setFete('on')">Auto</div><div data-t="off" onclick="setFete('off')">Normal</div></div><div class="sp">« Normal » enlève les décors de fête (neige, bonnet, guirlandes). « Auto » les affiche pendant les fêtes.</div></div><script>function setFete(v){try{if(v==="off")localStorage.setItem("mgFete","off");else localStorage.removeItem("mgFete")}catch(e){}location.reload()}(function(){var off=false;try{off=localStorage.getItem("mgFete")==="off"}catch(e){}document.querySelectorAll("#feK div").forEach(function(d){d.classList.toggle("on",(d.getAttribute("data-t")==="off")===off)})})();</script>
 <div class="sg"><h3>Police</h3><div class="sk" id="fnK"><div data-f="normal" onclick="setFontMg('normal')">Normal</div><div data-f="sys" onclick="setFontMg('sys')">Téléphone</div></div><div class="sp">« Téléphone » utilise la police de votre téléphone. « Normal » garde la police MG STORE.</div></div><script>function paintFontMg(){var s=document.documentElement.getAttribute('data-font')==='sys';document.querySelectorAll('#fnK div').forEach(function(d){d.classList.toggle('on',(d.getAttribute('data-f')==='sys')===s)})}function setFontMg(v){try{if(v==='sys')localStorage.setItem('mgFont','sys');else localStorage.removeItem('mgFont')}catch(e){}if(v==='sys')document.documentElement.setAttribute('data-font','sys');else document.documentElement.removeAttribute('data-font');paintFontMg()}paintFontMg();</script>
 <div class="sf"><b onclick="setReset()">Réinitialiser</b><span>MG STORE · v1.0</span></div>
@@ -2524,21 +2541,21 @@ setInterval(nvSync,500);nvSync();
 })();
 </script>
 <script>
-(function(){var SZ=90;try{SZ=+localStorage.getItem('mg_scale')||90}catch(e){}
+(function(){var K=.85,SZ=100;try{SZ=+localStorage.getItem('mg_zoom')||100}catch(e){}
 var zT=null;
-function fixZ(){var z=SZ/100,K=document.body.children,i,k;
-for(i=0;i<K.length;i++){k=K[i];if(k._zf){k.style.zoom='';k._zf=0}}
+function fixZ(){var z=SZ/100*K,K2=document.body.children,i,k;
+for(i=0;i<K2.length;i++){k=K2[i];if(k._zf){k.style.zoom='';k._zf=0}}
 if(z===1)return;
 var pr=document.createElement('div');pr.id='zProbe';pr.style.cssText='position:fixed;left:0;top:0;width:100%;height:1px;visibility:hidden;pointer-events:none';document.body.appendChild(pr);var w=pr.getBoundingClientRect().width;document.body.removeChild(pr);
 if(Math.abs(w-innerWidth)<2)return;
-for(i=0;i<K.length;i++){k=K[i];if(k.tagName!=='SCRIPT'&&k.tagName!=='STYLE'&&getComputedStyle(k).position==='fixed'){k.style.zoom=1/z;k._zf=1}}}
+for(i=0;i<K2.length;i++){k=K2[i];if(k.tagName!=='SCRIPT'&&k.tagName!=='STYLE'&&getComputedStyle(k).position==='fixed'){k.style.zoom=1/z;k._zf=1}}}
 function fixZs(){clearTimeout(zT);zT=setTimeout(fixZ,80)}
-function ap(){document.body.style.zoom=SZ/100;$('szV').textContent=SZ+' %';$('szR').value=SZ;fixZ()}
+function ap(){document.body.style.zoom=SZ/100*K;$('szV').textContent=SZ+' %';$('szR').value=SZ;Array.prototype.forEach.call(document.querySelectorAll('#szP div'),function(d){d.classList.toggle('on',parseInt(d.textContent)===SZ)});fixZ()}
 addEventListener('resize',fixZs);try{new MutationObserver(function(m){for(var i=0;i<m.length;i++)if(m[i].addedNodes.length&&m[i].addedNodes[0].id!=='zProbe'){fixZs();break}}).observe(document.body,{childList:true})}catch(e){}
-window.setSz=function(d,v){SZ=Math.max(70,Math.min(130,v||SZ+d));try{localStorage.setItem('mg_scale',SZ)}catch(e){}ap()};
+window.setSz=function(d,v){SZ=Math.max(10,Math.min(200,v||SZ+d));try{localStorage.setItem('mg_zoom',SZ)}catch(e){}ap()};
 function th(){var m='';try{m=localStorage.getItem('mg_theme_mode')||''}catch(e){}if(!m)m=document.documentElement.getAttribute('data-theme')||'dark';Array.prototype.forEach.call(document.querySelectorAll('#thK div'),function(d){d.classList.toggle('on',d.dataset.t==m)})}
 window.setTh=function(t){try{localStorage.setItem('mg_theme_mode',t)}catch(e){}applyTheme(t);th()};
-window.setReset=function(){SZ=90;try{localStorage.removeItem('mg_scale');localStorage.removeItem('mg_theme_mode');localStorage.removeItem('mgFont')}catch(e){}try{document.documentElement.removeAttribute('data-font');paintFontMg()}catch(e){}ap();applyTheme('dark');th()};
+window.setReset=function(){SZ=100;try{localStorage.removeItem('mg_zoom');localStorage.removeItem('mg_theme_mode');localStorage.removeItem('mgFont')}catch(e){}try{document.documentElement.removeAttribute('data-font');paintFontMg()}catch(e){}ap();applyTheme('dark');th()};
 ap();th()})();
 </script>
 <script>
@@ -3740,7 +3757,8 @@ var _om=window.openModal;if(typeof _om==='function')window.openModal=function(id
 </div></div></div>
 <script id="mgSync">
 (function(){
-var KEYS=['mg_lang','mg_theme_mode','mg_theme','mg_scale','mgFont','mg_view'];
+try{var _y=document.getElementById('ftYr');if(_y)_y.textContent=new Date().getFullYear()}catch(e){}
+var KEYS=['mg_lang','mg_theme_mode','mg_theme','mg_zoom','mgFont','mg_view'];
 function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function snap(){var o={};KEYS.forEach(function(k){o[k]=ls(k)||''});return o}
