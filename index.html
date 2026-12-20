@@ -1594,7 +1594,7 @@ function mgTel(v){var d=String(v||'').replace(/\D/g,'');if(d.indexOf('00261')==0
 function mgTelFmt(d){return d.replace(/^(\d{3})(\d{2})(\d{3})(\d{2})$/,'$1 $2 $3 $4')}
 function mgRef(r,m){r=String(r||'').trim().replace(/\s+/g,'');if(/^CAP\d{6,}$/i.test(r))return r;if(m==='ORANGE'||m==='ORANGE MONEY')return /^[A-Za-z0-9.\-]{6,30}$/.test(r)&&(r.match(/\d/g)||[]).length>=5?r:'';return /^\d{8,12}$/.test(r)?r:''}
 function mgBad(id,on){var e=$(id);if(e){e.style.borderColor=on?'#EF2B3C':'';if(on)e.focus()}}
-function continuer(){if(!CART.length){toast('Votre panier est vide','err');return}var id=$('pid').value.trim(),tel=$('tel').value.trim(),pseudo=$('pseudo').value.trim();if(id.length<5){toast('Entrez votre ID joueur (UID)','err');return}if(pseudo.length<2){toast('Entrez votre pseudo exact dans le jeu','err');return}var t2=mgTel(tel);if(!t2){mgBad('tel',1);toast('Numéro invalide : ex 034 12 345 67 (032, 033, 034, 037 ou 038)','err');return}mgBad('tel',0);tel=t2;$('tel').value=mgTelFmt(t2);$('rId').textContent=id;$('rPseudo').textContent=pseudo;$('rcTel').textContent=tel;$('rPay').textContent=payMeth==='SOLDE'?'SOLDE':D[payMeth].label;$('payJoueur').textContent=pseudo+' ('+id+')';try{localStorage.setItem('mg_last_tel',tel);localStorage.setItem('mg_last_pseudo',pseudo);localStorage.setItem('mg_last_id',id)}catch(e){}try{localStorage.setItem('mg_draft',JSON.stringify({jeu:cartUniq('g'),pack:cartPackStr(),pr:cartTotal(),id:id,pseudo:pseudo,tel:tel,ts:Date.now(),n:Math.random().toString(36).slice(2,8)}))}catch(e){}closeModal('panierModal');goPay()}
+function continuer(){if(!CART.length){toast('Votre panier est vide','err');return}var id=$('pid').value.trim(),tel=$('tel').value.trim(),pseudo=$('pseudo').value.trim();if(id.length<5){toast('Entrez votre ID joueur (UID)','err');return}if(pseudo.length<2){toast('Entrez votre pseudo exact dans le jeu','err');return}var t2=mgTel(tel);if(!t2){mgBad('tel',1);toast('Numéro invalide : ex 034 12 345 67 (032, 033, 034, 037 ou 038)','err');return}mgBad('tel',0);tel=t2;$('tel').value=mgTelFmt(t2);$('rId').textContent=id;$('rPseudo').textContent=pseudo;$('rcTel').textContent=tel;$('rPay').textContent=payMeth==='SOLDE'?'SOLDE':D[payMeth].label;$('payJoueur').textContent=pseudo+' ('+id+')';try{localStorage.setItem('mg_last_tel',tel);localStorage.setItem('mg_last_pseudo',pseudo);localStorage.setItem('mg_last_id',id)}catch(e){}if(isBonus()){closeModal('panierModal');payBonus(id,pseudo,tel);return}try{localStorage.setItem('mg_draft',JSON.stringify({jeu:cartUniq('g'),pack:cartPackStr(),pr:cartTotal(),id:id,pseudo:pseudo,tel:tel,ts:Date.now(),n:Math.random().toString(36).slice(2,8)}))}catch(e){}closeModal('panierModal');goPay()}
 function goPay(){if(authNeed())return;closeModal('recapModal');if(payMeth==='SOLDE'){paySolde();return}setPay(payMeth);openModal('payModal')}
 function paySolde(){var u=authSession();if(!u){toast('Connectez-vous','err');return}var total=cartTotal();
 wFetch(function(l){if(!l){toast('Erreur de connexion','err');return}wTx=l;hdrBal(l);var c=wCalc(l);
@@ -1864,7 +1864,7 @@ var l=(wTx||[]).slice().sort(function(a,b){return (a.ts||0)-(b.ts||0)}),bal=0,ro
 l.forEach(function(t){var a=Number(t.amt)||0,before=bal,eff=0,show=false;
 if(t.status==='ok'){eff=(t.type==='retrait'||t.type==='achat')?-a:a;show=true}else if(t.status==='pending'&&t.type==='retrait'){eff=-a;show=true}
 bal+=eff;rows.push({t:t,b:before,a:bal,show:show})});
-var ty=ACT_TAB,list=rows.filter(function(r){var x=r.t.type;return ty==='achat'?x==='achat':ty==='retrait'?x==='retrait':(x==='recharge'||x==='remb'||!x)}).reverse();
+var ty=ACT_TAB,list=rows.filter(function(r){var x=r.t.type;return ty==='achat'?x==='achat':ty==='retrait'?x==='retrait':(x==='recharge'||x==='remb'||x==='bonus'||!x)}).reverse();
 var AR='<svg viewBox="0 0 24 24" class="acA" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',AU='<svg viewBox="0 0 24 24" class="acA" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
 var IC={card:'<svg viewBox="0 0 24 24" class="acI"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>',pad:'<svg viewBox="0 0 24 24" class="acI"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M16 11.5h.01M18.5 13.5h.01"/></svg>',info:'<svg viewBox="0 0 24 24" class="acI"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>',spin:'<svg viewBox="0 0 24 24" class="acI acSp"><path d="M21 12a9 9 0 1 1-6.2-8.55"/></svg>'};
 if(!list.length){box.innerHTML='<div class="empty">'+ic('box','l')+'<br><b style="color:var(--text)">'+({achat:'Aucun achat',recharge:'Aucune recharge',retrait:'Aucun retrait'})[ty]+'</b></div>';return}
@@ -1875,7 +1875,7 @@ if(o&&o.annule){st='Remboursé';cl='wr';faded=' fd'}else if(o&&!o.done){st='En c
 l2=IC.pad+'ID : '+esc((o&&o.id)||'—')}
 else if(t.type==='retrait'){title=(t.meth||'Retrait');st=t.status==='ok'?'Envoyé':t.status==='refus'?'Refusé':'En attente';cl=t.status==='ok'?'ok':t.status==='refus'?'er':'wr';
 l2=IC.info+esc((t.tel||'')+(t.nomRecu?' · '+t.nomRecu:''))}
-else{title=t.type==='remb'?'Remboursement':(t.meth||'Recharge');st=t.status==='ok'?'Validé':t.status==='refus'?'Refusé':'En attente';cl=t.status==='ok'?'ok':t.status==='refus'?'er':'wr';
+else{title=t.type==='remb'?'Remboursement':t.type==='bonus'?'Bonus fidélité':(t.meth||'Recharge');st=t.status==='ok'?'Validé':t.status==='refus'?'Refusé':'En attente';cl=t.status==='ok'?'ok':t.status==='refus'?'er':'wr';
 l2=IC.info+(t.type==='remb'?'Réf : '+esc(t.ref||''):'Réf : '+esc(t.ref||''))}
 var head=(t.type==='achat'?'':IC.card)+'<span>'+esc(title)+'</span>';
 var sold=r.show?'<div class="acL mono">Solde : '+actFmt(r.b)+' <i>→</i> '+actFmt(r.a)+' Ar</div>':'';
@@ -3602,6 +3602,15 @@ T.addEventListener('contextmenu',function(e){var b=e.target.closest&&e.target.cl
 .loyList{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .loyList span{padding:8px 12px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font:800 12.5px system-ui,sans-serif;cursor:pointer}
 .loyInfo{margin-top:10px;font-size:11.5px;color:var(--sub);line-height:1.5}
+.bonusBan{margin:4px 0 10px;padding:12px 14px;border-radius:14px;background:rgba(245,158,11,.14);color:#B45309;font-size:13px;font-weight:700;line-height:1.45}
+[data-theme="dark"] .bonusBan{color:#FBBF24}
+#mgBonusPop{position:fixed;inset:0;z-index:2147483200;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:24px;animation:mgUp .3s ease both}
+#mgBonusPop .bp{width:100%;max-width:340px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:24px;padding:22px;text-align:center;box-shadow:0 24px 60px -12px rgba(0,0,0,.5)}
+#mgBonusPop .bpi{width:58px;height:58px;margin:0 auto 10px;border-radius:18px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+#mgBonusPop .bpi svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#mgBonusPop b{display:block;font-size:19px;margin-bottom:6px}#mgBonusPop p{margin:0 0 14px;color:var(--sub);font-size:13.5px;line-height:1.5}
+#mgBonusPop button{display:block;width:100%;height:46px;border:0;border-radius:14px;font:800 14.5px system-ui,sans-serif;cursor:pointer;margin-top:8px}
+#mgBonusPop .go{background:linear-gradient(135deg,var(--accent),var(--accent-d));color:#fff}#mgBonusPop .no{background:var(--box);color:var(--text)}
 .mgCode{display:inline-block;margin:2px 0;padding:4px 10px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:800;letter-spacing:1px;cursor:pointer;-webkit-user-select:all;user-select:all}
 #supThread .sb:not(.me){-webkit-user-select:text;user-select:text}
 </style>
@@ -3611,7 +3620,7 @@ var G=100,busy=false;
 function g(i){return document.getElementById(i)}
 function uid(){try{var u=authSession();return u&&u.id?String(u.id):''}catch(e){return''}}
 function gj(p){return fetch(DB+p).then(function(r){return r.json()}).then(function(v){return(v&&v.error)?null:v})}
-function val(c){return c.type==='cadeau'?(c.gift||'Cadeau'):(Number(c.amt)||0).toLocaleString()+' Ar'}
+function val(c){return c.type==='pack'?(c.n||'Pack offert'):c.type==='cadeau'?(c.gift||'Cadeau'):(Number(c.amt)||0).toLocaleString()+' Ar'}
 function mtxt(nm,n){var p=(nm.split(' ')[0])||'';return "Félicitations "+p+" !\nVous avez atteint "+n+" points de fidélité ("+n+" commandes livrées).\n\nBonus : MG STORE vous offre un cadeau. Notre équipe vous envoie votre code bonus dans cette conversation.\nPour l'utiliser : Mon compte › Points fidélité › saisissez le code puis appuyez sur Utiliser.\nLe code est personnel et utilisable une seule fois.\n\nArahaba "+p+" ! Nahatratra "+n+" point ianao. Hahazo code bonus eto amin'ny resaka eto ianao. Ampidiro ao amin'ny Mon compte › Points fidélité ilay code, avy eo tsindrio hoe Utiliser. Indray mandeha ihany no azo ampiasaina ny code."}
 function mk(u,m,n){var nm=((u.prenom||'')+' '+(u.nom||'')).trim()||'Client',ts=Date.now();
  return fetch(DB+'/loyalty/'+encodeURIComponent(u.id)+'/ms/'+m+'.json',{method:'PUT',body:JSON.stringify({ts:ts,nom:nm,pts:n,seen:false,by:'client'})}).then(function(r){if(!r.ok)throw 0;
@@ -3621,8 +3630,8 @@ function paint(n,pend,codes){var c=g('loyCard');if(!c)return;c.style.display='';
  var h=g('loyHint'),left=G-cur;
  if(pend){h.className='loyHint ok';h.textContent='Palier atteint ! MG STORE prépare votre bonus : votre code arrive dans Messages.'}
  else{h.className='loyHint';h.textContent='Plus que '+left+' commande'+(left>1?'s':'')+' livrée'+(left>1?'s':'')+' pour votre prochain bonus.'}
- var l=g('loyList');l.innerHTML=(codes||[]).map(function(x){return '<span data-c="'+x.k+'">'+x.k+' · '+val(x)+'</span>'}).join('');
- Array.prototype.forEach.call(l.children,function(e){e.onclick=function(){g('loyIn').value=e.dataset.c}})}
+ var l=g('loyList');window.LOYC=codes||[];l.innerHTML=window.LOYC.map(function(x){return '<span data-c="'+x.k+'">'+(x.type==='pack'?'Pack offert · '+esc(x.n||''):x.k+' · '+val(x))+'</span>'}).join('');
+ Array.prototype.forEach.call(l.children,function(e){e.onclick=function(){var x=window.LOYC.filter(function(y){return y.k===e.dataset.c})[0];if(x&&x.type==='pack'){bonusStart({code:x.k,g:x.g,c:x.c,n:x.n,mk:x.mk})}else g('loyIn').value=e.dataset.c}});try{popBonus(window.LOYC)}catch(er){}}
 window.loyLoad=function(){var id=uid(),c=g('loyCard');if(!id){if(c)c.style.display='none';return}if(busy)return;busy=true;
  var u=authSession();
  Promise.all([gj('/loyalty_cfg.json').catch(function(){return null}),
@@ -3631,19 +3640,19 @@ window.loyLoad=function(){var id=uid(),c=g('loyCard');if(!id){if(c)c.style.displ
   gj('/bonus_codes.json?orderBy=%22uid%22&equalTo=%22'+encodeURIComponent(id)+'%22').then(function(v){if(v===null)throw 0;return v}).catch(function(){return gj('/bonus_codes.json')}),
   gj('/messages.json?orderBy=%22dev%22&equalTo=%22u_'+encodeURIComponent(id)+'%22').catch(function(){return null})
  ]).then(function(r){if(r[0]&&r[0].goal>0)G=Number(r[0].goal);
-  var n=0;Object.keys(r[1]||{}).forEach(function(k){var o=r[1][k];if(o&&o.uid===id&&o.done&&!o.annule&&!o.achat)n++});
+  var n=0;Object.keys(r[1]||{}).forEach(function(k){var o=r[1][k];if(o&&o.uid===id&&o.done&&!o.annule&&!o.achat&&!o.bonus)n++});
   var have=(r[2]&&r[2].ms)||{},top=Math.floor(n/G),jobs=[],newest=0;
   for(var m=1;m<=top;m++)if(!have[m]){newest=m;have[m]={rewarded:false};jobs.push(mk({id:id,prenom:u.prenom,nom:u.nom},m,m*G))}
   var codes=[];Object.keys(r[3]||{}).forEach(function(k){var x=r[3][k];if(x&&x.uid===id&&!x.used){x.k=k;codes.push(x)}});
   var seen={};codes.forEach(function(x){seen[x.k]=1});
-  Object.keys(r[4]||{}).forEach(function(k){var x=r[4][k];if(x&&x.bonus&&x.bonus.code&&!x.bonusUsed&&!seen[x.bonus.code]){seen[x.bonus.code]=1;codes.push({k:x.bonus.code,type:x.bonus.type,amt:x.bonus.amt,gift:x.bonus.gift})}});
+  Object.keys(r[4]||{}).forEach(function(k){var x=r[4][k];if(x&&x.bonus&&x.bonus.code&&!x.bonusUsed&&!seen[x.bonus.code]){seen[x.bonus.code]=1;codes.push({k:x.bonus.code,type:x.bonus.type,amt:x.bonus.amt,gift:x.bonus.gift,g:x.bonus.g,c:x.bonus.c,n:x.bonus.n,mk:k})}});
   var pend=Object.keys(have).some(function(m){return have[m]&&!have[m].rewarded});
   paint(n,pend,codes);return Promise.all(jobs)}).catch(function(){}).then(function(){busy=false})};
 function find(code,id){
  return fetch(DB+'/bonus_codes/'+encodeURIComponent(code)+'.json').then(function(r){return r.json()}).catch(function(){return null}).then(function(v){
   if(v&&!v.error&&v.uid)return{c:v,src:'codes'};
   return fetch(DB+'/messages.json?orderBy=%22dev%22&equalTo=%22u_'+encodeURIComponent(id)+'%22').then(function(r){return r.json()}).catch(function(){return null}).then(function(m){
-   if(m&&!m.error){var ks=Object.keys(m);for(var i=0;i<ks.length;i++){var x=m[ks[i]];if(x&&x.bonus&&String(x.bonus.code).toUpperCase()===code)return{c:{uid:id,type:x.bonus.type,amt:x.bonus.amt,gift:x.bonus.gift,used:!!x.bonusUsed},mk:ks[i],src:'msg'}}}
+   if(m&&!m.error){var ks=Object.keys(m);for(var i=0;i<ks.length;i++){var x=m[ks[i]];if(x&&x.bonus&&String(x.bonus.code).toUpperCase()===code)return{c:{uid:id,type:x.bonus.type,amt:x.bonus.amt,gift:x.bonus.gift,g:x.bonus.g,c:x.bonus.c,n:x.bonus.n,used:!!x.bonusUsed},mk:ks[i],src:'msg'}}}
    return null})})}
 window.loyUse=function(){var id=uid();if(!id){toast('Connectez-vous','err');return}var code=(g('loyIn').value||'').trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');if(code.length<6){toast('Saisissez votre code bonus','err');return}
  var b=g('loyBtn');if(b.disabled)return;b.disabled=true;var u=authSession(),wk='bonus_'+code.replace(/-/g,'');
@@ -3652,6 +3661,7 @@ window.loyUse=function(){var id=uid();if(!id){toast('Connectez-vous','err');retu
   var c=f.c;
   if(c.uid!==id){toast("Ce code n'est pas pour votre compte",'err');return}
   if(c.used){toast('Code déjà utilisé','err');return}
+  if(c.type==='pack'){bonusStart({code:code,g:c.g,c:c.c,n:c.n,mk:f.mk||''});return}
   return gj('/wallet_tx/'+wk+'.json').catch(function(){return null}).then(function(t){
    if(t&&t.status){toast('Code déjà utilisé','err');return}
    var nm=((u.prenom||'')+' '+(u.nom||'')).trim(),ts=Date.now(),p;
@@ -3671,7 +3681,45 @@ function chipify(){var T=g('supThread');if(!T)return;Array.prototype.forEach.cal
  list.forEach(function(n){var f=document.createDocumentFragment(),t=n.nodeValue,re=/MG-[A-Z0-9]{6}/g,last=0,m;while(m=re.exec(t)){f.appendChild(document.createTextNode(t.slice(last,m.index)));var sp=document.createElement('span');sp.className='mgCode';sp.dataset.c=m[0];sp.textContent=m[0]+' · Copier';f.appendChild(sp);last=m.index+m[0].length}f.appendChild(document.createTextNode(t.slice(last)));n.parentNode.replaceChild(f,n)})})}
 document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.mgCode');if(!c)return;var v=c.dataset.c;copyTxt(v).then(function(){try{toast('Code copié','ok')}catch(x){}});var inp=g('loyIn');if(inp)inp.value=v});
 var T0=g('supThread');if(T0){var tt=0;new MutationObserver(function(){clearTimeout(tt);tt=setTimeout(chipify,30)}).observe(T0,{childList:true,subtree:true});chipify()}
-var _om=window.openModal;if(typeof _om==='function')window.openModal=function(id){var r=_om.apply(this,arguments);if(id==='accModal')setTimeout(window.loyLoad,50);return r};
+
+/* ===== Pack bonus : commande sans paiement ===== */
+function isBonus(){return CART.length===1&&!!CART[0].bonus}
+window.isBonus=isBonus;
+function bclean(c){return String(c).replace(/-/g,'')}
+var _ro=window.refreshOrder;
+window.refreshOrder=function(){if(CART.length>1&&CART.some(function(x){return x.bonus}))CART=CART.filter(function(x){return!x.bonus});var r=_ro.apply(this,arguments);try{bonusUI()}catch(e){}return r};
+function bonusUI(){var b=isBonus(),m=document.getElementById('panierModal');if(!m)return;
+ Array.prototype.forEach.call(m.querySelectorAll('#cartList .cq'),function(q){Array.prototype.forEach.call(q.children,function(e,i){if(i<3)e.style.display=b?'none':''})});
+ Array.prototype.forEach.call(m.querySelectorAll('#cartList .cp'),function(p){if(b)p.textContent='BONUS · Offert'});
+ var add=Array.prototype.filter.call(m.querySelectorAll('span'),function(x){return/Ajouter un autre pack/.test(x.textContent)})[0];if(add&&add.parentNode)add.parentNode.style.display=b?'none':'';
+ var tp=m.querySelector('.pnTot span'),tt=document.getElementById('totalPay');if(tp)tp.textContent=b?'TOTAL':'TOTAL À PAYER';if(tt&&b)tt.textContent='BONUS OFFERT';
+ var bn=m.querySelector('.pyft .btn');if(bn&&bn.childNodes[0]){bn.childNodes[0].nodeValue=b?'Valider mon bonus ':'Payer ';var sp=bn.querySelector('#pnAmt');if(sp)sp.style.display=b?'none':''}
+ var ban=document.getElementById('bonusBan'),L=document.getElementById('cartList');
+ if(b&&!ban&&L){ban=document.createElement('div');ban.id='bonusBan';ban.className='bonusBan';ban.textContent='Pack bonus offert par MG STORE : aucun paiement à effectuer. Indiquez votre ID de jeu et votre pseudo.';L.parentNode.insertBefore(ban,L)}
+ if(ban)ban.style.display=b?'':'none'}
+function closeAllModals(except){Array.prototype.forEach.call(document.querySelectorAll('.mo.open'),function(m){if(m.id&&m.id!==except){try{closeModal(m.id)}catch(e){}}})}
+window.bonusStart=function(b){if(authNeed())return;if(!b||!b.code||!b.n){toast('Bonus indisponible','err');return}
+ fetch(DB+'/commandes/bonus_'+bclean(b.code)+'.json').then(function(r){return r.json()}).catch(function(){return null}).then(function(ex){
+  if(ex&&!ex.error&&ex.bonus){toast('Code déjà utilisé','err');return}
+  var img='';try{img=(window.mgPk&&mgPk(b.g,b.c,b.n))||''}catch(e){}if(!img)try{img=IMG[b.g]||''}catch(e){}
+  CART=[{g:b.g||'',c:b.c||'',n:b.n,pr:0,q:1,img:img,bonus:b.code,mk:b.mk||''}];cartSave();closeAllModals('panierModal');refreshOrder();try{cbar()}catch(e){}openModal('panierModal')})};
+window.payBonus=function(id,pseudo,tel){var u=authSession();if(!u){toast('Connectez-vous','err');return}var it=CART[0];if(!it||!it.bonus)return;var code=it.bonus,key='bonus_'+bclean(code),mk=it.mk||'';
+ fetch(DB+'/commandes/'+key+'.json').then(function(r){return r.json()}).catch(function(){return null}).then(function(ex){
+  if(ex&&!ex.error&&ex.bonus){toast('Code déjà utilisé','err');cartClear();return}
+  var r='BON'+bclean(code),order={uid:u.id,jeu:it.g,cat:it.c,pack:it.n+' x1',pr:0,qty:1,id:id,pseudo:pseudo,tel:tel,meth:'BONUS',r:r,bonus:true,bonusCode:code,message:'Pack bonus offert (code '+code+')',d:new Date().toLocaleString(),done:false,annule:false,pstep:1,pAt1:Date.now(),ts:Date.now()};
+  return fetch(DB+'/commandes/'+key+'.json',{method:'PUT',body:JSON.stringify(order)}).then(function(x){if(!x.ok)throw 0;
+   var up=JSON.stringify({used:true,usedAt:Date.now(),usedBy:u.id});
+   fetch(DB+'/bonus_codes/'+encodeURIComponent(code)+'.json',{method:'PATCH',body:up}).catch(function(){});
+   if(mk)fetch(DB+'/messages/'+mk+'.json',{method:'PATCH',body:JSON.stringify({bonusUsed:true})}).catch(function(){});
+   try{var refs=JSON.parse(localStorage.getItem('mg_my_refs')||'[]');if(refs.indexOf(r)==-1)refs.push(r);localStorage.setItem('mg_my_refs',JSON.stringify(refs));localStorage.setItem('mg_last_tel',tel);localStorage.setItem('mg_last_ref',r)}catch(e){}
+   lastRef=r;cartClear();$('okRef').textContent='Pack bonus · Réf : '+r;$('okJoueur').textContent='Joueur : '+pseudo+' ('+id+')';openModal('okModal');try{wWatch()}catch(e){}window.loyLoad()})
+ }).catch(function(){toast('Erreur de connexion','err')})};
+/* fenêtre automatique à l'arrivée d'un pack bonus */
+window.popBonus=function(codes){var x=(codes||[]).filter(function(y){return y.type==='pack'})[0];if(!x||document.getElementById('mgBonusPop'))return;var seen={};try{seen=JSON.parse(sessionStorage.getItem('mg_bpop')||'{}')}catch(e){}if(seen[x.k])return;seen[x.k]=1;try{sessionStorage.setItem('mg_bpop',JSON.stringify(seen))}catch(e){}
+ var o=document.createElement('div');o.id='mgBonusPop';o.innerHTML='<div class="bp"><div class="bpi"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></div><b>Pack bonus offert !</b><p>MG STORE vous offre <strong>'+esc(x.n||'')+'</strong>'+(x.g?' ('+esc(x.g)+')':'')+'. Aucun paiement : indiquez seulement votre ID de jeu et votre pseudo.</p><button type="button" class="go">Utiliser maintenant</button><button type="button" class="no">Plus tard</button></div>';
+ document.body.appendChild(o);o.querySelector('.no').onclick=function(){o.remove()};o.addEventListener('click',function(e){if(e.target===o)o.remove()});o.querySelector('.go').onclick=function(){o.remove();bonusStart({code:x.k,g:x.g,c:x.c,n:x.n,mk:x.mk})}};
+setTimeout(function(){try{window.loyLoad()}catch(e){}},4500);setInterval(function(){if(document.visibilityState!=='hidden')try{window.loyLoad()}catch(e){}},45000);
+var _om=window.openModal;if(typeof _om==='function')window.openModal=function(id){var r=_om.apply(this,arguments);if(id==='accModal')setTimeout(window.loyLoad,50);setTimeout(function(){try{var sh=document.querySelector('#'+id+' .sh');if(!sh)return;var k=0;Array.prototype.forEach.call(sh.children,function(c){c.classList.remove('mgAn');void c.offsetWidth;c.style.animationDelay=(Math.min(k++,9)*55)+'ms';c.classList.add('mgAn')});['actList','cartList','supThread','histList'].forEach(function(q){var l=sh.querySelector('#'+q);if(l)Array.prototype.forEach.call(l.children,function(c,i){if(i>7)return;c.classList.remove('mgAn');void c.offsetWidth;c.style.animationDelay=(250+i*50)+'ms';c.classList.add('mgAn')})})}catch(e){}},20);return r};
 })();
 </script>
 </body></html>
