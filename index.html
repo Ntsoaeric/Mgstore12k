@@ -3656,7 +3656,7 @@ window.loyLoad=function(){var id=uid(),c=g('loyCard');if(!id){if(c)c.style.displ
   var LU={};try{LU=JSON.parse(localStorage.getItem('mg_used_codes')||'{}')||{}}catch(e){}
   return new Promise(function(ok){try{wFetch(function(l){ok(l||[])})}catch(e){ok([])}}).then(function(W){
    W.forEach(function(t){if(t&&t.type==='bonus'&&t.ref)usedS[String(t.ref).toUpperCase()]=1});
-   var L=codes.filter(function(x){var K=String(x.k).toUpperCase();return !usedS[K]&&!LU[K]});
+   var L=codes.filter(function(x){var K=String(x.k).toUpperCase();return !usedS[K]&&!LU[K]&&x.type!=='solde'&&!x.auto});
    paint(n,pend,L);return Promise.all(jobs)})}).catch(function(){}).then(function(){busy=false})};
 function find(code,id){
  return fetch(DB+'/bonus_codes/'+encodeURIComponent(code)+'.json').then(function(r){return r.json()}).catch(function(){return null}).then(function(v){
