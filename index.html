@@ -1102,15 +1102,11 @@ html body nav.bar>div{color:#9b8a8d!important;background:none!important;box-shad
 html body nav.bar>div.on{color:#fff!important;background:none!important;box-shadow:none!important}
 html body nav.bar>div.on svg{filter:drop-shadow(0 0 7px rgba(255,255,255,.65))}
 html body nav.bar>div.on::after{content:"";position:absolute;bottom:1px;left:50%;width:22px;height:3px;margin-left:-11px;border-radius:2px;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.85)}
-html body #nvP{order:1}html body #nvH{order:2}html body #nvU{order:3}html body #nvA{order:4}html body #nvHi{order:5}
+html body #nvH{order:1}html body #nvP{order:2}html body #nvU{order:3}html body #nvA{order:4}html body #nvHi{order:5}
 html body #nvN{display:none!important}
-html body #nvU{flex:0 0 78px!important;overflow:visible}
-html body #nvU::after{display:none!important}
-html body #nvU svg,html body #nvU img.nvav{width:62px!important;height:62px!important;box-sizing:border-box;border-radius:50%;margin-top:-38px;color:#fff;stroke:#fff;filter:none!important;box-shadow:0 0 0 5px rgba(239,43,58,.16),0 0 30px rgba(239,43,58,.6)}
-html body #nvU svg{padding:18px;background:radial-gradient(circle at 30% 22%,#ff6b78,#EF2B3C 48%,#8E0F1B);box-shadow:0 0 0 5px rgba(239,43,58,.16),0 0 30px rgba(239,43,58,.6),inset 0 2px 4px rgba(255,255,255,.35)}
-html body #nvU img.nvav{object-fit:cover;padding:0;border:3px solid #EF2B3C}
-html body #nvU.on{color:#fff!important}
-html body #nvH svg{width:22px!important;height:22px!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+html body #nvH svg,html body #nvP svg,html body #nvA svg,html body #nvHi svg{width:22px!important;height:22px!important}
+html body #nvU svg{width:22px!important;height:22px!important}
+html body #nvU img.nvav{width:24px!important;height:24px!important;border-radius:50%;object-fit:cover;border:2px solid #E11D2E;padding:0;margin:0;box-shadow:none}
 /* MG STORE : logo dans les notifications */
 html body #nfModal #nfList .nfI .nfX{padding:0!important;overflow:hidden;background:none!important;border:2px solid #E11D2E;border-radius:50%;width:40px!important;height:40px!important;pointer-events:none;box-shadow:0 0 14px -4px rgba(239,43,58,.7)}
 html body #nfModal #nfList .nfI .nfX img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
@@ -3656,7 +3652,9 @@ window.loyLoad=function(){var id=uid(),c=g('loyCard');if(!id){if(c)c.style.displ
   var seen={};codes.forEach(function(x){seen[x.k]=1});
   Object.keys(r[4]||{}).forEach(function(k){var x=r[4][k];if(x&&x.bonus&&x.bonus.code&&!x.bonusUsed&&!usedS[String(x.bonus.code).toUpperCase()]&&!seen[x.bonus.code]){seen[x.bonus.code]=1;codes.push({k:x.bonus.code,type:x.bonus.type,amt:x.bonus.amt,gift:x.bonus.gift,g:x.bonus.g,c:x.bonus.c,n:x.bonus.n,mk:k})}});
   var pend=Object.keys(have).some(function(m){return have[m]&&!have[m].rewarded});
-  paint(n,pend,codes);return Promise.all(jobs)}).catch(function(){}).then(function(){busy=false})};
+  Object.keys(r[4]||{}).forEach(function(k){var x=r[4][k],mm=x&&String(x.message||'');var q=mm.match(/Cadeau bonus utilis\u00e9 : (MG-[A-Z0-9]+)/);if(q)usedS[q[1]]=1});
+  var chk=codes.filter(function(x){return !usedS[String(x.k).toUpperCase()]}).map(function(x){if(x.type==='pack')return Promise.resolve(x);return gj('/wallet_tx/bonus_'+String(x.k).replace(/-/g,'')+'.json').catch(function(){return null}).then(function(t){return t&&t.status?null:x})});
+  return Promise.all(chk).then(function(L){paint(n,pend,L.filter(Boolean));return Promise.all(jobs)})}).catch(function(){}).then(function(){busy=false})};
 function find(code,id){
  return fetch(DB+'/bonus_codes/'+encodeURIComponent(code)+'.json').then(function(r){return r.json()}).catch(function(){return null}).then(function(v){
   if(v&&!v.error&&v.uid)return{c:v,src:'codes'};
