@@ -1123,6 +1123,37 @@ html body #setModal .szL{display:flex;justify-content:space-between;font-size:13
 html body #setModal .szP{display:flex;gap:8px;margin-top:16px}
 html body #setModal .szP div{flex:1;text-align:center;padding:13px 0;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--sub);font-weight:700;font-size:14px}
 html body #setModal .szP div.on{background:linear-gradient(180deg,#EC2C3D,#C81626);color:#fff;border-color:transparent}
+/* panier flottant */
+html body #cartBar{left:auto!important;right:14px!important;bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;width:auto!important;max-width:none!important;margin:0!important;padding:10px 20px 10px 12px!important;border-radius:999px!important;gap:10px!important;background:linear-gradient(135deg,#EF2B3C,#B80E1D)!important;box-shadow:0 14px 28px -8px rgba(239,43,60,.7)!important;z-index:95}
+html body #cartBar .cb1{position:static!important;width:auto!important;height:auto!important;background:none!important;border-radius:0!important}
+html body #cartBar .cb1 svg,html body #cartBar .cb1 svg.i{width:24px;height:24px;background:none!important;box-shadow:none!important;border:0!important;padding:0!important;border-radius:0!important}
+html body #cartBar .cb1 em{top:-10px!important;right:-6px!important;background:#F5B301!important;color:#3a2500!important;border:2px solid #fff;min-width:24px!important;height:24px!important;line-height:20px!important}
+html body #cartBar .cb2 small,html body #cartBar .cb3{display:none!important}
+html body #cartBar .cb2 b{font-size:18px!important;font-weight:800;white-space:nowrap}
+html body #cartBar.on{animation:cbPop .35s cubic-bezier(.2,.9,.25,1)}@keyframes cbPop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+/* neige sur les images (mode fête Noël) */
+body.fete-noel .c .img::before,body.fete-noel .pk .pi::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;z-index:4;pointer-events:none;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 30' preserveAspectRatio='none'%3E%3Cpath d='M0 0H320V12C305 24 292 9 270 15C248 22 236 6 212 13C188 20 176 5 150 12C126 19 112 5 88 12C64 19 46 8 24 16C14 20 6 17 0 13Z' fill='%23fff'/%3E%3C/svg%3E") top/100% 100% no-repeat;filter:drop-shadow(0 3px 3px rgba(40,70,120,.4))}
+body.fete-noel .pk .pi{position:relative}body.fete-noel .pk .pi::before{height:16px}
+/* maintenance : progression douce + fermeture animée */
+html body #mgMaint .mtBar{height:10px;border-radius:6px;margin:24px 2px 8px}
+html body #mgMaint .mtBar i{animation:none!important;width:1%;min-width:0;transition:width 1s linear;border-radius:6px;background:linear-gradient(90deg,#EF2B3C,#a855f7)}
+html body #mgMaint.mtInd .mtBar i{width:100%!important;opacity:.55;animation:mtPulse 2.6s ease-in-out infinite!important}
+@keyframes mtPulse{0%,100%{opacity:.25}50%{opacity:.7}}
+#mgMaint .mtPct{font-weight:800;font-size:15px;color:#e5d6d8;margin:0 0 14px;letter-spacing:.3px}
+#mgMaint.mtInd .mtPct{display:none}
+#mgMaint.on{animation:mtIn .55s ease both}#mgMaint.out{animation:mtOut .45s ease both}
+#mgMaint.on .mtCard{animation:mtCard .7s cubic-bezier(.2,.9,.25,1) both}#mgMaint.out .mtCard{animation:mtCardOut .45s ease both}
+#mgMaint.on .mtLogo{animation:mtLogo .8s cubic-bezier(.2,.9,.25,1) .15s both}
+@keyframes mtIn{from{opacity:0}to{opacity:1}}@keyframes mtOut{from{opacity:1}to{opacity:0}}
+@keyframes mtCard{from{opacity:0;transform:translateY(26px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes mtCardOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(18px) scale(.95)}}
+@keyframes mtLogo{from{transform:scale(.6) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+#mgClsBn{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:2147482000;max-width:480px;margin:0 auto;padding:12px 16px 14px;border-radius:20px;background:linear-gradient(135deg,#3a0a10,#14070a);border:1px solid #6a1a23;color:#fff;box-shadow:0 18px 40px -12px rgba(239,43,58,.55);transform:translateY(-140%);transition:transform .5s cubic-bezier(.2,.9,.25,1);pointer-events:none}
+#mgClsBn.on{transform:none}
+#mgClsBn .cbT{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+#mgClsBn .cbT em{font-style:normal;font-size:22px}#mgClsBn .cbT b{margin-left:auto;font-size:22px;font-variant-numeric:tabular-nums;color:#ff6b78}
+#mgClsBn small{display:block;margin-top:2px;font-size:12.5px;color:#d1b6b9}
+#mgClsBn .cbB{height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:10px;overflow:hidden}#mgClsBn .cbB i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#EF2B3C,#f59e0b);border-radius:3px;transition:width 1s linear}
 </style><style id="mgMaintCss">
 /* Page de maintenance (boutique hors ligne) */
 #mgMaint{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));background:radial-gradient(120% 55% at 50% 0%,#2a0a10 0%,#0b0507 55%,#050304 100%);overflow:auto;-webkit-overflow-scrolling:touch}
@@ -3462,18 +3493,45 @@ setInterval(sync,1000);setTimeout(sync,400)})();
 <div class="mtBrand">MG STORE</div>
 <h2>Maintenance en cours</h2>
 <p id="mtMsg"></p>
-<div class="mtBar"><i></i></div>
+<div class="mtBar"><i id="mtFill"></i></div><div class="mtPct" id="mtPct"></div>
 <div class="mtNote">Cette page se ferme toute seule dès que la boutique rouvre.</div>
 <a class="mtBtn" href="#" onclick="try{mgGo('wa')}catch(e){window.open('https://wa.me/261325243125','_blank')}return false">Nous écrire sur WhatsApp</a>
-<div class="mtBtn mtB2" role="button" onclick="try{admLoad()}catch(e){location.reload()}">Actualiser</div>
-</div></div><script id="mgMaintJs">
+</div></div><div id="mgClsBn" aria-live="polite"><div class="cbT"><em>⏳</em><span id="cbTx">La boutique ferme dans</span><b id="cbTm">3:00</b></div><small id="cbSm">Terminez votre commande avant la fermeture. Réouverture à 5h00.</small><div class="cbB"><i id="cbFl"></i></div></div>
+<script id="mgSchedJs">
+(function(){
+var OPEN=5*3600,CLOSE=23*3600,WARN=180,MODE='auto',box=document.getElementById('mgMaint'),bn=document.getElementById('mgClsBn');
+function now(){return window.__fakeNow||Date.now()}
+function tod(){return Math.floor(((now()+3*3600000)%86400000)/1000)}
+function mg(){try{return localStorage.getItem('mg_lang')==='mg'}catch(e){return false}}
+function pad(n){return n<10?'0'+n:''+n}
+function stat(){fetch(DB+'/status.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){MODE=(!v||v.mode=='auto'||(!v.mode&&v.auto))?'auto':'manual'}).catch(function(){})}
+stat();setInterval(stat,10000);
+var warned=false,closedAt=-1;
+function tick(){var t=tod(),open=t>=OPEN&&t<CLOSE;
+ /* progression 1% -> 100% jusqu'à 5h00 */
+ if(box&&box.classList.contains('on')){var f=document.getElementById('mtFill'),p=document.getElementById('mtPct');
+  if(MODE==='auto'&&!open){var el=(t-CLOSE+86400)%86400,pc=Math.min(100,Math.max(1,Math.floor(el/(OPEN+86400-CLOSE)*100)));box.classList.remove('mtInd');if(f)f.style.width=pc+'%';if(p)p.textContent=pc+' %'}
+  else{box.classList.add('mtInd')}}
+ /* avertissement 3 min avant la fermeture */
+ var rem=CLOSE-t;
+ if(MODE==='auto'&&open&&rem<=WARN&&rem>0){var m=Math.floor(rem/60),s=rem%60;document.getElementById('cbTm').textContent=m+':'+pad(s);document.getElementById('cbFl').style.width=(rem/WARN*100)+'%';
+  document.getElementById('cbTx').textContent=mg()?'Hikatona ny fivarotana afaka':'La boutique ferme dans';document.getElementById('cbSm').textContent=mg()?'Vitao ny commande alohan\'ny fikatonana. Hiverina amin\'ny 5h00.':'Terminez votre commande avant la fermeture. Réouverture à 5h00.';
+  if(!warned){warned=true;bn.classList.add('on');try{mgChime('La boutique ferme dans 3 minutes','MG STORE')}catch(e){}}}
+ else if(warned){warned=false;bn.classList.remove('on')}
+ /* fermeture / réouverture exactes */
+ if(MODE==='auto'){var key=open?1:0;if(closedAt!==key){if(closedAt!==-1){try{window.admPaint(open)}catch(e){}}closedAt=key}}
+}
+setInterval(tick,1000);tick();window.__mtTick=tick;
+})();
+</script>
+<script id="mgMaintJs">
 (function(){var box=document.getElementById('mgMaint'),msg=document.getElementById('mtMsg'),shown=false;if(!box)return;
 function setMsg(auto,c){msg.textContent=c||(auto?'\u26a0\ufe0f AVIS : Boutique temporairement hors ligne. Les livraisons reprendront \u00e0 5h00. Merci pour votre patience !':"\u26a0\ufe0f AVIS : Boutique temporairement hors ligne. Les livraisons reprendront d\u00e8s le retour de l'admin. Merci pour votre patience !")}
 function show(on){if(on===shown)return;shown=on;
 if(on){var li=document.getElementById('logoImg'),im=document.getElementById('mtImg');if(li&&li.getAttribute('src')&&im)im.src=li.getAttribute('src');setMsg(true);
 try{fetch(DB+'/status.json').then(function(r){return r.json()}).then(function(v){var auto=!v||v.mode=='auto'||(!v.mode&&v.auto);setMsg(auto,v&&(v.msg||v.message||v.notice))}).catch(function(){})}catch(e){}
 box.classList.add('on');document.documentElement.style.overflow='hidden'}
-else{box.classList.remove('on');document.documentElement.style.overflow=''}}
+else{box.classList.add('out');setTimeout(function(){if(!shown){box.classList.remove('on','out');document.documentElement.style.overflow=''}else box.classList.remove('out')},450)}}
 var _p=window.admPaint;if(typeof _p==='function')window.admPaint=function(on){var r=_p.apply(this,arguments);show(on===false);return r}})();
 </script><script id="mgIntroJs">
 (function(){var done=false,iv=setInterval(function(){var sp=document.getElementById('mgSplash');if(!sp||sp.classList.contains('out')){if(done)return;done=true;clearInterval(iv);document.body.classList.add('mgEnter');setTimeout(function(){document.body.classList.remove('mgEnter')},2000)}},80);setTimeout(function(){clearInterval(iv)},9000)})();
