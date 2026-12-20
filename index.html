@@ -1532,7 +1532,7 @@ var ini=((u.prenom||u.email||'M').trim().charAt(0)||'M').toUpperCase(),got=false
 el.innerHTML='<b>'+esc(ini)+'</b>';if(u.photo){show(u.photo,true);savePhoto(u,u.photo);return}
 var hasFb=false;try{for(var i=0;i<localStorage.length;i++){if(/^firebase:authUser/.test(localStorage.key(i)))hasFb=true}}catch(e){}
 if(hasFb&&u.email){var ld=(window.firebase&&firebase.auth)?Promise.resolve():authLoadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js').then(function(){return authLoadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js')});
-ld.then(function(){if(!firebase.apps.length)firebase.initializeApp(FB_CFG);firebase.auth().onAuthStateChanged(function(g){var cu=authSession();if(g&&g.photoURL&&cu&&g.email&&g.email.toLowerCase()==String(cu.email).toLowerCase()&&!/^data:image/.test(cu.photo||'')){cu.photo=g.photoURL;try{localStorage.setItem('mg_user',JSON.stringify(cu))}catch(e){}savePhoto(cu,g.photoURL);show(g.photoURL,true)}})}).catch(function(){})}
+ld.then(function(){if(!firebase.apps.length)firebase.initializeApp(FB_CFG);firebase.auth().onAuthStateChanged(function(g){var cu=authSession();if(g&&g.photoURL&&cu&&g.email&&g.email.toLowerCase()==String(cu.email).toLowerCase()&&!/^data:image/.test(cu.photo||'')){fetch(DB+'/users/'+cu.id+'.json').then(function(r){return r.json()}).then(function(d){var c2=authSession();if(!c2||c2.id!==cu.id)return;if(d&&/^data:image/.test(d.photo||'')){c2.photo=d.photo;try{localStorage.setItem('mg_user',JSON.stringify(c2))}catch(e){}show(d.photo,true);return}c2.photo=g.photoURL;try{localStorage.setItem('mg_user',JSON.stringify(c2))}catch(e){}savePhoto(c2,g.photoURL);show(g.photoURL,true)}).catch(function(){})}})}).catch(function(){})}
 if(u.email)authHash(String(u.email).trim().toLowerCase()).then(function(h){if(/^[0-9a-f]{64}$/.test(h)&&authSession()&&authSession().email===u.email)show('https://www.gravatar.com/avatar/'+h+'?s=96&d=404',false)})}
 function cartBadge(){var b=$('cartBd');if(!b)return;if(CART.length){b.textContent=cartQty();b.classList.add('on')}else b.classList.remove('on')}
 function openCart(){if(authNeed())return;if(!CART.length){toast('Votre panier est vide','err');return}refreshOrder();openModal('panierModal')}
@@ -3763,7 +3763,7 @@ function U(){try{return authSession()}catch(e){return null}}
 function pullProfile(){var u=U();if(!u||!u.id)return;
 fetch(DB+'/users/'+u.id+'.json').then(function(r){return r.json()}).then(function(d){if(!d)return;var cur=U();if(!cur||cur.id!==u.id)return;var ch=false;
 ['nom','prenom','tel','photo','email'].forEach(function(k){if(d[k]!==undefined&&d[k]!==cur[k]){cur[k]=d[k];ch=true}});
-if(!ch)return;ss('mg_user',JSON.stringify(cur));try{avPaint()}catch(e){}try{if(document.getElementById('accModal').classList.contains('open'))accLoad()}catch(e){}try{accTelPaint()}catch(e){}
+if(!ch)return;ss('mg_user',JSON.stringify(cur));try{avPaint()}catch(e){}try{if(document.getElementById('accModal').classList.contains('open'))accLoad()}catch(e){}try{accTelPaint()}catch(e){}try{pfPaint()}catch(e){}try{var _t=document.getElementById('tel');if(_t&&cur.tel)_t.value=cur.tel}catch(e){}
 }).catch(function(){})}
 /* 2) réglages : langue, thème, taille, police, affichage */
 function push(){var u=U();if(!u||!u.id)return;var S=snap(),sg=JSON.stringify(S);if(sg===ls('mg_prefs_sig'))return;var at=Date.now();ss('mg_prefs_sig',sg);ss('mg_prefs_at',String(at));
@@ -3772,9 +3772,9 @@ function pull(first){var u=U();if(!u||!u.id)return Promise.resolve();
 return fetch(DB+'/users/'+u.id+'/prefs.json').then(function(r){return r.json()}).then(function(p){
 if(!p||!p.v){push();return}var la=+ls('mg_prefs_at')||0;if(!(p.at>la))return;var sg=JSON.stringify(p.v);if(sg===JSON.stringify(snap())){ss('mg_prefs_sig',sg);ss('mg_prefs_at',String(p.at));return}
 KEYS.forEach(function(k){var v=p.v[k];try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}});ss('mg_prefs_sig',JSON.stringify(snap()));ss('mg_prefs_at',String(p.at));location.reload()}).catch(function(){})}
-setTimeout(function(){pull(true).then(function(){push()});pullProfile()},1800);
+setTimeout(function(){pull(true).then(function(){push()});pullProfile()},700);
 setInterval(function(){if(!document.hidden)push()},4000);
-setInterval(function(){if(!document.hidden){pull();pullProfile()}},30000);
+setInterval(function(){if(!document.hidden){pull();pullProfile()}},12000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden){pull();pullProfile()}});
 })();
 </script>
