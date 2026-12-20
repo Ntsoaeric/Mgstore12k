@@ -1102,13 +1102,18 @@ html body nav.bar>div{color:#9b8a8d!important;background:none!important;box-shad
 html body nav.bar>div.on{color:#fff!important;background:none!important;box-shadow:none!important}
 html body nav.bar>div.on svg{filter:drop-shadow(0 0 7px rgba(255,255,255,.65))}
 html body nav.bar>div.on::after{content:"";position:absolute;bottom:1px;left:50%;width:22px;height:3px;margin-left:-11px;border-radius:2px;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.85)}
-html body #nvP{order:1}html body #nvHi{order:2}html body #nvH{order:3}html body #nvA{order:4}html body #nvU{order:5}
+html body #nvP{order:1}html body #nvH{order:2}html body #nvU{order:3}html body #nvA{order:4}html body #nvHi{order:5}
 html body #nvN{display:none!important}
-html body #nvH{flex:0 0 78px!important;overflow:visible}
-html body #nvH::after{display:none!important}
-html body #nvH svg{width:62px!important;height:62px!important;padding:18px;box-sizing:border-box;border-radius:50%;margin-top:-38px;color:#fff;stroke:#fff;background:radial-gradient(circle at 30% 22%,#ff6b78,#EF2B3C 48%,#8E0F1B);box-shadow:0 0 0 5px rgba(239,43,58,.16),0 0 30px rgba(239,43,58,.6),inset 0 2px 4px rgba(255,255,255,.35);filter:none!important}
-html body #nvH.on{color:#fff!important}
-html body #nvU .nvav{width:24px;height:24px}
+html body #nvU{flex:0 0 78px!important;overflow:visible}
+html body #nvU::after{display:none!important}
+html body #nvU svg,html body #nvU img.nvav{width:62px!important;height:62px!important;box-sizing:border-box;border-radius:50%;margin-top:-38px;color:#fff;stroke:#fff;filter:none!important;box-shadow:0 0 0 5px rgba(239,43,58,.16),0 0 30px rgba(239,43,58,.6)}
+html body #nvU svg{padding:18px;background:radial-gradient(circle at 30% 22%,#ff6b78,#EF2B3C 48%,#8E0F1B);box-shadow:0 0 0 5px rgba(239,43,58,.16),0 0 30px rgba(239,43,58,.6),inset 0 2px 4px rgba(255,255,255,.35)}
+html body #nvU img.nvav{object-fit:cover;padding:0;border:3px solid #EF2B3C}
+html body #nvU.on{color:#fff!important}
+html body #nvH svg{width:22px!important;height:22px!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+/* MG STORE : logo dans les notifications */
+html body #nfModal #nfList .nfI .nfX{padding:0!important;overflow:hidden;background:none!important;border:2px solid #E11D2E;border-radius:50%;width:40px!important;height:40px!important;pointer-events:none;box-shadow:0 0 14px -4px rgba(239,43,58,.7)}
+html body #nfModal #nfList .nfI .nfX img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 </style><style id="mgMaintCss">
 /* Page de maintenance (boutique hors ligne) */
 #mgMaint{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));background:radial-gradient(120% 55% at 50% 0%,#2a0a10 0%,#0b0507 55%,#050304 100%);overflow:auto;-webkit-overflow-scrolling:touch}
@@ -1384,7 +1389,7 @@ html body #cartBar .cbBtn{background:#fff;color:#C8101F;padding:12px 18px;border
 
 <div class="mo" id="actModal"><div class="sh actSh">
 <div class="actHd"><div><h2>Activité</h2><p>Vos transactions récentes</p></div><div class="ic" role="button" aria-label="Fermer" onclick="closeModal('actModal')"><svg class="i"><use href="#x"/></svg></div></div>
-<div class="actTabs" id="actTabs"><div data-t="achat" class="on" onclick="actTab('achat')">Achats</div><div data-t="recharge" onclick="actTab('recharge')">Recharges</div><div data-t="retrait" onclick="actTab('retrait')">Retraits</div></div>
+<div class="actTabs" id="actTabs"><div data-t="achat" class="on" onclick="actTab('achat')">Achats</div><div data-t="recharge" onclick="actTab('recharge')">Recharges</div><div data-t="retrait" onclick="actTab('retrait')">Retraits</div><div data-t="bonus" onclick="actTab('bonus')">Bonus</div></div>
 <div id="actList"></div>
 </div></div>
 
@@ -1643,7 +1648,7 @@ function hcShotGet(k,ref){return fetch(DB+'/preuves/'+k+'.json').then(function(r
 function hcZoom(src){var d=document.createElement('div');d.style.cssText='position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.94);z-index:99999;display:flex;align-items:center;justify-content:center;padding:14px';d.onclick=function(){d.remove()};var im=document.createElement('img');im.src=src;im.style.cssText='max-width:100%;max-height:100%;border-radius:14px;object-fit:contain';d.appendChild(im);document.body.appendChild(d)}
 function hcShots(box){[].forEach.call(box.querySelectorAll('.hcShot.ph'),function(el){var k=el.dataset.k,ref=el.dataset.r;if(HSLD[k])return;HSLD[k]=1;hcShotGet(k,ref).then(function(src){HSHOT[k]=src||'';[].forEach.call(document.querySelectorAll('.hcShot.ph[data-k="'+k+'"]'),function(e){if(src){e.outerHTML='<img class="hcShot" src="'+src+'" alt="Capture" onclick="hcZoom(this.src)">'}else{e.textContent=ref;e.classList.remove('ph')}})})})}
 function hcRefHtml(x,ref){var k=x._k;if(!/^CAP/i.test(ref)||!k)return '<em>'+esc(ref)+'</em>';if(HSHOT[k])return '<img class="hcShot" src="'+HSHOT[k]+'" alt="Capture" onclick="hcZoom(this.src)">';if(HSHOT[k]==='')return '<em>'+esc(ref)+'</em>';return '<span class="hcShot ph" data-k="'+esc(k)+'" data-r="'+esc(ref)+'">Chargement de la capture…</span>'}
-function hcCard(x){if(x._k)HC[x._k]=x;var cls=x.annule?'cancelled':x.done?'done':'',st=x.annule?'<span class="hcBd c">Refusée</span>':x.done?'<span class="hcBd d">Livrée</span>':'<span class="hcBd w">'+((+x.pstep||0)>=1?'En cours':'En attente')+'</span>',ref=String(x.r||'').trim();
+function hcCard(x){if(x._k)HC[x._k]=x;var cls=x.annule?'cancelled':x.done?'done':'',st=x.annule?'<span class="hcBd c">Refusée</span>':x.done?'<span class="hcBd d">'+(x.bonus?'Bonus Livrée':'Livrée')+'</span>':'<span class="hcBd w">'+((+x.pstep||0)>=1?'En cours':'En attente')+'</span>',ref=String(x.r||'').trim();
 var cmd='#'+esc(ref.slice(-6)||'------');
 var ps=x.done?3:(+x.pstep||0),payOk=ps>=1||x.annule;
 var last=x.annule?'<div class="hcDl no">'+esc(x.annuleRaison||'Contactez le support')+'</div>':x.done?'<div class="hcDl ok"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Livrée le '+hL(x.doneAt||x.ts)+'</div>':'<div class="hcDl wt">'+(ps==0?'En attente de confirmation du paiement…':ps==1?'Paiement confirmé · vérification en cours…':'Paiement vérifié · livraison en cours…')+'</div>';
@@ -1859,7 +1864,11 @@ wPost({type:'retrait',amt:a,fee:fee,net:a-fee,meth:D[retMeth].label,tel:tel,nomR
 var ACT_TAB='achat',ACT_ORD={};
 function actTab(t){ACT_TAB=t;Array.prototype.forEach.call(document.querySelectorAll('#actTabs div'),function(d){d.classList.toggle('on',d.getAttribute('data-t')===t)});actRender()}
 function actFmt(n){return (Number(n)||0).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ')}
-function actRender(){var box=$('actList');if(!box)return;
+function actBonus(box){var u=null;try{u=authSession()}catch(e){}var L=Object.keys(ACT_ORD||{}).map(function(k){return ACT_ORD[k]}).filter(function(o){return o&&o.bonus&&(!u||o.uid==u.id)}).sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+if(!L.length){box.innerHTML='<div class="empty">'+ic('box','l')+'<br><b style="color:var(--text)">Aucun bonus</b></div>';return}
+box.innerHTML=L.map(function(o,i){var st=o.annule?'Annulé':o.done?'Bonus Livrée':'En cours',cl=o.annule?'er':o.done?'ok':'pg',dt=o.done&&o.doneAt?new Date(o.doneAt).toLocaleString('fr-FR'):(o.d||'');
+return '<div class="acCard mgAn" style="animation-delay:'+Math.min(i,8)*50+'ms"><div class="acTop"><div class="acT"><span>'+esc(((o.jeu||'')+' '+(o.pack||'')).trim()||'Pack bonus')+'</span></div><div class="acAmt in"><b>Offert</b></div></div><div class="acBody"><div class="acLs"><div class="acL mono">ID : '+esc(o.id||'—')+(o.pseudo?' · '+esc(o.pseudo):'')+'</div><div class="acL mono">Code : '+esc(o.bonusCode||'')+'</div><div class="acD">'+esc(dt)+'</div></div><span class="acSt '+cl+'">'+st+'</span></div></div>'}).join('')}
+function actRender(){var box=$('actList');if(!box)return;if(ACT_TAB==='bonus'){actBonus(box);return}
 var l=(wTx||[]).slice().sort(function(a,b){return (a.ts||0)-(b.ts||0)}),bal=0,rows=[];
 l.forEach(function(t){var a=Number(t.amt)||0,before=bal,eff=0,show=false;
 if(t.status==='ok'){eff=(t.type==='retrait'||t.type==='achat')?-a:a;show=true}else if(t.status==='pending'&&t.type==='retrait'){eff=-a;show=true}
@@ -2281,11 +2290,11 @@ function refs(){try{return JSON.parse(localStorage.getItem('mg_my_refs')||'[]')}
 function stMap(){try{return JSON.parse(localStorage.getItem('mg_st')||'{}')}catch(e){return{}}}
 function stOf(o){return o.annule?'annule':o.done?'done':o.paiement=='ok'?'payok':o.paiement=='refus'?'refus':'wait'}
 function chk(){var R=refs();if(!R.length)return;
-fetch(DB+'/commandes.json?orderBy=%22%24key%22&limitToLast=150').then(function(r){return r.json()}).then(function(v){if(!v)return;var m=stMap(),ch=null;
+fetch(DB+'/commandes.json?orderBy=%22%24key%22&limitToLast=150').then(function(r){return r.json()}).then(function(v){if(!v)return;var m=stMap(),ch=null,chb=false;
 Object.keys(v).forEach(function(k){var o=v[k];if(!o||R.indexOf(o.r)<0)return;var s=stOf(o),old=m[k];
-var changed=old===undefined?(s!=='wait'&&o.ts&&Date.now()-o.ts<1200000):old!==s;if(changed&&MSG[s])ch=s;m[k]=s});
+var changed=old===undefined?(s!=='wait'&&o.ts&&Date.now()-o.ts<1200000):old!==s;if(changed&&MSG[s]){ch=s;chb=!!o.bonus}m[k]=s});
 try{localStorage.setItem('mg_st',JSON.stringify(m))}catch(e){}
-if(ch){mgChime(MSG[ch],'MG STORE');try{toast(MSG[ch],'ok')}catch(e){}}}).catch(function(){})}
+if(ch){var _mt=(chb&&ch==='done')?'Bonus Livrée !':MSG[ch];mgChime(_mt,'MG STORE');try{toast(_mt,'ok')}catch(e){}}}).catch(function(){})}
 setTimeout(chk,3000);setInterval(chk,6000);
 })();
 </script>
@@ -2354,7 +2363,7 @@ return '<div class="nfIc'+k+'">'+c+'</div>'}
 function nfRender(){nfPrune();var L=$('nfList');if(!authSession()){L.innerHTML='<div class="nfLogin"><p>Connectez-vous pour recevoir vos notifications (commandes livrées, messages du support).</p><span role="button" onclick="closeModal(\'nfModal\');authShow(\'log\');authOpen()">Se connecter</span></div>';return}if(!NF.list.length){L.innerHTML='<div style="text-align:center;opacity:.6;padding:30px 0">Aucune notification</div>';return}
 var t0=new Date();t0.setHours(0,0,0,0);var y0=t0.getTime()-864e5,h='',cur='';
 NF.list.forEach(function(n){var g=n.ts>=t0.getTime()?"AUJOURD'HUI":(n.ts>=y0?'HIER':'PLUS ANCIEN');if(g!==cur){cur=g;h+='<div class="nfH">'+g+'</div>'}
-h+='<div class="nfI'+(NF.read[n.k]?'':' un')+'" onclick="nfTap(\''+n.k+'\')">'+nfIcon(n.type)+'<div class="nfT"><div class="nfTop"><b>'+esc(n.title)+'</b><small>'+nfAgo(n.ts)+'</small></div><p>'+esc(n.body||'')+'</p></div><span class="nfX" onclick="event.stopPropagation();nfDel(\''+n.k+'\')" aria-label="Supprimer">×</span></div>'});L.innerHTML=h}
+h+='<div class="nfI'+(NF.read[n.k]?'':' un')+'" onclick="nfTap(\''+n.k+'\')">'+nfIcon(n.type)+'<div class="nfT"><div class="nfTop"><b>'+esc(n.title)+'</b><small>'+nfAgo(n.ts)+'</small></div><p>'+esc(n.body||'')+'</p></div><span class="nfX" onclick="event.stopPropagation();nfDel(\''+n.k+'\')" aria-label="MG STORE"><img src="'+((document.getElementById('logoImg')||{}).src||'')+'" alt=""></span></div>'});L.innerHTML=h}
 function nfNorm(x){return String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
 function nfTarget(n){try{if(typeof DATA=='undefined'||!DATA)return null;var tx=nfNorm((n.title||'')+' '+(n.body||'')),g='',c='',lg=function(a,b){return b.length-a.length};
 var gk=n.go&&n.go.game&&n.go.game!='ALL'?gKey(n.go.game):'';if(gk&&DATA[gk])g=gk;
@@ -2583,7 +2592,7 @@ var im=$('oMvImg');if(im)im.src='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQAB
 (function(){var L="data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22%3E%3Crect width=%2296%22 height=%2296%22 rx=%2218%22 fill=%22%23000%22/%3E%3Cg fill=%22none%22 stroke=%22%23FFD400%22 stroke-width=%223%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M34 30a9 9 0 0 1 9-9%22/%3E%3Cpath d=%22M34 24a15 15 0 0 1 15-15%22/%3E%3C/g%3E%3Ctext x=%2248%22 y=%2260%22 text-anchor=%22middle%22 font-family=%22Arial,Helvetica,sans-serif%22 font-size=%2227%22 font-weight=%22800%22 font-style=%22italic%22 fill=%22%23FFD400%22%3EMVola%3C/text%3E%3C/svg%3E";
 try{D.MVOLA.img=L;if(typeof IMAGES!=='undefined')IMAGES.yas=L}catch(e){}
 var im=$('oMvImg');if(im)im.src=L;
-var nv=document.querySelector('nav.bar');if(nv)nv.addEventListener('click',function(e){var d=e.target.closest&&e.target.closest('.bar>div');if(!d)return;window.nvCur=d.id;if(d.id==='nvH'){Array.prototype.forEach.call(document.querySelectorAll('.mo.open'),function(m){try{closeModal(m.id)}catch(e){}})}Array.prototype.forEach.call(nv.children,function(c){c.classList.toggle('on',c===d)})},true);
+var nv=document.querySelector('nav.bar');if(nv)nv.addEventListener('click',function(e){var d=e.target.closest&&e.target.closest('.bar>div');if(!d)return;window.nvCur=d.id;if(d.id==='nvH'){Array.prototype.forEach.call(document.querySelectorAll('.mo.open'),function(m){try{closeModal(m.id)}catch(e){}});try{var bd=document.body;bd.classList.remove('mgEnter');void bd.offsetWidth;bd.classList.add('mgEnter');setTimeout(function(){bd.classList.remove('mgEnter')},1600)}catch(e){}}Array.prototype.forEach.call(nv.children,function(c){c.classList.toggle('on',c===d)})},true);
 })();
 </script>
 <script>
@@ -3070,12 +3079,12 @@ function paint(){var d=P.el;if(!d)return;var p=Math.max(0,Math.min(100,P.pct));d
 function text(o,ps){var d=P.el,h=d.querySelector('h3'),q=d.querySelector('.mgp-sub'),end=P.fin&&P.pct>=100,m=d.querySelector('.mgp-msg'),c=d.querySelector('.mgp-cnt'),it=d.querySelector('.mgp-it'),s2=d.querySelector('.s2'),s3=d.querySelector('.s3');
 d.classList.toggle('fin',end);
 s2.className='mgp-s s2 '+(end?'ok':'cur');s3.className='mgp-s s3'+(end?' ok':'');
-if(end){h.textContent='Commande livrée !';q.innerHTML='<b>'+esc(o.pack||o.jeu||'Votre commande')+'</b> livré sur votre compte';d.querySelector('.mgp-dn').innerHTML=dnHtml(o);m.textContent='Recharge livrée avec succès';c.textContent='1/1 offre livrée';it.querySelector('em').textContent='LIVRÉ'}
+if(end){h.textContent=o.bonus?'Bonus Livrée !':'Commande livrée !';q.innerHTML='<b>'+esc(o.pack||o.jeu||'Votre commande')+'</b> livré sur votre compte';d.querySelector('.mgp-dn').innerHTML=dnHtml(o);m.textContent=o.bonus?'Bonus livré avec succès':'Recharge livrée avec succès';c.textContent='1/1 offre livrée';it.querySelector('em').textContent='LIVRÉ'}
 else{h.textContent=ps>=2||P.fin?'Livraison en cours':'Vérification en cours';q.innerHTML='<b>Ne quittez pas l\u2019écran.</b> Veuillez patienter un peu...';m.textContent=ps>=2||P.fin?'Envoi de votre recharge...':'Vérification de votre paiement...';c.textContent='0/1 offre livrée';it.querySelector('em').textContent='EN COURS'}
 it.querySelector('b').textContent=(o.pack||o.jeu||'');
 var pr=(+o.pr||0)*(+o.q||1);d.querySelector('.mgp-inf').innerHTML=(o.r?'<span>#'+String(o.r).slice(-6)+'</span>':'')+(o.jeu?'<span>'+String(o.jeu).replace(/</g,'&lt;')+'</span>':'')+(pr?'<b>'+pr.toLocaleString()+' Ar</b>':'')}
 function dnHtml(o){var pr=(+o.pr||0)*(+o.q||1),dt=o.doneAt||o.ts,D2=dt?new Date(dt):null,pp=function(n){return n<10?'0'+n:n},ds=D2?pp(D2.getDate())+'/'+pp(D2.getMonth()+1)+'/'+D2.getFullYear()+' '+pp(D2.getHours())+':'+pp(D2.getMinutes())+':'+pp(D2.getSeconds()):'',ref='#'+String(o.r||'').slice(-6),row=function(k,v){return v?'<div class="dnR"><span>'+k+'</span><b>'+esc(v)+'</b></div>':''};
-return '<div class="dnN">N° de commande</div><div class="dnP" onclick="mgCopy(\''+ref+'\',\'Numéro copié\')">'+esc(ref)+'<svg class="i s"><use href="#copy"/></svg></div><div class="dnB"><div class="dnR dnT"><span>'+esc(o.pack||'')+'</span><b class="ok">✓ Livrée</b></div>'+row('Prix payé',pr?pr.toLocaleString()+' Ar':'')+row('Jeu',String(o.jeu||'').toUpperCase())+row('ID joueur',o.id)+row('Pseudo',o.pseudo)+row('Mode de paiement',o.meth)+row('Date',ds)+'</div>'}
+return '<div class="dnN">N° de commande</div><div class="dnP" onclick="mgCopy(\''+ref+'\',\'Numéro copié\')">'+esc(ref)+'<svg class="i s"><use href="#copy"/></svg></div><div class="dnB"><div class="dnR dnT"><span>'+esc(o.pack||'')+'</span><b class="ok">'+(o.bonus?'✓ Bonus Livrée':'✓ Livrée')+'</b></div>'+row('Prix payé',pr?pr.toLocaleString()+' Ar':'')+row('Jeu',String(o.jeu||'').toUpperCase())+row('ID joueur',o.id)+row('Pseudo',o.pseudo)+row('Mode de paiement',o.meth)+row('Date',ds)+'</div>'}
 window.mgReceipt=function(o){if(!o)return;build();P.fin=true;P.pct=100;P.tg=100;CUR={o:o,ps:3};show();text(o,3);paint()};
 var CUR=null;
 function tick(){if(!P.el)return;if(P.pct<P.tg){P.pct=Math.min(P.tg,P.pct+(P.fin?2.2:(P.tg-P.pct>25?1.4:0.6)))}paint();if(CUR)text(CUR.o,CUR.ps)}
@@ -3643,9 +3652,9 @@ window.loyLoad=function(){var id=uid(),c=g('loyCard');if(!id){if(c)c.style.displ
   var n=0;Object.keys(r[1]||{}).forEach(function(k){var o=r[1][k];if(o&&o.uid===id&&o.done&&!o.annule&&!o.achat&&!o.bonus)n++});
   var have=(r[2]&&r[2].ms)||{},top=Math.floor(n/G),jobs=[],newest=0;
   for(var m=1;m<=top;m++)if(!have[m]){newest=m;have[m]={rewarded:false};jobs.push(mk({id:id,prenom:u.prenom,nom:u.nom},m,m*G))}
-  var codes=[];Object.keys(r[3]||{}).forEach(function(k){var x=r[3][k];if(x&&x.uid===id&&!x.used){x.k=k;codes.push(x)}});
+  var usedS={};Object.keys(r[3]||{}).forEach(function(k){var x=r[3][k];if(x&&x.used)usedS[String(k).toUpperCase()]=1});Object.keys(r[1]||{}).forEach(function(k){var o=r[1][k];if(o&&o.bonusCode)usedS[String(o.bonusCode).toUpperCase()]=1});var codes=[];Object.keys(r[3]||{}).forEach(function(k){var x=r[3][k];if(x&&x.uid===id&&!x.used&&!usedS[String(k).toUpperCase()]){x.k=k;codes.push(x)}});
   var seen={};codes.forEach(function(x){seen[x.k]=1});
-  Object.keys(r[4]||{}).forEach(function(k){var x=r[4][k];if(x&&x.bonus&&x.bonus.code&&!x.bonusUsed&&!seen[x.bonus.code]){seen[x.bonus.code]=1;codes.push({k:x.bonus.code,type:x.bonus.type,amt:x.bonus.amt,gift:x.bonus.gift,g:x.bonus.g,c:x.bonus.c,n:x.bonus.n,mk:k})}});
+  Object.keys(r[4]||{}).forEach(function(k){var x=r[4][k];if(x&&x.bonus&&x.bonus.code&&!x.bonusUsed&&!usedS[String(x.bonus.code).toUpperCase()]&&!seen[x.bonus.code]){seen[x.bonus.code]=1;codes.push({k:x.bonus.code,type:x.bonus.type,amt:x.bonus.amt,gift:x.bonus.gift,g:x.bonus.g,c:x.bonus.c,n:x.bonus.n,mk:k})}});
   var pend=Object.keys(have).some(function(m){return have[m]&&!have[m].rewarded});
   paint(n,pend,codes);return Promise.all(jobs)}).catch(function(){}).then(function(){busy=false})};
 function find(code,id){
