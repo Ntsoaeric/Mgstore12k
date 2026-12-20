@@ -3653,8 +3653,11 @@ window.loyLoad=function(){var id=uid(),c=g('loyCard');if(!id){if(c)c.style.displ
   Object.keys(r[4]||{}).forEach(function(k){var x=r[4][k];if(x&&x.bonus&&x.bonus.code&&!x.bonusUsed&&!usedS[String(x.bonus.code).toUpperCase()]&&!seen[x.bonus.code]){seen[x.bonus.code]=1;codes.push({k:x.bonus.code,type:x.bonus.type,amt:x.bonus.amt,gift:x.bonus.gift,g:x.bonus.g,c:x.bonus.c,n:x.bonus.n,mk:k})}});
   var pend=Object.keys(have).some(function(m){return have[m]&&!have[m].rewarded});
   Object.keys(r[4]||{}).forEach(function(k){var x=r[4][k],mm=x&&String(x.message||'');var q=mm.match(/Cadeau bonus utilis\u00e9 : (MG-[A-Z0-9]+)/);if(q)usedS[q[1]]=1});
-  var chk=codes.filter(function(x){return !usedS[String(x.k).toUpperCase()]}).map(function(x){if(x.type==='pack')return Promise.resolve(x);return gj('/wallet_tx/bonus_'+String(x.k).replace(/-/g,'')+'.json').catch(function(){return null}).then(function(t){return t&&t.status?null:x})});
-  return Promise.all(chk).then(function(L){paint(n,pend,L.filter(Boolean));return Promise.all(jobs)})}).catch(function(){}).then(function(){busy=false})};
+  var LU={};try{LU=JSON.parse(localStorage.getItem('mg_used_codes')||'{}')||{}}catch(e){}
+  return new Promise(function(ok){try{wFetch(function(l){ok(l||[])})}catch(e){ok([])}}).then(function(W){
+   W.forEach(function(t){if(t&&t.type==='bonus'&&t.ref)usedS[String(t.ref).toUpperCase()]=1});
+   var L=codes.filter(function(x){var K=String(x.k).toUpperCase();return !usedS[K]&&!LU[K]});
+   paint(n,pend,L);return Promise.all(jobs)})}).catch(function(){}).then(function(){busy=false})};
 function find(code,id){
  return fetch(DB+'/bonus_codes/'+encodeURIComponent(code)+'.json').then(function(r){return r.json()}).catch(function(){return null}).then(function(v){
   if(v&&!v.error&&v.uid)return{c:v,src:'codes'};
@@ -3678,7 +3681,7 @@ window.loyUse=function(){var id=uid();if(!id){toast('Connectez-vous','err');retu
     var up=JSON.stringify({used:true,usedAt:ts,usedBy:id});
     fetch(DB+'/bonus_codes/'+encodeURIComponent(code)+'.json',{method:'PATCH',body:up}).catch(function(){});
     if(f.mk)fetch(DB+'/messages/'+f.mk+'.json',{method:'PATCH',body:JSON.stringify({bonusUsed:true})}).catch(function(){});
-    g('loyIn').value='';toast(c.type==='cadeau'?'Cadeau validé ! MG STORE vous contactera.':'Bonus ajouté : '+val(c),'ok');
+    try{var _lu=JSON.parse(localStorage.getItem('mg_used_codes')||'{}')||{};_lu[code]=1;localStorage.setItem('mg_used_codes',JSON.stringify(_lu))}catch(e){}g('loyIn').value='';toast(c.type==='cadeau'?'Cadeau validé ! MG STORE vous contactera.':'Bonus ajouté : '+val(c),'ok');
     try{wFetch(function(l){if(l){hdrBal(l);wPaint(l)}})}catch(e){}window.loyLoad()})})
  }).catch(function(){toast('Erreur de connexion','err')}).then(function(){b.disabled=false})};
 /* code copiable dans les messages */
@@ -3715,7 +3718,7 @@ window.payBonus=function(id,pseudo,tel){var u=authSession();if(!u){toast('Connec
   if(ex&&!ex.error&&ex.bonus){toast('Code déjà utilisé','err');cartClear();return}
   var r='BON'+bclean(code),order={uid:u.id,jeu:it.g,cat:it.c,pack:it.n+' x1',pr:0,qty:1,id:id,pseudo:pseudo,tel:tel,meth:'BONUS',r:r,bonus:true,bonusCode:code,message:'Pack bonus offert (code '+code+')',d:new Date().toLocaleString(),done:false,annule:false,pstep:1,pAt1:Date.now(),ts:Date.now()};
   return fetch(DB+'/commandes/'+key+'.json',{method:'PUT',body:JSON.stringify(order)}).then(function(x){if(!x.ok)throw 0;
-   var up=JSON.stringify({used:true,usedAt:Date.now(),usedBy:u.id});
+   try{var _lu=JSON.parse(localStorage.getItem('mg_used_codes')||'{}')||{};_lu[String(code).toUpperCase()]=1;localStorage.setItem('mg_used_codes',JSON.stringify(_lu))}catch(e){}var up=JSON.stringify({used:true,usedAt:Date.now(),usedBy:u.id});
    fetch(DB+'/bonus_codes/'+encodeURIComponent(code)+'.json',{method:'PATCH',body:up}).catch(function(){});
    if(mk)fetch(DB+'/messages/'+mk+'.json',{method:'PATCH',body:JSON.stringify({bonusUsed:true})}).catch(function(){});
    try{var refs=JSON.parse(localStorage.getItem('mg_my_refs')||'[]');if(refs.indexOf(r)==-1)refs.push(r);localStorage.setItem('mg_my_refs',JSON.stringify(refs));localStorage.setItem('mg_last_tel',tel);localStorage.setItem('mg_last_ref',r)}catch(e){}
@@ -3727,6 +3730,15 @@ window.popBonus=function(codes){var x=(codes||[]).filter(function(y){return y.ty
  document.body.appendChild(o);o.querySelector('.no').onclick=function(){o.remove()};o.addEventListener('click',function(e){if(e.target===o)o.remove()});o.querySelector('.go').onclick=function(){o.remove();bonusStart({code:x.k,g:x.g,c:x.c,n:x.n,mk:x.mk})}};
 setTimeout(function(){try{window.loyLoad()}catch(e){}},4500);setInterval(function(){if(document.visibilityState!=='hidden')try{window.loyLoad()}catch(e){}},45000);
 var _om=window.openModal;if(typeof _om==='function')window.openModal=function(id){var r=_om.apply(this,arguments);if(id==='accModal')setTimeout(window.loyLoad,50);setTimeout(function(){try{var sh=document.querySelector('#'+id+' .sh');if(!sh)return;var k=0;Array.prototype.forEach.call(sh.children,function(c){c.classList.remove('mgAn');void c.offsetWidth;c.style.animationDelay=(Math.min(k++,9)*55)+'ms';c.classList.add('mgAn')});['actList','cartList','supThread','histList'].forEach(function(q){var l=sh.querySelector('#'+q);if(l)Array.prototype.forEach.call(l.children,function(c,i){if(i>7)return;c.classList.remove('mgAn');void c.offsetWidth;c.style.animationDelay=(250+i*50)+'ms';c.classList.add('mgAn')})})}catch(e){}},20);return r};
+})();
+</script>
+<script id="mgReturnHome">
+(function(){var hid=0,T=['histModal','nfModal','accModal','profModal','supportModal','botModal','actModal'];
+function home(){try{var bd=document.body,any=false;T.forEach(function(id){var m=document.getElementById(id);if(m&&m.classList.contains('open')){any=true;try{closeModal(id)}catch(e){m.classList.remove('open')}}});
+if(!any)return;window.nvCur='nvH';var nv=document.querySelector('nav.bar');if(nv)Array.prototype.forEach.call(nv.children,function(c){c.classList.toggle('on',c.id==='nvH')});
+bd.classList.remove('mgEnter');void bd.offsetWidth;bd.classList.add('mgEnter');setTimeout(function(){bd.classList.remove('mgEnter')},1600)}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>2000){home();hid=0}});
+window.addEventListener('pageshow',function(e){if(e.persisted)home()});
 })();
 </script>
 </body></html>
