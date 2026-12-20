@@ -1131,9 +1131,6 @@ html body #cartBar .cb1 em{top:-10px!important;right:-6px!important;background:#
 html body #cartBar .cb2 small,html body #cartBar .cb3{display:none!important}
 html body #cartBar .cb2 b{font-size:18px!important;font-weight:800;white-space:nowrap}
 html body #cartBar.on{animation:cbPop .35s cubic-bezier(.2,.9,.25,1)}@keyframes cbPop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
-/* neige sur les images (mode fête Noël) */
-body.fete-noel .c .img::before,body.fete-noel .pk .pi::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;z-index:4;pointer-events:none;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 30' preserveAspectRatio='none'%3E%3Cpath d='M0 0H320V12C305 24 292 9 270 15C248 22 236 6 212 13C188 20 176 5 150 12C126 19 112 5 88 12C64 19 46 8 24 16C14 20 6 17 0 13Z' fill='%23fff'/%3E%3C/svg%3E") top/100% 100% no-repeat;filter:drop-shadow(0 3px 3px rgba(40,70,120,.4))}
-body.fete-noel .pk .pi{position:relative}body.fete-noel .pk .pi::before{height:16px}
 /* maintenance : progression douce + fermeture animée */
 html body #mgMaint .mtBar{height:10px;border-radius:6px;margin:24px 2px 8px}
 html body #mgMaint .mtBar i{animation:none!important;width:1%;min-width:0;transition:width 1s linear;border-radius:6px;background:linear-gradient(90deg,#EF2B3C,#a855f7)}
@@ -1158,6 +1155,14 @@ html body #mgMaint.mtInd .mtBar i{width:100%!important;opacity:.55;animation:mtP
 html body #toast{top:calc(14px + env(safe-area-inset-top,0px))!important;bottom:auto!important;transform:translateX(-50%) translateY(-60px) scale(.9)!important;opacity:0;transition:transform .5s cubic-bezier(.2,1.25,.3,1),opacity .3s!important;border-radius:999px!important;padding:12px 20px!important;display:flex;align-items:center;gap:8px;box-shadow:0 14px 34px -8px rgba(0,0,0,.5)!important;max-width:92vw}
 html body #toast.show{transform:translateX(-50%) translateY(0) scale(1)!important;opacity:1}
 html.feteSrvOff body #setModal #feSg{display:none!important}
+/* tselatra : éclair au toucher d'une carte jeu */
+#gHome>.c{position:relative}
+#gHome>.c.zap{animation:zapPress .45s cubic-bezier(.2,.9,.25,1)}
+#gHome>.c.zap .img::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(circle at var(--zx,50%) var(--zy,40%),rgba(255,255,255,.95) 0,rgba(150,190,255,.65) 22%,rgba(110,80,255,.25) 45%,transparent 70%);animation:zapFlash .5s ease-out forwards}
+#gHome>.c.zap .img::before{content:"";position:absolute;left:var(--zx,50%);top:var(--zy,40%);width:46px;height:62px;margin:-31px 0 0 -23px;z-index:7;pointer-events:none;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath d='M14 0L2 18h8l-3 14L22 12h-9z' fill='%23fff' stroke='%2378b4ff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 6px #7ab8ff) drop-shadow(0 0 14px #8a6bff);animation:zapBolt .5s ease-out forwards}
+@keyframes zapPress{0%{transform:scale(1)}30%{transform:scale(.955)}100%{transform:scale(1)}}
+@keyframes zapFlash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+@keyframes zapBolt{0%{opacity:0;transform:scale(.4) rotate(-12deg)}20%{opacity:1;transform:scale(1.15) rotate(4deg)}40%{opacity:.35}55%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.2)}}
 </style><style id="mgMaintCss">
 /* Page de maintenance (boutique hors ligne) */
 #mgMaint{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));background:radial-gradient(120% 55% at 50% 0%,#2a0a10 0%,#0b0507 55%,#050304 100%);overflow:auto;-webkit-overflow-scrolling:touch}
@@ -3846,7 +3851,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){pul
 
 <script id="mgFeteSrv">
 (function(){function chk(){fetch(DB+'/fete.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){var n=(v&&v.mode)?{mode:v.mode,id:v.id||'noel'}:{mode:'auto',id:''},o=null;try{o=JSON.parse(localStorage.getItem('mg_fete_srv')||'null')}catch(e){}
-var a=JSON.stringify(n),b=JSON.stringify(o||{mode:'auto',id:''});try{localStorage.setItem('mg_fete_srv',a)}catch(e){}if(a!==b)location.reload()}).catch(function(){})}
+var a=JSON.stringify(n),b=JSON.stringify(o||{mode:'auto',id:''});try{localStorage.setItem('mg_fete_srv',a)}catch(e){}document.documentElement.classList.toggle('feteSrvOff',n.mode==='off');if(a!==b){if(n.mode==='off'){var cv=document.getElementById('xmSnow');if(cv)cv.remove();document.body.className=document.body.className.replace(/\bfete-\S+/g,'')}setTimeout(function(){location.reload()},n.mode==='off'?300:0)}}).catch(function(){})}
 setTimeout(chk,1200);setInterval(chk,45000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
 </script>
 <script id="mgRestore">
@@ -3860,5 +3865,10 @@ function restore(){if(done)return;tries++;if(!L||Date.now()-L.t>864e5||(!L.m&&!L
 if(typeof DATA==='undefined'||!DATA||!Object.keys(DATA).length){if(tries<60)setTimeout(restore,400);return}
 done=true;try{if(L.g&&DATA[L.g]){go(L.g);if(L.c&&DATA[L.g][L.c]){cat=L.c;renderCats();renderPacks()}}if(L.m){openModal(L.m)}try{nvSync()}catch(e){}}catch(e){}}
 setTimeout(restore,900)})();
+</script>
+<script id="mgZap">
+document.addEventListener('pointerdown',function(e){var c=e.target.closest&&e.target.closest('#gHome>.c');if(!c)return;var r=c.getBoundingClientRect(),z=(parseFloat(document.body.style.zoom)||1);
+c.style.setProperty('--zx',Math.max(12,Math.min(88,(e.clientX-r.left)/r.width*100))+'%');c.style.setProperty('--zy',Math.max(12,Math.min(70,(e.clientY-r.top)/(r.height)*100))+'%');
+c.classList.remove('zap');void c.offsetWidth;c.classList.add('zap');setTimeout(function(){c.classList.remove('zap')},560)},true);
 </script>
 </body></html>
