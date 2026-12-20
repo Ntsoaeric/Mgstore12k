@@ -2010,8 +2010,8 @@ function hideBadge(){
 }
 setInterval(hideBadge,300);
 new MutationObserver(hideBadge).observe(document.documentElement,{childList:true,subtree:true});
-function fixIcon(){document.querySelectorAll('.pi img').forEach(im=>{let card=im.parentElement?im.parentElement.parentElement:null;if(!card)return;if(im.dataset&&im.dataset.mgd&&card.closest&&card.closest('#packs'))return;if(window.NEWG&&typeof sel!='undefined'&&NEWG[sel]&&card.closest&&card.closest('#packs')){var _pk=(window.mgPk&&mgPk(sel,(typeof cat!='undefined'?cat:''),card.textContent)),_u=_pk||IMG[sel],_bg='#0f1626';if(_pk){for(var _k in MGPK){if(MGPK[_k]===_pk){_bg=MGPKC[_k];break}}}if(_u&&im.getAttribute('src')!==_u)im.src=_u;im.setAttribute('data-mgok','1');im.style.cssText='width:100%;height:100%;display:block;max-width:none;max-height:none;border-radius:12px;';im.style.setProperty('object-fit',_pk?'contain':'cover','important');im.style.setProperty('padding','0','important');im.style.setProperty('background','none','important');var _p=im.parentElement;if(_p){_p.style.width='100%';_p.style.height='110px';_p.style.minHeight='110px';_p.style.overflow='hidden';_p.style.borderRadius='12px';_p.style.display='block';_p.style.marginBottom='10px';_p.style.flex='none';_p.style.setProperty('background',_bg,'important')}return}let t=(card.textContent||'').toUpperCase();let pi=im.parentElement;function fill(url,code,fit){if(url && !im.src.includes(code) && im.getAttribute('src')!==url)im.src=url;im.style.width='100%';im.style.height='100%';im.style.objectFit='contain';im.style.objectPosition='center';im.style.borderRadius='12px';im.style.display='block';im.style.background='#0f1626';im.style.maxWidth='none';im.style.maxHeight='none';if(pi){pi.style.width='100%';pi.style.height='110px';pi.style.minHeight='110px';pi.style.overflow='hidden';pi.style.borderRadius='12px';pi.style.display='block';pi.style.marginBottom='10px';pi.style.background='#0f1626';pi.style.flex='none'}
-if(GFF&&CT=='ABONNEMENT'){var pkb=card.closest&&card.closest('#packs'),LV=pkb&&pkb.classList.contains('L');im.style.setProperty('padding','2%','important');im.style.setProperty('object-fit','contain','important');if(pi)pi.style.setProperty('background','#000','important');}}
+function fixIcon(){document.querySelectorAll('.pi img').forEach(im=>{let card=im.parentElement?im.parentElement.parentElement:null;if(!card)return;if(im.dataset&&im.dataset.mgd&&card.closest&&card.closest('#packs'))return;if(window.NEWG&&typeof sel!='undefined'&&NEWG[sel]&&card.closest&&card.closest('#packs')){var _pk=(window.mgPk&&mgPk(sel,(typeof cat!='undefined'?cat:''),card.textContent)),_u=_pk||IMG[sel],_bg='#0f1626';if(_pk){for(var _k in MGPK){if(MGPK[_k]===_pk){_bg=MGPKC[_k];break}}}if(_u&&im.getAttribute('src')!==_u)im.src=_u;im.setAttribute('data-mgok','1');im.style.cssText='width:100%;height:100%;display:block;max-width:none;max-height:none;border-radius:12px;';im.style.setProperty('object-fit',_pk?'contain':'cover','important');im.style.setProperty('padding','0','important');im.style.setProperty('background','none','important');var _p=im.parentElement;if(_p){_p.style.width='100%';_p.style.height='110px';_p.style.minHeight='110px';_p.style.overflow='hidden';_p.style.borderRadius='12px';_p.style.display='block';_p.style.marginBottom='10px';_p.style.flex='none'}return}let t=(card.textContent||'').toUpperCase();let pi=im.parentElement;function fill(url,code,fit){if(url && !im.src.includes(code) && im.getAttribute('src')!==url)im.src=url;im.style.width='100%';im.style.height='100%';im.style.objectFit='contain';im.style.objectPosition='center';im.style.borderRadius='12px';im.style.display='block';im.style.maxWidth='none';im.style.maxHeight='none';if(pi){pi.style.width='100%';pi.style.height='110px';pi.style.minHeight='110px';pi.style.overflow='hidden';pi.style.borderRadius='12px';pi.style.display='block';pi.style.marginBottom='10px';pi.style.flex='none'}
+if(GFF&&CT=='ABONNEMENT'){var pkb=card.closest&&card.closest('#packs'),LV=pkb&&pkb.classList.contains('L');im.style.setProperty('padding','2%','important');im.style.setProperty('object-fit','contain','important');}}
 card.querySelectorAll('*').forEach(el=>{if(el.childNodes.length==1 && el.childNodes[0].nodeType==3 && el.textContent.includes('\u{1F48E}')){el.textContent=el.textContent.split('\u{1F48E}').join('').trim()}});
 let page=(document.body.innerText||'').toUpperCase();
 let isFFPage = page.includes('FREE FIRE');
@@ -3602,6 +3602,8 @@ T.addEventListener('contextmenu',function(e){var b=e.target.closest&&e.target.cl
 .loyList{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .loyList span{padding:8px 12px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font:800 12.5px system-ui,sans-serif;cursor:pointer}
 .loyInfo{margin-top:10px;font-size:11.5px;color:var(--sub);line-height:1.5}
+.mgCode{display:inline-block;margin:2px 0;padding:4px 10px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:800;letter-spacing:1px;cursor:pointer;-webkit-user-select:all;user-select:all}
+#supThread .sb:not(.me){-webkit-user-select:text;user-select:text}
 </style>
 <script id="mgLoyJs">
 (function(){
@@ -3626,27 +3628,49 @@ window.loyLoad=function(){var id=uid(),c=g('loyCard');if(!id){if(c)c.style.displ
  Promise.all([gj('/loyalty_cfg.json').catch(function(){return null}),
   gj('/commandes.json?orderBy=%22uid%22&equalTo=%22'+encodeURIComponent(id)+'%22').then(function(v){if(v===null)throw 0;return v}).catch(function(){return gj('/commandes.json')}),
   gj('/loyalty/'+encodeURIComponent(id)+'.json').catch(function(){return null}),
-  gj('/bonus_codes.json?orderBy=%22uid%22&equalTo=%22'+encodeURIComponent(id)+'%22').then(function(v){if(v===null)throw 0;return v}).catch(function(){return gj('/bonus_codes.json')})
+  gj('/bonus_codes.json?orderBy=%22uid%22&equalTo=%22'+encodeURIComponent(id)+'%22').then(function(v){if(v===null)throw 0;return v}).catch(function(){return gj('/bonus_codes.json')}),
+  gj('/messages.json?orderBy=%22dev%22&equalTo=%22u_'+encodeURIComponent(id)+'%22').catch(function(){return null})
  ]).then(function(r){if(r[0]&&r[0].goal>0)G=Number(r[0].goal);
   var n=0;Object.keys(r[1]||{}).forEach(function(k){var o=r[1][k];if(o&&o.uid===id&&o.done&&!o.annule&&!o.achat)n++});
   var have=(r[2]&&r[2].ms)||{},top=Math.floor(n/G),jobs=[],newest=0;
   for(var m=1;m<=top;m++)if(!have[m]){newest=m;have[m]={rewarded:false};jobs.push(mk({id:id,prenom:u.prenom,nom:u.nom},m,m*G))}
   var codes=[];Object.keys(r[3]||{}).forEach(function(k){var x=r[3][k];if(x&&x.uid===id&&!x.used){x.k=k;codes.push(x)}});
+  var seen={};codes.forEach(function(x){seen[x.k]=1});
+  Object.keys(r[4]||{}).forEach(function(k){var x=r[4][k];if(x&&x.bonus&&x.bonus.code&&!x.bonusUsed&&!seen[x.bonus.code]){seen[x.bonus.code]=1;codes.push({k:x.bonus.code,type:x.bonus.type,amt:x.bonus.amt,gift:x.bonus.gift})}});
   var pend=Object.keys(have).some(function(m){return have[m]&&!have[m].rewarded});
   paint(n,pend,codes);return Promise.all(jobs)}).catch(function(){}).then(function(){busy=false})};
+function find(code,id){
+ return fetch(DB+'/bonus_codes/'+encodeURIComponent(code)+'.json').then(function(r){return r.json()}).catch(function(){return null}).then(function(v){
+  if(v&&!v.error&&v.uid)return{c:v,src:'codes'};
+  return fetch(DB+'/messages.json?orderBy=%22dev%22&equalTo=%22u_'+encodeURIComponent(id)+'%22').then(function(r){return r.json()}).catch(function(){return null}).then(function(m){
+   if(m&&!m.error){var ks=Object.keys(m);for(var i=0;i<ks.length;i++){var x=m[ks[i]];if(x&&x.bonus&&String(x.bonus.code).toUpperCase()===code)return{c:{uid:id,type:x.bonus.type,amt:x.bonus.amt,gift:x.bonus.gift,used:!!x.bonusUsed},mk:ks[i],src:'msg'}}}
+   return null})})}
 window.loyUse=function(){var id=uid();if(!id){toast('Connectez-vous','err');return}var code=(g('loyIn').value||'').trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');if(code.length<6){toast('Saisissez votre code bonus','err');return}
- var b=g('loyBtn');if(b.disabled)return;b.disabled=true;var u=authSession();
- gj('/bonus_codes/'+encodeURIComponent(code)+'.json').then(function(c){
-  if(!c){toast('Code invalide','err');return}
+ var b=g('loyBtn');if(b.disabled)return;b.disabled=true;var u=authSession(),wk='bonus_'+code.replace(/-/g,'');
+ find(code,id).then(function(f){
+  if(!f){toast('Code invalide','err');return}
+  var c=f.c;
   if(c.uid!==id){toast("Ce code n'est pas pour votre compte",'err');return}
   if(c.used){toast('Code déjà utilisé','err');return}
-  var nm=((u.prenom||'')+' '+(u.nom||'')).trim(),ts=Date.now(),p;
-  if(c.type==='cadeau'){p=fetch(DB+'/messages.json',{method:'POST',body:JSON.stringify({tel:devLabel(),dev:devId(),pseudo:supUser(),id:'',jeu:'SUPPORT',message:'[SUPPORT] Cadeau bonus utilisé : '+code+' - '+(c.gift||''),d:new Date().toLocaleString(),replied:false,ts:ts})})}
-  else{p=fetch(DB+'/wallet_tx/bonus_'+code.replace(/-/g,'')+'.json',{method:'PUT',body:JSON.stringify({type:'bonus',amt:Number(c.amt)||0,meth:'BONUS',ref:code,uid:id,nom:nm,email:u.email||'',status:'ok',ts:ts,d:new Date().toLocaleString()})})}
-  return p.then(function(r){if(!r.ok)throw 0;return fetch(DB+'/bonus_codes/'+encodeURIComponent(code)+'.json',{method:'PATCH',body:JSON.stringify({used:true,usedAt:ts,usedBy:id})})}).then(function(){
-   g('loyIn').value='';toast(c.type==='cadeau'?'Cadeau validé ! MG STORE vous contactera.':'Bonus ajouté : '+val(c),'ok');
-   try{wFetch(function(l){if(l){hdrBal(l);wPaint(l)}})}catch(e){}window.loyLoad()})
+  return gj('/wallet_tx/'+wk+'.json').catch(function(){return null}).then(function(t){
+   if(t&&t.status){toast('Code déjà utilisé','err');return}
+   var nm=((u.prenom||'')+' '+(u.nom||'')).trim(),ts=Date.now(),p;
+   if(c.type==='cadeau'){p=fetch(DB+'/messages.json',{method:'POST',body:JSON.stringify({tel:devLabel(),dev:devId(),pseudo:supUser(),id:'',jeu:'SUPPORT',message:'[SUPPORT] Cadeau bonus utilisé : '+code+' - '+(c.gift||''),d:new Date().toLocaleString(),replied:false,ts:ts})})}
+   else{p=fetch(DB+'/wallet_tx/'+wk+'.json',{method:'PUT',body:JSON.stringify({type:'bonus',amt:Number(c.amt)||0,meth:'BONUS',ref:code,uid:id,nom:nm,email:u.email||'',status:'ok',ts:ts,d:new Date().toLocaleString()})})}
+   return p.then(function(r){if(!r.ok)throw 0;
+    var up=JSON.stringify({used:true,usedAt:ts,usedBy:id});
+    fetch(DB+'/bonus_codes/'+encodeURIComponent(code)+'.json',{method:'PATCH',body:up}).catch(function(){});
+    if(f.mk)fetch(DB+'/messages/'+f.mk+'.json',{method:'PATCH',body:JSON.stringify({bonusUsed:true})}).catch(function(){});
+    g('loyIn').value='';toast(c.type==='cadeau'?'Cadeau validé ! MG STORE vous contactera.':'Bonus ajouté : '+val(c),'ok');
+    try{wFetch(function(l){if(l){hdrBal(l);wPaint(l)}})}catch(e){}window.loyLoad()})})
  }).catch(function(){toast('Erreur de connexion','err')}).then(function(){b.disabled=false})};
+/* code copiable dans les messages */
+function copyTxt(t){try{if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t)}catch(e){}return new Promise(function(ok){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();ok()})}
+function chipify(){var T=g('supThread');if(!T)return;Array.prototype.forEach.call(T.querySelectorAll('.sb:not(.me)'),function(bb){
+ var w=document.createTreeWalker(bb,NodeFilter.SHOW_TEXT,null),list=[],n;while(n=w.nextNode()){if(/MG-[A-Z0-9]{6}/.test(n.nodeValue)&&!(n.parentNode.closest&&n.parentNode.closest('.mgCode')))list.push(n)}
+ list.forEach(function(n){var f=document.createDocumentFragment(),t=n.nodeValue,re=/MG-[A-Z0-9]{6}/g,last=0,m;while(m=re.exec(t)){f.appendChild(document.createTextNode(t.slice(last,m.index)));var sp=document.createElement('span');sp.className='mgCode';sp.dataset.c=m[0];sp.textContent=m[0]+' · Copier';f.appendChild(sp);last=m.index+m[0].length}f.appendChild(document.createTextNode(t.slice(last)));n.parentNode.replaceChild(f,n)})})}
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.mgCode');if(!c)return;var v=c.dataset.c;copyTxt(v).then(function(){try{toast('Code copié','ok')}catch(x){}});var inp=g('loyIn');if(inp)inp.value=v});
+var T0=g('supThread');if(T0){var tt=0;new MutationObserver(function(){clearTimeout(tt);tt=setTimeout(chipify,30)}).observe(T0,{childList:true,subtree:true});chipify()}
 var _om=window.openModal;if(typeof _om==='function')window.openModal=function(id){var r=_om.apply(this,arguments);if(id==='accModal')setTimeout(window.loyLoad,50);return r};
 })();
 </script>
