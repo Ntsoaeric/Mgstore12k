@@ -1151,18 +1151,21 @@ html body #mgMaint.mtInd .mtBar i{width:100%!important;opacity:.55;animation:mtP
 #mgClsBn .cbT em{font-style:normal;font-size:22px}#mgClsBn .cbT b{margin-left:auto;font-size:22px;font-variant-numeric:tabular-nums;color:#ff6b78}
 #mgClsBn small{display:block;margin-top:2px;font-size:12.5px;color:#d1b6b9}
 #mgClsBn .cbB{height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:10px;overflow:hidden}#mgClsBn .cbB i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#EF2B3C,#f59e0b);border-radius:3px;transition:width 1s linear}
-/* notification (toast) en haut avec animation */
-html body #toast{top:calc(14px + env(safe-area-inset-top,0px))!important;bottom:auto!important;transform:translateX(-50%) translateY(-60px) scale(.9)!important;opacity:0;transition:transform .5s cubic-bezier(.2,1.25,.3,1),opacity .3s!important;border-radius:999px!important;padding:12px 20px!important;display:flex;align-items:center;gap:8px;box-shadow:0 14px 34px -8px rgba(0,0,0,.5)!important;max-width:92vw}
-html body #toast.show{transform:translateX(-50%) translateY(0) scale(1)!important;opacity:1}
+
+html body #toast{position:fixed;left:50%;right:auto;top:calc(14px + env(safe-area-inset-top,0px))!important;bottom:auto!important;display:flex!important;align-items:center;gap:12px;max-width:min(92vw,460px);width:max-content;padding:12px 22px 15px 12px!important;border-radius:18px!important;background:linear-gradient(180deg,#0f1c30,#0a1322)!important;color:#fff!important;border:1px solid rgba(255,255,255,.08)!important;border-left:3px solid #16A34A!important;font-size:15px!important;font-weight:600!important;line-height:1.3;text-align:left!important;overflow:hidden;box-shadow:0 18px 40px -12px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.2)!important;opacity:0;pointer-events:none;transform:translateX(calc(-50% + 70px)) translateY(-8px) scale(.96)!important;transition:transform .55s cubic-bezier(.2,1,.3,1),opacity .35s!important;z-index:2147483600!important}
+html body #toast.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1)!important}
+html body #toast svg{flex:none;width:40px!important;height:40px!important;padding:9px;border-radius:12px;background:rgba(34,197,94,.14);color:#22C55E;stroke:#22C55E;box-sizing:border-box}
+html body #toast::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#16A34A;transform-origin:left;transform:scaleX(1);border-radius:0 0 0 18px}
+html body #toast.show::after{animation:tstBar var(--td,2500ms) linear forwards}
+html body #toast.err{border-left-color:#EF4444!important}html body #toast.err svg{background:rgba(239,68,68,.14);color:#F87171;stroke:#F87171}html body #toast.err::after{background:#EF4444}
+@keyframes tstBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 html.feteSrvOff body #setModal #feSg{display:none!important}
 /* tselatra : éclair au toucher d'une carte jeu */
 #gHome>.c{position:relative}
 #gHome>.c.zap{animation:zapPress .45s cubic-bezier(.2,.9,.25,1)}
-#gHome>.c.zap .img::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(circle at var(--zx,50%) var(--zy,40%),rgba(255,255,255,.95) 0,rgba(150,190,255,.65) 22%,rgba(110,80,255,.25) 45%,transparent 70%);animation:zapFlash .5s ease-out forwards}
-#gHome>.c.zap .img::before{content:"";position:absolute;left:var(--zx,50%);top:var(--zy,40%);width:46px;height:62px;margin:-31px 0 0 -23px;z-index:7;pointer-events:none;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath d='M14 0L2 18h8l-3 14L22 12h-9z' fill='%23fff' stroke='%2378b4ff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 6px #7ab8ff) drop-shadow(0 0 14px #8a6bff);animation:zapBolt .5s ease-out forwards}
+#gHome>.c.zap .img::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:45%;z-index:6;transform:translateX(-140%) skewX(-18deg);pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55) 45%,rgba(255,255,255,.85) 50%,rgba(255,255,255,.55) 55%,transparent);filter:blur(1px);opacity:0;animation:zapShine .6s ease-out forwards}
 @keyframes zapPress{0%{transform:scale(1)}30%{transform:scale(.955)}100%{transform:scale(1)}}
-@keyframes zapFlash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
-@keyframes zapBolt{0%{opacity:0;transform:scale(.4) rotate(-12deg)}20%{opacity:1;transform:scale(1.15) rotate(4deg)}40%{opacity:.35}55%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.2)}}
+@keyframes zapShine{0%{transform:translateX(-140%) skewX(-18deg);opacity:0}15%{opacity:1}100%{transform:translateX(320%) skewX(-18deg);opacity:0}}
 </style><style id="mgMaintCss">
 /* Page de maintenance (boutique hors ligne) */
 #mgMaint{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));background:radial-gradient(120% 55% at 50% 0%,#2a0a10 0%,#0b0507 55%,#050304 100%);overflow:auto;-webkit-overflow-scrolling:touch}
@@ -1602,7 +1605,7 @@ else installPWA()}
 window.addEventListener('appinstalled',function(){clearInterval(instTimer);instTimer=null;instBox(true,'MG STORE installée ',100);setTimeout(function(){instBox(false)},2500);deferredPrompt=null;apkDone();var b=$('instBtn');if(b)b.classList.add('hid')});
 setTimeout(function(){if(isStandalone()){var b=$('instBtn');if(b)b.classList.add('hid')}},0);
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e});
-function toast(msg,type){var t=$('toast');t.innerHTML=ic(type=='err'?'info':'check')+'<span>'+esc(msg)+'</span>';t.className=type||'';t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2500)}
+function toast(msg,type){var t=$('toast');t.innerHTML=ic(type=='err'?'info':'check')+'<span>'+esc(msg)+'</span>';t.className=type||'';void t.offsetWidth;t.style.setProperty('--td','2500ms');t.classList.add('show');clearTimeout(window.__tT);window.__tT=setTimeout(function(){t.classList.remove('show')},2500)}
 var SEEDV=null,SEED_FF=[['630 + 63',30000],['740 + 74',35000],['840 + 84',40000],['1290 + 129',50000],['1500 + 150',66000],['2730 + 273',119000],['3810 + 381',165000],['4930 + 493',210000],['5480 + 548',230000],['9220 + 922',386000],['22000 + 2200',890000],['92400 + 9240',3622000]];
 function seedFF(d){try{if(SEEDV!==null&&SEEDV!=='ff3'&&d&&d['Free Fire']&&d['Free Fire']['TOP-UP']){var L=d['Free Fire']['TOP-UP'].slice(),have={};L.forEach(function(p){var m=packNums(p[0]);have[m?m[1]+'+'+m[2]:String(p[0])]=1});var added=0;SEED_FF.forEach(function(p){var m=packNums(p[0]);if(!have[m[1]+'+'+m[2]]){L.push([p[0],p[1]]);added++}});L.sort(function(x,y){return x[1]-y[1]});d['Free Fire']['TOP-UP']=L;
 if(added&&!window._seedPut){window._seedPut=1;var body=JSON.stringify(L);fetch(DB+'/tarifs/Free%20Fire/TOP-UP.json',{method:'PUT',body:body}).then(function(r){if(r.ok)fetch(DB+'/tarifsSeed.json',{method:'PUT',body:'"ff3"'})}).catch(function(){window._seedPut=0})}}}catch(e){}return d}
