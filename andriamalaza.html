@@ -1080,8 +1080,8 @@ fetch(DB+'/appupdate.json').then(function(r){return r.json()}).then(function(u){
 window.publishUpdate=function(){var o={v:Date.now(),msg:document.getElementById('upMsg').value.trim(),url:document.getElementById('upUrl').value.trim(),urlAdmin:document.getElementById('upUrlA').value.trim()};
 fetch(DB+'/appupdate.json',{method:'PUT',body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw 0;try{localStorage.setItem(K,String(o.v))}catch(e){}try{fetch(DB+'/notifs.json',{method:'POST',body:JSON.stringify({title:'Nouvelle mise à jour',body:o.msg||'Une nouvelle version de MG STORE est disponible. Ouvrez l\'application pour mettre à jour.',type:'info',ts:Date.now()})}).catch(function(){})}catch(e){}toast('Mise à jour publiée : le client la voit')}).catch(function(){toast('Erreur de connexion',true)})};
 setInterval(card,1500);
-function isApp(){return /MGStoreApp/.test(navigator.userAgent)}
-function show(u){if(document.getElementById('updBn'))return;var d=document.createElement('div');d.id='updBn';
+function isApp(){try{return /MGStoreApp|; wv\)/.test(navigator.userAgent)||!!window.AndroidBridge}catch(e){return false}}
+function show(u){if(isApp())return;if(document.getElementById('updBn'))return;var d=document.createElement('div');d.id='updBn';
 d.innerHTML='<img src="admin-icon-192.png" alt=""><div><b>Mise à jour disponible</b><span>'+(u.msg?String(u.msg).replace(/[<>&]/g,''):'Une nouvelle version de MG ADMIN est prête.')+'</span></div><button type="button">Mettre à jour</button><i>×</i>';
 d.querySelector('i').onclick=function(){d.remove()};
 d.querySelector('button').onclick=function(){try{localStorage.setItem(K,String(u.v))}catch(e){}
@@ -1090,7 +1090,7 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem(K,String(u
  if(isApp()&&url){try{if(window.AndroidBridge&&AndroidBridge.openUrl){AndroidBridge.openUrl(url);return}}catch(e){}window.open(url,'_blank')}
  else{try{if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})})}catch(e){}setTimeout(function(){location.reload()},300)}};
 document.body.appendChild(d)}
-function chk(){fetch(DB+'/appupdate.json').then(function(r){return r.json()}).then(function(u){if(!u||!u.v)return;var cur=null;try{cur=localStorage.getItem(K)}catch(e){}if(cur===null){try{localStorage.setItem(K,String(u.v))}catch(e){}return}if(String(u.v)!==cur)show(u)}).catch(function(){})}
+function chk(){if(isApp()){var _b=document.getElementById('updBn');if(_b)_b.remove();return}fetch(DB+'/appupdate.json').then(function(r){return r.json()}).then(function(u){if(!u||!u.v)return;var cur=null;try{cur=localStorage.getItem(K)}catch(e){}if(cur===null){try{localStorage.setItem(K,String(u.v))}catch(e){}return}if(String(u.v)!==cur)show(u)}).catch(function(){})}
 setTimeout(chk,4000);setInterval(chk,60000);
 })();
 </script>
