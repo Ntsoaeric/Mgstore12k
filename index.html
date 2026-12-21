@@ -1163,7 +1163,9 @@ html.feteSrvOff body #setModal #feSg{display:none!important}
 /* tselatra : éclair au toucher d'une carte jeu */
 #gHome>.c{position:relative}
 #gHome>.c.zap{animation:zapPress .45s cubic-bezier(.2,.9,.25,1)}
-#gHome>.c.zap .img::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:45%;z-index:6;transform:translateX(-140%) skewX(-18deg);pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55) 45%,rgba(255,255,255,.85) 50%,rgba(255,255,255,.55) 55%,transparent);filter:blur(1px);opacity:0;animation:zapShine .6s ease-out forwards}
+.zapS{position:absolute;top:-10%;bottom:-10%;left:0;width:48%;z-index:9;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65) 42%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.65) 58%,transparent);transform:translateX(-140%) skewX(-18deg);opacity:0;animation:zapShine .6s ease-out forwards;mix-blend-mode:screen}
+#gHome>.c.zap .img img{animation:zapBr .6s ease-out}
+@keyframes zapBr{0%{filter:brightness(1)}25%{filter:brightness(1.35) saturate(1.15)}100%{filter:brightness(1)}}
 @keyframes zapPress{0%{transform:scale(1)}30%{transform:scale(.955)}100%{transform:scale(1)}}
 @keyframes zapShine{0%{transform:translateX(-140%) skewX(-18deg);opacity:0}15%{opacity:1}100%{transform:translateX(320%) skewX(-18deg);opacity:0}}
 </style><style id="mgMaintCss">
@@ -3873,7 +3875,7 @@ setTimeout(restore,900)})();
 <script id="mgZap">
 document.addEventListener('pointerdown',function(e){var c=e.target.closest&&e.target.closest('#gHome>.c');if(!c)return;var r=c.getBoundingClientRect(),z=(parseFloat(document.body.style.zoom)||1);
 c.style.setProperty('--zx',Math.max(12,Math.min(88,(e.clientX-r.left)/r.width*100))+'%');c.style.setProperty('--zy',Math.max(12,Math.min(70,(e.clientY-r.top)/(r.height)*100))+'%');
-c.classList.remove('zap');void c.offsetWidth;c.classList.add('zap');setTimeout(function(){c.classList.remove('zap')},560)},true);
+c.classList.remove('zap');void c.offsetWidth;c.classList.add('zap');var im=c.querySelector('.img');if(im){var o=im.querySelector('.zapS');if(o)o.remove();var sp=document.createElement('i');sp.className='zapS';im.appendChild(sp);setTimeout(function(){sp.remove()},700)}setTimeout(function(){c.classList.remove('zap')},560)},true);
 document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('#gHome>.c');if(!c||c.__zapOk||!e.isTrusted)return;e.preventDefault();e.stopImmediatePropagation();if(!c.classList.contains('zap')){c.classList.add('zap')}setTimeout(function(){c.__zapOk=1;try{c.click()}finally{c.__zapOk=0}},300)},true);
 </script>
 </body></html>
