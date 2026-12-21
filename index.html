@@ -2370,7 +2370,8 @@ try{var _rd=res[3];if(_rd&&typeof _rd==='object'&&!_rd.error)Object.keys(_rd).fo
 
 var upOk=false;try{var _u=res[2],_c=localStorage.getItem('mg_ver');upOk=!!(_u&&_u.v)&&(_c===null||_c===String(_u.v))}catch(e){}
 var l=[];nfPromos(l);nfWelcome(l);[res[0],res[1]].forEach(function(v,i){if(v&&!v.error)Object.keys(v).forEach(function(k){var n=v[k];if(n&&n.title&&!(upOk&&n.title==='Nouvelle mise à jour')&&(n.ts||0)>NF.clr&&Date.now()-(n.ts||0)<(n.type==='loyal'?6048e5:864e5)){n.k=(i?'u':'g')+k;l.push(n)}})});
-l=l.filter(function(n){return !NF.del[n.k]});
+var _apk=false;try{_apk=isApkWebView()||!!window.AndroidBridge}catch(e){}
+l=l.filter(function(n){return !NF.del[n.k]&&!(_apk&&/mise à jour/i.test(String(n.title||'')))});
 l.sort(function(a,b){return(b.ts||0)-(a.ts||0)});
 (function(){var m={},r=[];l.forEach(function(n){var sg=(n.title||'')+'|'+(n.body||'');if(m[sg]){(m[sg].alt=m[sg].alt||[]).push(n.k)}else{m[sg]=n;r.push(n)}});l=r})();
 var first=NF.seen===null||NF.seen===undefined,seen=+NF.seen||0,mx=l.reduce(function(m,n){return Math.max(m,n.ts||0)},0);
@@ -2482,7 +2483,7 @@ window.__updDone=function(){try{if(prev===null)localStorage.removeItem(K);else l
 try{if(window.AndroidBridge&&AndroidBridge.applyUpdate){AndroidBridge.applyUpdate();return}}catch(e){}
 var url=u.url||APK;try{if(window.AndroidBridge&&AndroidBridge.openUrl){AndroidBridge.openUrl(url);return}}catch(e){}window.open(url,'_blank')};
 document.body.appendChild(d)}
-function showUpd(u){if(document.getElementById('updForce'))return;if(document.getElementById('updBn'))return;var d=document.createElement('div');d.id='updBn';
+function showUpd(u){if(document.getElementById('updForce'))return;if(isApp()||window.AndroidBridge||(typeof isApkWebView==='function'&&isApkWebView()))return;if(document.getElementById('updBn'))return;var d=document.createElement('div');d.id='updBn';
 var lg=(window.IMAGES&&IMAGES.logo)||'icon-192.png';
 d.innerHTML='<img src="'+lg+'" alt=""><div><b>Mise à jour disponible</b><span>'+(u.msg?String(u.msg).replace(/[<>&]/g,''):'Une nouvelle version de MG STORE est prête.')+'</span></div><button type="button">Mettre à jour</button><i>×</i>';
 d.querySelector('i').onclick=function(){d.remove()};
@@ -2490,8 +2491,8 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem(K,String(u
  if(isApp()){var bt=d.querySelector('button');try{if(window.AndroidBridge&&AndroidBridge.applyUpdate){bt.textContent='Mise à jour…';bt.disabled=true;window.__updDone=function(){bt.disabled=false;bt.textContent='Réessayer';try{toast('Mise à jour impossible : vérifiez internet','err')}catch(e){}};AndroidBridge.applyUpdate();return}}catch(e){}var url=u.url||APK;try{if(window.AndroidBridge&&AndroidBridge.openUrl){AndroidBridge.openUrl(url);return}}catch(e){}window.open(url,'_blank')}
  else{try{if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})});if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})})}catch(e){}setTimeout(function(){location.reload()},300)}};
 document.body.appendChild(d)}
-function updChk(){fetch(DB+'/appupdate.json').then(function(r){return r.json()}).then(function(u){if(!u||!u.v)return;var cur=null;try{cur=localStorage.getItem(K)}catch(e){}if(cur===null){try{localStorage.setItem(K,String(u.v))}catch(e){}return}if(String(u.v)!==cur){showUpd(u);try{mgChime('Nouvelle mise à jour',u.msg||'Une nouvelle version de MG STORE est disponible.')}catch(e){}}}).catch(function(){})}
-setTimeout(updChk,3000);setInterval(updChk,20000);document.addEventListener('visibilitychange',function(){if(!document.hidden)updChk()});
+function updChk(){fetch(DB+'/appupdate.json').then(function(r){return r.json()}).then(function(u){if(!u||!u.v)return;var cur=null;try{cur=localStorage.getItem(K)}catch(e){}if(cur===null){try{localStorage.setItem(K,String(u.v))}catch(e){}return}if(String(u.v)!==cur)showUpd(u)}).catch(function(){})}
+setTimeout(updChk,4000);setInterval(updChk,60000);
 })();
 </script>
 
