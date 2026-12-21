@@ -764,16 +764,6 @@ html:not([data-theme="dark"]) #accModal .accSet{background:var(--box);border-col
 .gFrame .c .tx b{font-size:16px!important;letter-spacing:.4px;font-weight:800}
 .gFrame .c .tx small{display:block;margin-top:3px;font-size:10.5px}
 /* ===== Livraison rapide : Noël ===== */
-.xmas{position:relative;overflow:hidden;color:#fff;border:2px solid transparent!important;background:linear-gradient(150deg,#7f1d1d 0%,#450a0a 45%,#14532d 100%) padding-box,repeating-linear-gradient(45deg,#dc2626 0 10px,#fff 10px 20px) border-box!important;box-shadow:0 10px 30px -12px rgba(220,38,38,.6)!important;padding-top:26px!important}
-.xmas .xl{position:absolute;left:0;right:0;top:0;height:16px;z-index:2;background:radial-gradient(circle at 10px 8px,#fde047 0 4px,transparent 5px) 0 0/40px 16px repeat-x,radial-gradient(circle at 30px 8px,#4ade80 0 4px,transparent 5px) 0 0/40px 16px repeat-x,radial-gradient(circle at 20px 8px,#f87171 0 4px,transparent 5px) 0 0/40px 16px repeat-x,radial-gradient(circle at 0 8px,#60a5fa 0 4px,transparent 5px) 0 0/40px 16px repeat-x;filter:drop-shadow(0 0 4px rgba(255,255,255,.5))}
-.xmas .xl::before{content:"";position:absolute;left:0;right:0;top:3px;height:2px;background:#14532d;opacity:.8}
-.xmas .bh,.xmas .ct{position:relative;z-index:4}
-.xmas b,.xmas p{color:#fff!important}.xmas p{opacity:.85}
-.xmas .ct{border-color:rgba(255,255,255,.22)!important;color:#fecaca!important}
-.xmas .ct b{color:#fde68a!important}
-.xmas .ct svg{color:#fecaca!important;stroke:#fecaca!important}
-.xmas .bi{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.3)}
-.xmas .xe{font-size:26px;line-height:1}
 .xs{display:none!important}
 </style>
 <style>
@@ -791,29 +781,15 @@ html:not([data-theme="dark"]) #accModal .accSet{background:var(--box);border-col
 .lvFrame{background:var(--box)!important;border:1px solid var(--border)!important;box-shadow:none!important;border-radius:22px!important}
 .gFrame .c:first-child{border-color:rgba(239,68,68,.75)!important;box-shadow:0 0 14px rgba(239,68,68,.3)}
 </style>
-<style id="mgFeteHero">
+<style id="mgHeroCss">
 /* ===== Hero : mise en page ===== */
 .heroL{gap:7px!important;top:18px!important;left:18px!important}
 .heroT{display:flex;flex-direction:column;gap:2px;margin:1px 2px 0;pointer-events:none}
 .heroT b{font-size:18px;font-weight:800;color:#fff;letter-spacing:-.3px;line-height:1.1;text-shadow:0 2px 8px rgba(0,0,0,.6)}
 .heroT span{font-size:11px;color:#cbd5e1;font-weight:600}
-/* ===== Livraison slide : neutre hors fête ===== */
+/* ===== Livraison slide : neutre ===== */
 .livS{background:linear-gradient(135deg,#1a0508 0%,#3a0a12 100%)!important}
 .livS .xl,.livR .e1::before{content:"⚡"}.livR .e2::before{content:"🎁"}
-/* ===== Mode fête (date auto, voir MG_FETES) ===== */
-body.fete-on .carouselSlide{height:196px}
-body.fete-on .heroL{top:36px!important}body.fete-on .heroL .heroTrust{display:none!important}
-body.fete-on #carouselHome::before{position:absolute;left:10px;right:10px;top:10px;height:14px;z-index:7;pointer-events:none;background:radial-gradient(circle at 10px 7px,var(--fl1) 0 4px,transparent 5px) 0 0/40px 14px repeat-x,radial-gradient(circle at 20px 7px,var(--fl2) 0 4px,transparent 5px) 0 0/40px 14px repeat-x,radial-gradient(circle at 30px 7px,var(--fl3) 0 4px,transparent 5px) 0 0/40px 14px repeat-x,radial-gradient(circle at 0 7px,var(--fl4) 0 4px,transparent 5px) 0 0/40px 14px repeat-x;filter:drop-shadow(0 0 4px rgba(255,255,255,.45))}
-body.fete-on .carouselSlide:first-child{background:linear-gradient(135deg,color-mix(in srgb,var(--fg1) 55%,#000),color-mix(in srgb,var(--fg2) 40%,#000))!important;animation:none!important;border-color:rgba(255,255,255,.25)!important}
-body.fete-on .heroL::before{content:var(--fsplash);display:block;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:800;color:#fff;padding:4px 11px;border-radius:999px;background:linear-gradient(90deg,var(--fg1),var(--fg2));border:1px solid rgba(255,255,255,.35);box-shadow:0 4px 14px rgba(0,0,0,.4)}
-body.fete-noel #carouselHome:not(.s2)::after{content:"";position:absolute;width:60px;height:48px;right:84px;top:28px;transform:rotate(-16deg);background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Cpath d='M6 44C8 20 24 4 48 6c-6 8-4 18 2 38z' fill='%23e11d2e'/%3E%3Crect x='3' y='38' width='56' height='13' rx='6.5' fill='%23fff'/%3E%3Ccircle cx='52' cy='8' r='7' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;z-index:8;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
-body.fete-on .livS{background:linear-gradient(135deg,color-mix(in srgb,var(--fg1) 60%,#000),color-mix(in srgb,var(--fg2) 45%,#000))!important}
-body.fete-on .livS .xl,body.fete-on body.fete-noel .livR .e1::before{content:"🎄"}body.fete-noel .livR .e2::before{content:"🎅"}
-body.fete-an .livR .e1::before{content:"🎆"}body.fete-an .livR .e2::before{content:"🥂"}
-body.fete-val .livR .e1::before{content:"💖"}body.fete-val .livR .e2::before{content:"💘"}
-body.fete-paq .livR .e1::before{content:"🐣"}body.fete-paq .livR .e2::before{content:"🌸"}
-body.fete-ind .livR .e1::before{content:"🇲🇬"}body.fete-ind .livR .e2::before{content:"🎉"}
-body.fete-hal .livR .e1::before{content:"🎃"}body.fete-hal .livR .e2::before{content:"👻"}
 </style>
 <style id="mgFix3">
 /* Fond Assistant = logo MG STORE (flou, une seule fois, sans répétition) */
@@ -839,10 +815,8 @@ html body #packs .pk .pi.mgW img{background:#fff!important;padding:4%!important}
 html body #packs .pk .pi:has(img[src*="zvyxv1Mg"]) img,html body #packs .pk .pi:has(img[src*="W1TfmxJ3"]) img{background:#fff!important;padding:4%!important}
 
 
-/* Slide n°3 : Commander en 3 étapes (couleurs selon la fête) */
+/* Slide n°3 : Commander en 3 étapes */
 .carouselSlide.mgS3{cursor:pointer;background:linear-gradient(135deg,#0b1d4a 0%,#2b1a78 60%,#5b21b6 100%);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff;--e:"🎁"}
-body.fete-on .carouselSlide.mgS3{background:linear-gradient(135deg,var(--fg1,#0b1d4a),var(--fg2,#5b21b6))}
-body.fete-noel .carouselSlide.mgS3{--e:"🎄"}body.fete-an .carouselSlide.mgS3{--e:"🎆"}body.fete-val .carouselSlide.mgS3{--e:"💘"}body.fete-paq .carouselSlide.mgS3{--e:"🐣"}body.fete-ind .carouselSlide.mgS3{--e:"🇲🇬"}body.fete-hal .carouselSlide.mgS3{--e:"🎃"}
 .mgS3 .s3L{display:flex;flex-direction:column;gap:7px;min-width:0;position:relative;z-index:2}
 .mgS3 .s3T{align-self:flex-start;font-size:10px;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22)}
 .mgS3 b{font-size:19px;line-height:1.15;font-weight:800;letter-spacing:-.3px}
@@ -1159,7 +1133,6 @@ html body #toast::after{content:"";position:absolute;left:0;right:0;bottom:0;hei
 html body #toast.show::after{animation:tstBar var(--td,2500ms) linear forwards}
 html body #toast.err{border-left-color:#EF4444!important}html body #toast.err svg{background:rgba(239,68,68,.14);color:#F87171;stroke:#F87171}html body #toast.err::after{background:#EF4444}
 @keyframes tstBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-html.feteSrvOff body #setModal #feSg{display:none!important}
 /* tselatra : éclair au toucher d'une carte jeu */
 #gHome>.c{position:relative}
 #gHome>.c.zap{animation:zapPress .45s cubic-bezier(.2,.9,.25,1)}
@@ -2509,7 +2482,7 @@ window.__updDone=function(){try{if(prev===null)localStorage.removeItem(K);else l
 try{if(window.AndroidBridge&&AndroidBridge.applyUpdate){AndroidBridge.applyUpdate();return}}catch(e){}
 var url=u.url||APK;try{if(window.AndroidBridge&&AndroidBridge.openUrl){AndroidBridge.openUrl(url);return}}catch(e){}window.open(url,'_blank')};
 document.body.appendChild(d)}
-function showUpd(u){if(document.getElementById('updForce'))return;if(isApp()||window.AndroidBridge||(typeof isApkWebView==='function'&&isApkWebView()))return;if(document.getElementById('updBn'))return;var d=document.createElement('div');d.id='updBn';
+function showUpd(u){if(document.getElementById('updForce'))return;if(document.getElementById('updBn'))return;var d=document.createElement('div');d.id='updBn';
 var lg=(window.IMAGES&&IMAGES.logo)||'icon-192.png';
 d.innerHTML='<img src="'+lg+'" alt=""><div><b>Mise à jour disponible</b><span>'+(u.msg?String(u.msg).replace(/[<>&]/g,''):'Une nouvelle version de MG STORE est prête.')+'</span></div><button type="button">Mettre à jour</button><i>×</i>';
 d.querySelector('i').onclick=function(){d.remove()};
@@ -2517,8 +2490,8 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem(K,String(u
  if(isApp()){var bt=d.querySelector('button');try{if(window.AndroidBridge&&AndroidBridge.applyUpdate){bt.textContent='Mise à jour…';bt.disabled=true;window.__updDone=function(){bt.disabled=false;bt.textContent='Réessayer';try{toast('Mise à jour impossible : vérifiez internet','err')}catch(e){}};AndroidBridge.applyUpdate();return}}catch(e){}var url=u.url||APK;try{if(window.AndroidBridge&&AndroidBridge.openUrl){AndroidBridge.openUrl(url);return}}catch(e){}window.open(url,'_blank')}
  else{try{if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})});if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})})}catch(e){}setTimeout(function(){location.reload()},300)}};
 document.body.appendChild(d)}
-function updChk(){fetch(DB+'/appupdate.json').then(function(r){return r.json()}).then(function(u){if(!u||!u.v)return;var cur=null;try{cur=localStorage.getItem(K)}catch(e){}if(cur===null){try{localStorage.setItem(K,String(u.v))}catch(e){}return}if(String(u.v)!==cur)showUpd(u)}).catch(function(){})}
-setTimeout(updChk,4000);setInterval(updChk,60000);
+function updChk(){fetch(DB+'/appupdate.json').then(function(r){return r.json()}).then(function(u){if(!u||!u.v)return;var cur=null;try{cur=localStorage.getItem(K)}catch(e){}if(cur===null){try{localStorage.setItem(K,String(u.v))}catch(e){}return}if(String(u.v)!==cur){showUpd(u);try{mgChime('Nouvelle mise à jour',u.msg||'Une nouvelle version de MG STORE est disponible.')}catch(e){}}}).catch(function(){})}
+setTimeout(updChk,3000);setInterval(updChk,20000);document.addEventListener('visibilitychange',function(){if(!document.hidden)updChk()});
 })();
 </script>
 
@@ -2551,10 +2524,6 @@ if(document.body)chk();else document.addEventListener('DOMContentLoaded',functio
 <div class="sht"><div class="mgBack" role="button" tabindex="0" aria-label="Retour" onclick="closeModal('setModal')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Retour</span></div><b style="flex:1;margin-left:4px">Paramètres généraux</b></div>
 <div class="sg"><h3>Thème</h3><div class="sk" id="thK"><div data-t="light" onclick="setTh('light')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Clair</div><div data-t="dark" onclick="setTh('dark')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Sombre</div></div></div>
 <div class="sg"><h3>Zoom<span id="szV">100 %</span></h3><div class="sr"><div class="sb" onclick="setSz(-5)">&minus;</div><input id="szR" type="range" min="10" max="200" step="5" value="100" oninput="setSz(0,+this.value)"><div class="sb" onclick="setSz(5)">+</div></div><div class="szL"><span>10 %</span><span>200 %</span></div><div class="szP" id="szP"><div onclick="setSz(0,50)">50 %</div><div onclick="setSz(0,75)">75 %</div><div onclick="setSz(0,100)">100 %</div><div onclick="setSz(0,125)">125 %</div><div onclick="setSz(0,150)">150 %</div></div></div>
-<div class="sg" id="feSg"><h3>Mode fête</h3><div class="sk" id="feK"><div data-t="on" onclick="setFete('on')">Auto</div><div data-t="off" onclick="setFete('off')">Normal</div></div><div class="sp">« Normal » enlève les décors de fête (neige, bonnet, guirlandes). « Auto » les affiche pendant les fêtes.</div></div><script>function setFete(v){try{if(v==="off")localStorage.setItem("mgFete","off");else localStorage.removeItem("mgFete")}catch(e){}location.reload()}(function(){var off=false;try{off=localStorage.getItem("mgFete")==="off"}catch(e){}document.querySelectorAll("#feK div").forEach(function(d){d.classList.toggle("on",(d.getAttribute("data-t")==="off")===off)})})();</script>
-<div class="sg"><h3>Police</h3><div class="sk" id="fnK"><div data-f="normal" onclick="setFontMg('normal')">Normal</div><div data-f="sys" onclick="setFontMg('sys')">Téléphone</div></div><div class="sp">« Téléphone » utilise la police de votre téléphone. « Normal » garde la police MG STORE.</div></div><script>function paintFontMg(){var s=document.documentElement.getAttribute('data-font')==='sys';document.querySelectorAll('#fnK div').forEach(function(d){d.classList.toggle('on',(d.getAttribute('data-f')==='sys')===s)})}function setFontMg(v){try{if(v==='sys')localStorage.setItem('mgFont','sys');else localStorage.removeItem('mgFont')}catch(e){}if(v==='sys')document.documentElement.setAttribute('data-font','sys');else document.documentElement.removeAttribute('data-font');paintFontMg()}paintFontMg();</script>
-<div class="sf"><b onclick="setReset()">Réinitialiser</b><span>MG STORE · v1.0</span></div>
-</div></div>
 <script>
 (function(){var pT=null,pL=null,pEdit=false;
 function gm(){return (CART[0]&&CART[0].g)||sel}
@@ -2655,205 +2624,6 @@ var nv=document.querySelector('nav.bar');if(nv)nv.addEventListener('click',funct
 <script>
 setInterval(function(){var a=$('nfBd'),b=$('nvNb');if(!a||!b)return;var on=a.style.display==='flex';b.textContent=a.textContent;b.style.display=on?'flex':'none'},500);
 </script>
-<!-- ===== FETES (auto : Noël, Nouvel An, Saint-Valentin, Pâques, Indépendance, Halloween) ===== -->
-<style id="mgNoelCss">
-#xmSnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:100000}
-@keyframes xmTw{0%,100%{opacity:1}50%{opacity:.25}}
-body.fete-noel .sp-w::after,body.fete-noel .logo::before{content:"";position:absolute;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Cpath d='M6 44C8 20 24 4 48 6c-6 8-4 18 2 38z' fill='%23e11d2e'/%3E%3Crect x='3' y='38' width='56' height='13' rx='6.5' fill='%23fff'/%3E%3Ccircle cx='52' cy='8' r='7' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;z-index:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
-body.fete-noel .sp-w::after{width:62px;height:50px;top:-26px;left:-12px;transform:rotate(-16deg);animation:xmHat 2.4s infinite ease-in-out}
-.logo{position:relative}
-body.fete-noel .logo::before{width:25px;height:20px;top:-9px;left:-5px;transform:rotate(-16deg)}
-@keyframes xmHat{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(-10deg) translateY(-2px)}}
-body.fete-on #mgSplash .sp-t::after{content:var(--fsplash);display:block;margin-top:9px;font:700 15px/1 system-ui,sans-serif;color:#ffd166;letter-spacing:.3px;text-align:center;animation:xmGlow 1.8s infinite ease-in-out}
-@keyframes xmGlow{0%,100%{opacity:.6}50%{opacity:1;text-shadow:0 0 12px rgba(255,210,102,.7)}}
-#xmToast{position:fixed;left:50%;top:calc(30px + env(safe-area-inset-top,0px));transform:translate(-50%,-30px);opacity:0;pointer-events:none;z-index:100001;max-width:92vw;padding:11px 18px;border-radius:999px;background:linear-gradient(135deg,var(--fg1,#c1121f),var(--fg2,#e11d2e));color:#fff;font:700 14px/1.2 system-ui,sans-serif;box-shadow:0 10px 28px -8px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.35);transition:transform .6s cubic-bezier(.2,1.2,.3,1),opacity .5s;white-space:nowrap}
-#xmToast.on{transform:translate(-50%,0);opacity:1}
-@media (prefers-reduced-motion:reduce){body.fete-noel .sp-w::after,body.fete-on #mgSplash .sp-t::after{animation:none!important}}
-</style>
-<script id="mgNoelJs">
-window.mgFeteOff=function(){try{return localStorage.getItem('mgFete')==='off'}catch(e){return false}};
-/*PICK*/
-var MG_FETES=[
-{id:'noel',m:11,d:25,b:14,a:1,L:['#ff2d3d','#ffd23f','#2ee66b','#3aa0ff'],k:'snow',g:['#c1121f','#e11d2e'],sp:'Joyeux Noël 🎄',t:'🎅 Joyeux Noël de MG STORE ! 🎁',hat:1},
-{id:'an',m:0,d:1,b:14,a:2,L:['#ffd23f','#ffffff','#ffb703','#c0c0c0'],k:'confetti',g:['#b8860b','#f4b400'],sp:'Bonne année 🎆',t:'🎆 Bonne année de MG STORE ! 🥂'},
-{id:'val',m:1,d:14,b:14,a:1,L:['#ff3d6e','#ff8fab','#ff2d55','#ffc2d1'],k:'emoji',e:['❤️','💖','💕'],g:['#d6336c','#f06595'],sp:'Joyeuse Saint-Valentin 💘',t:'💘 Joyeuse Saint-Valentin ! 💝'},
-{id:'paq',easter:1,b:14,a:1,L:['#ffd966','#a5e6a1','#ffb3d9','#9bd0ff'],k:'emoji',e:['🥚','🐣','🌸'],g:['#7c3aed','#a78bfa'],sp:'Joyeuses Pâques 🐣',t:'🐣 Joyeuses Pâques de MG STORE ! 🌸'},
-{id:'ind',m:5,d:26,b:14,a:1,L:['#e11d2e','#ffffff','#1fa34a','#ffffff'],k:'confetti',g:['#1fa34a','#e11d2e'],sp:'Bonne fête de l’Indépendance 🇲🇬',t:'🇲🇬 Bonne fête de l’Indépendance ! 🇲🇬'},
-{id:'hal',m:9,d:31,b:14,a:1,L:['#ff7a00','#7b2cbf','#ff7a00','#39d353'],k:'emoji',e:['🎃','👻','🦇'],g:['#ea580c','#7b2cbf'],sp:'Happy Halloween 🎃',t:'🎃 Happy Halloween de MG STORE ! 👻'}
-];
-function mgEaster(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;return new Date(y,Math.floor(n/31)-1,(n%31)+1)}
-function mgFetePick(now){var DAY=864e5,Y=now.getFullYear(),T=new Date(Y,now.getMonth(),now.getDate()).getTime(),best=null;
- for(var y=Y-1;y<=Y+1;y++)MG_FETES.forEach(function(h){var dt=h.easter?mgEaster(y):new Date(y,h.m,h.d),ts=dt.getTime();
-  if(T>=ts-h.b*DAY&&T<=ts+h.a*DAY){var k0=ts>=T?0:1,k1=Math.abs(ts-T);if(!best||k0<best.k0||(k0===best.k0&&k1<best.k1))best={h:h,k0:k0,k1:k1}}});
- return best?best.h:null}
-/*ENDPICK*/
-(function(){
-  var h=mgFetePick(new Date());
-  var _S=null;try{_S=JSON.parse(localStorage.getItem('mg_fete_srv')||'null')}catch(e){}
-  if(_S&&_S.mode==='off'){document.documentElement.classList.add('feteSrvOff');return}
-  if(_S&&_S.mode==='on'){MG_FETES.forEach(function(x){if(x.id===_S.id)h=x})}
-  try{var q=(location.search.match(/[?&]fete=([a-z]+)/)||[])[1];if(q==='off'||(window.mgFeteOff&&mgFeteOff()))return;if(q)MG_FETES.forEach(function(x){if(x.id===q)h=x})}catch(e){}
-  if(!h)return;
-  var R=document.documentElement.style;
-  h.L.forEach(function(c,i){R.setProperty('--fl'+(i+1),c)});
-  R.setProperty('--fg1',h.g[0]);R.setProperty('--fg2',h.g[1]);R.setProperty('--fsplash','"'+h.sp+'"');
-  document.body.classList.add('fete-on','fete-'+h.id);
-  if(h.hat)document.body.classList.add('fete-noel');
-  document.body.insertAdjacentHTML('beforeend','<canvas id="xmSnow" aria-hidden="true"></canvas>');
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(!reduce){
-    var cv=document.getElementById('xmSnow'),cx=cv.getContext('2d'),W=0,H=0,F=[],run=true,dpr=Math.min(window.devicePixelRatio||1,2);
-    function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
-      var n=Math.max(30,Math.min(80,Math.round(W/8)));if(h.k==='emoji')n=Math.round(n/2.5);
-      while(F.length<n)F.push(mk(true));F.length=n;}
-    function mk(init){var r=Math.random()*3+1;
-      return{x:Math.random()*W,y:init?Math.random()*H:-12,r:r,v:(r*.28+.45)*.32,a:Math.random()*6.28,s:Math.random()*.008+.003,star:h.k==='snow'&&Math.random()<.4,o:Math.random()*.4+.55,
-        c:h.L[Math.floor(Math.random()*h.L.length)],e:h.e?h.e[Math.floor(Math.random()*h.e.length)]:'',rot:Math.random()*6.28,txt:(h.id==='an'&&Math.random()<.12)?String(new Date().getMonth()>=6?new Date().getFullYear()+1:new Date().getFullYear()):''}}
-    var lt=0;
-    function tick(ts){
-      if(!run)return;
-      var k=lt&&ts?Math.min(3,(ts-lt)/16.667):1;lt=ts||0;
-      cx.clearRect(0,0,W,H);
-      for(var i=0;i<F.length;i++){var f=F[i];
-        f.y+=f.v*.6*k;f.a+=f.s*.6*k;f.x+=Math.sin(f.a)*.2*k;f.rot+=.008*k;
-        if(f.y>H+14||f.x<-14||f.x>W+14){F[i]=mk(false);continue}
-        cx.globalAlpha=Math.min(1,f.o+.2);
-        if(f.txt){cx.save();cx.translate(f.x,f.y);cx.rotate(Math.sin(f.a)*.18);cx.font='800 '+Math.round(f.r*5+18)+'px system-ui,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.lineWidth=2;cx.strokeStyle='rgba(120,70,0,.55)';cx.shadowColor='rgba(255,210,63,.95)';cx.shadowBlur=14;cx.fillStyle='#ffd23f';cx.strokeText(f.txt,0,0);cx.fillText(f.txt,0,0);cx.restore()}
-        else if(h.k==='emoji'){cx.shadowBlur=0;cx.font=Math.round(f.r*4+10)+'px serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(f.e,f.x,f.y)}
-        else if(h.k==='confetti'){cx.shadowBlur=0;cx.save();cx.translate(f.x,f.y);cx.rotate(f.rot);cx.fillStyle=f.c;cx.fillRect(-f.r,-f.r*.5,f.r*2,f.r);cx.restore()}
-        else if(f.star){var sz=f.r*1.5+2.5,tw=.55+.45*Math.sin(f.a*7);cx.globalAlpha=f.o*tw;cx.save();cx.translate(f.x,f.y);cx.rotate(f.rot*.6);cx.beginPath();for(var q=0;q<8;q++){var rr=(q%2?sz*.3:sz),an=q*Math.PI/4-Math.PI/2;cx[q?'lineTo':'moveTo'](Math.cos(an)*rr,Math.sin(an)*rr)}cx.closePath();cx.fillStyle='#fff3bf';cx.shadowColor='rgba(255,214,102,.95)';cx.shadowBlur=sz*2.2;cx.fill();cx.restore()}
-        else{cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fillStyle='#fff';cx.shadowColor='rgba(180,210,255,.9)';cx.shadowBlur=f.r*2.2;cx.fill()}
-      }
-      requestAnimationFrame(tick);
-    }
-    size();addEventListener('resize',size);
-    document.addEventListener('visibilitychange',function(){var was=run;run=!document.hidden;if(run&&!was){lt=0;requestAnimationFrame(tick)}});
-    requestAnimationFrame(tick);
-  }
-  /* message de bienvenue (site client seulement, 1 fois par session) */
-  if(document.getElementById('mgSplash')){
-    try{if(sessionStorage.getItem('xmHi'))return;sessionStorage.setItem('xmHi','1')}catch(e){}
-    var t=document.createElement('div');t.id='xmToast';t.textContent=h.t;document.body.appendChild(t);
-    setTimeout(function(){t.classList.add('on')},1400);
-    setTimeout(function(){t.classList.remove('on')},5200);
-  }
-})();
-</script>
-<script id="mgFeteDay">
-/* ===== Jour J de la fête : sonnerie + notification de vœux (client & admin) ===== */
-(function(){
-  try{
-    var now=new Date(),h=mgFetePick(now),force=false;
-    var q=(location.search.match(/[?&]fete=([a-z]+)/)||[])[1];
-    if(q==='off'||(window.mgFeteOff&&mgFeteOff()))return;
-    if(q){MG_FETES.forEach(function(x){if(x.id===q)h=x});force=/[?&]jour=1/.test(location.search)}
-    if(!h)return;
-    var Y=now.getFullYear(),T=new Date(Y,now.getMonth(),now.getDate()).getTime(),today=force;
-    for(var y=Y-1;y<=Y+1;y++){var dt=h.easter?mgEaster(y):new Date(y,h.m,h.d);if(new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()).getTime()===T)today=true}
-    if(!today)return;
-    var key='mg_fete_hi_'+h.id+'_'+Y+'_'+now.getMonth()+'_'+now.getDate();
-    if(!force){try{if(localStorage.getItem(key))return}catch(e){}}
-    var done=false;
-    function chime(){
-      try{
-        var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
-        var c=new AC();if(c.state==='suspended')c.resume();
-        var N=[659.25,783.99,1046.5,783.99,659.25,880,1318.5];
-        var t0=c.currentTime+.05;
-        [0,1.4].forEach(function(off){N.forEach(function(f,i){
-          var o=c.createOscillator(),g=c.createGain(),t=t0+off+i*.18;
-          o.type='sine';o.frequency.value=f;
-          g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.28,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.7);
-          o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.75)})});
-        try{if(navigator.vibrate)navigator.vibrate([200,100,200,100,300])}catch(e){}
-        return c.state!=='suspended'||true;
-      }catch(e){return false}
-    }
-    function notify(){
-      var title=h.sp.replace(/\s*[^\w\sÀ-ÿ’'!.,-]+\s*$/,'')||'MG STORE',body=h.t;
-      try{
-        if('Notification' in window&&Notification.permission==='granted'){
-          if(navigator.serviceWorker&&navigator.serviceWorker.ready){
-            navigator.serviceWorker.ready.then(function(r){r.showNotification(title,{body:body,icon:'admin-icon-192.png',tag:'mg-fete-'+h.id,vibrate:[200,100,200]})}).catch(function(){try{new Notification(title,{body:body,tag:'mg-fete-'+h.id})}catch(e){}})
-          }else new Notification(title,{body:body,tag:'mg-fete-'+h.id});
-        }
-      }catch(e){}
-    }
-    function banner(){
-      if(document.getElementById('mgFeteHi'))return;
-      var d=document.createElement('div');d.id='mgFeteHi';
-      d.innerHTML='<b>'+h.sp+'</b><span>'+h.t+'</span><small>Toute l’équipe MG STORE vous remercie 💛</small><i>×</i>';
-      d.style.cssText='position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translate(-50%,-140%);width:min(92vw,420px);box-sizing:border-box;z-index:100002;padding:14px 38px 14px 16px;border-radius:18px;color:#fff;font:600 14px/1.35 system-ui,sans-serif;background:linear-gradient(135deg,'+h.g[0]+','+h.g[1]+');border:1px solid rgba(255,255,255,.35);box-shadow:0 14px 34px -10px rgba(0,0,0,.7);transition:transform .6s cubic-bezier(.2,1.2,.3,1);display:flex;flex-direction:column;gap:3px';
-      d.querySelector('b').style.cssText='font-size:16px;font-weight:800';
-      d.querySelector('small').style.cssText='opacity:.9;font-size:12px';
-      d.querySelector('i').style.cssText='position:absolute;right:12px;top:8px;font-style:normal;font-size:22px;cursor:pointer;opacity:.9';
-      function close(){d.style.transform='translate(-50%,-140%)';setTimeout(function(){d.remove()},700)}
-      d.onclick=close;document.body.appendChild(d);
-      setTimeout(function(){d.style.transform='translate(-50%,0)'},60);
-      setTimeout(close,15000);
-    }
-    function go(){
-      if(done)return;done=true;
-      banner();notify();chime();
-      if(!force){try{localStorage.setItem(key,'1')}catch(e){}}
-      ['pointerdown','touchstart','keydown'].forEach(function(ev){removeEventListener(ev,unlock,true)});
-    }
-    var played=false;
-    function unlock(){if(played)return;played=true;chime()}
-    function start(){
-      banner();notify();
-      var AC=window.AudioContext||window.webkitAudioContext,ok=false;
-      try{if(AC){var t=new AC();ok=t.state==='running';t.close&&t.close()}}catch(e){}
-      if(ok){chime();played=true}
-      else ['pointerdown','touchstart','keydown'].forEach(function(ev){addEventListener(ev,unlock,{capture:true,once:true})});
-      if(!force){try{localStorage.setItem(key,'1')}catch(e){}}
-    }
-    if(document.readyState==='complete')setTimeout(start,1500);else addEventListener('load',function(){setTimeout(start,1500)});
-  }catch(e){}
-})();
-</script>
-<script id="mgFeteCd">
-/* ===== Compte à rebours : « Il reste … jours » (tombe doucement), puis vœux le jour J ===== */
-(function(){
-  try{
-    var now=new Date(),h=mgFetePick(now),DAY=864e5;
-    var q=(location.search.match(/[?&]fete=([a-z]+)/)||[])[1],force=/[?&]jour=1/.test(location.search);
-    if(q==='off'||(window.mgFeteOff&&mgFeteOff()))return;
-    if(q)MG_FETES.forEach(function(x){if(x.id===q)h=x});
-    if(!h)return;
-    var Y=now.getFullYear(),T=new Date(Y,now.getMonth(),now.getDate()).getTime(),target=null;
-    for(var y=Y-1;y<=Y+1;y++){
-      var dt=h.easter?mgEaster(y):new Date(y,h.m,h.d),ts=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()).getTime();
-      if(q){ if(ts+h.a*DAY>=T){target=ts;break} }
-      else if(T>=ts-h.b*DAY&&T<=ts+h.a*DAY){target=ts;break}
-    }
-    if(target===null)return;
-    var NM={noel:'Noël',an:'le Nouvel An',val:'la Saint-Valentin',paq:'Pâques',ind:'l’Indépendance',hal:'Halloween'};
-    var st=document.createElement('style');
-    st.textContent='@keyframes mgCdFall{0%{top:-90px}100%{top:100vh}}@keyframes mgCdSway{0%,100%{transform:translateX(-34px) rotate(-2deg)}50%{transform:translateX(34px) rotate(2deg)}}'
-      +'#mgFeteCd{position:fixed;left:50%;top:-90px;z-index:99998;pointer-events:none;animation:mgCdFall 34s linear infinite}'
-      +'#mgFeteCd div{margin-left:-110px;width:220px;box-sizing:border-box;text-align:center;padding:0;color:#fff;font:700 13px/1.3 system-ui,sans-serif;background:none;border:0;box-shadow:none;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 10px '+h.g[1]+';animation:mgCdSway 6s ease-in-out infinite}'
-      +'#mgFeteCd b{display:block;font-size:15px;font-weight:800}#mgFeteCd span{display:block;opacity:.95;font-size:12px;margin-top:1px}'
-      +'@media (prefers-reduced-motion:reduce){#mgFeteCd{animation:none;top:calc(70px + env(safe-area-inset-top,0px))}#mgFeteCd div{animation:none}}';
-    document.head.appendChild(st);
-    var el=document.createElement('div');el.id='mgFeteCd';el.innerHTML='<div><b></b><span></span></div>';
-    document.body.appendChild(el);
-    var b=el.querySelector('b'),sp=el.querySelector('span');
-    function p(n){return n<10?'0'+n:n}
-    function upd(){
-      var left=target-Date.now();
-      if(force||left<=0){b.textContent=h.sp;sp.textContent='MG STORE vous souhaite une belle fête 💛';return}
-      var d=Math.floor(left/DAY),hr=Math.floor(left%DAY/36e5),mi=Math.floor(left%36e5/6e4);
-      b.textContent='Il reste '+d+' jour'+(d>1?'s':'');
-      sp.textContent=p(hr)+' h '+p(mi)+' min · avant '+(NM[h.id]||'la fête');
-    }
-    upd();setInterval(upd,30000);
-  }catch(e){}
-})();
-</script>
-
-
-<!-- ===== /NOEL ===== -->
 <script>
 (function(){
 function has(g){var d=window.DATA&&DATA[g];if(!d)return false;return Object.keys(d).some(function(c){return(d[c]||[]).some(function(a){return a&&a[2]&&a[2]>a[1]})})}
@@ -3010,11 +2780,6 @@ window.setHomeView=function(v){V=v;try{localStorage.setItem('mg_hview2',v)}catch
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ap);else ap();
 })();
 </script>
-<style id="noFeteExtras">
-#mgFeteCd{display:none!important}
-body.fete-on #carouselHome::before{display:none!important;content:none!important}
-body.fete-on .livS .xl,.livS .xl,.xmas .xl{display:none!important}
-</style>
 <style id="mgPackEdgeBg">
 html body #packs#packs .pk .pi{position:relative!important;overflow:hidden!important}
 html body #packs#packs .pk .pi img{position:relative!important;z-index:1!important;background:transparent!important}
@@ -3854,12 +3619,6 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){pul
 })();
 </script>
 
-<script id="mgFeteSrv">
-(function(){function rd(u){return fetch(DB+u+'?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).catch(function(){return null})}
-function chk(){Promise.all([rd('/status/fete.json'),rd('/fete.json')]).then(function(R){var v=(R[0]&&R[0].mode)?R[0]:R[1];if(R[0]&&R[1]&&R[1].ts>(R[0].ts||0))v=R[1];var n=(v&&v.mode)?{mode:v.mode,id:v.id||'noel'}:{mode:'auto',id:''},o=null;try{o=JSON.parse(localStorage.getItem('mg_fete_srv')||'null')}catch(e){}
-var a=JSON.stringify(n),b=JSON.stringify(o||{mode:'auto',id:''});try{localStorage.setItem('mg_fete_srv',a)}catch(e){}document.documentElement.classList.toggle('feteSrvOff',n.mode==='off');try{document.getElementById('feSg').style.display=n.mode==='off'?'none':''}catch(e){}if(a!==b){if(n.mode==='off'){var cv=document.getElementById('xmSnow');if(cv)cv.remove();document.body.className=document.body.className.replace(/\bfete-\S+/g,'')}setTimeout(function(){location.reload()},n.mode==='off'?300:0)}}).catch(function(){})}
-setTimeout(chk,1200);setInterval(chk,45000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
-</script>
 <script id="mgRestore">
 (function(){var MODS=['histModal','supportModal','botModal','panierModal','accModal','profModal','nfModal','actModal'],KEY='mg_last';
 function cur(){try{var o=document.querySelectorAll('.mo.open'),m='';for(var i=0;i<o.length;i++)if(MODS.indexOf(o[i].id)>-1)m=o[i].id;
