@@ -2011,7 +2011,9 @@ if(off&&+v.closeSec>0&&+v.ts>1e12){var ca=+v.ts+v.closeSec*1000,rem0=ca-(Date.no
  if(rem0>(MGST.dur+20)*1000){if(MGST.seenTs!==v.ts){MGST.seenTs=v.ts;MGST.seenAt=Date.now()}ca=MGST.seenAt+MGST.dur*1000;MGST.off=0}
  MGST.closeAt=ca}
 var on=!off||(MGST.closeAt>0&&MGST.closeAt-(Date.now()+MGST.off)>0);
-MGST.auto=v.mode==='auto';if(MGST.auto){var hm=new Date(Date.now()+MGST.off+10800000).getUTCHours();on=hm>=7&&hm<23}
+MGST.auto=v.mode==='auto';if(MGST.auto){var now=Date.now()+MGST.off,tod=(now+10800000)%86400000;MGST.closeAt=0;on=tod>=25200000&&tod<82800000;
+ if(on){if(82800000-tod<=180000){MGST.closeAt=now+82800000-tod;MGST.dur=180}}
+ else if(+v.closeSec>0&&+v.ts>1e12){var left=+v.ts+v.closeSec*1000-now;if(left>0&&left<=200000){MGST.closeAt=now+Math.min(left,180000);MGST.dur=180;on=true}}}
 if(MGST.prev!==undefined&&MGST.prev!==on){try{toast(on?'Boutique ouverte':'Boutique fermée',on?'ok':'err')}catch(e){}}
 MGST.prev=on;return on}
 function admLoad(){fetch(DB+'/status.json?_='+Date.now(),{cache:'no-store'}).then(function(r){var dh=null;try{dh=r.headers.get('Date')}catch(e){}return r.json().then(function(v){return [v,dh]})}).then(function(a){admPaint(mgApply(a[0],a[1]));try{window.mgTickClose()}catch(e){}}).catch(function(){})}
@@ -3300,7 +3302,9 @@ var box=document.getElementById('mgMaint'),bn=document.getElementById('mgClsBn')
 function mg(){try{return localStorage.getItem('mg_lang')==='mg'}catch(e){return false}}
 function pad(n){return n<10?'0'+n:''+n}
 function tick(){var S=window.MGST||{};
- if(box&&box.classList.contains('on'))box.classList.add('mtInd');
+ if(box&&box.classList.contains('on')){var tod=(Date.now()+(S.off||0)+10800000)%86400000,shut=tod>=82800000||tod<25200000;
+  if(S.auto&&shut){var p=(tod-82800000+86400000)%86400000/28800000*100;box.classList.remove('mtInd');document.getElementById('mtFill').style.width=Math.max(1,p)+'%';document.getElementById('mtPct').textContent=Math.floor(p)+' %'}
+  else box.classList.add('mtInd')}
  if(S.closeAt){var rem=Math.ceil((S.closeAt-(Date.now()+(S.off||0)))/1000);
   if(rem>0){var m=Math.floor(rem/60),sc=rem%60,dur=S.dur||180;
    document.getElementById('cbTm').textContent=m+':'+pad(sc);document.getElementById('cbFl').style.width=Math.min(100,rem/dur*100)+'%';
@@ -3315,7 +3319,8 @@ window.mgTickClose=tick;setInterval(tick,1000);tick();
 <script id="mgMaintJs">
 (function(){var box=document.getElementById('mgMaint'),msg=document.getElementById('mtMsg'),shown=false;if(!box)return;
 function setMsg(auto,c){msg.textContent=c||(auto?'\u26a0\ufe0f AVIS : Boutique temporairement hors ligne. Les livraisons reprendront \u00e0 7h00. Merci pour votre patience !':"\u26a0\ufe0f AVIS : Boutique temporairement hors ligne. Les livraisons reprendront d\u00e8s le retour de l'admin. Merci pour votre patience !")}
-function show(on){if(on===shown)return;shown=on;
+var la=false;
+function show(on){var a=!!(window.MGST&&MGST.auto);if(on&&shown&&a!==la)setMsg(a);la=a;if(on===shown)return;shown=on;
 if(on){var li=document.getElementById('logoImg'),im=document.getElementById('mtImg');if(li&&li.getAttribute('src')&&im)im.src=li.getAttribute('src');setMsg(!!(window.MGST&&MGST.auto));
 try{fetch(DB+'/status.json').then(function(r){return r.json()}).then(function(v){var auto=!!(window.MGST&&MGST.auto);setMsg(auto,v&&(v.msg||v.message||v.notice))}).catch(function(){})}catch(e){}
 box.classList.add('on');document.documentElement.style.overflow='hidden'}
