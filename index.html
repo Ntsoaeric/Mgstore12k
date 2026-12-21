@@ -1124,7 +1124,7 @@ html body #mgMaint.mtInd .mtBar i{width:100%!important;opacity:.55;animation:mtP
 @keyframes mtCard{from{opacity:0;transform:translateY(26px) scale(.92)}to{opacity:1;transform:none}}
 @keyframes mtCardOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(18px) scale(.95)}}
 @keyframes mtLogo{from{transform:scale(.6) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
-#mgClsBn{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:2147482000;max-width:480px;margin:0 auto;padding:12px 16px 14px;border-radius:20px;background:linear-gradient(135deg,#3a0a10,#14070a);border:1px solid #6a1a23;color:#fff;box-shadow:0 18px 40px -12px rgba(239,43,58,.55);transform:translateY(-140%);transition:transform .5s cubic-bezier(.2,.9,.25,1);pointer-events:none}
+#mgClsBn{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:2147483646;max-width:480px;margin:0 auto;padding:12px 16px 14px;border-radius:20px;background:linear-gradient(135deg,#3a0a10,#14070a);border:1px solid #6a1a23;color:#fff;box-shadow:0 18px 40px -12px rgba(239,43,58,.55);transform:translateY(-140%);transition:transform .5s cubic-bezier(.2,.9,.25,1);pointer-events:none}
 #mgClsBn.on{transform:none}
 #mgClsBn .cbT{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
 #mgClsBn .cbT em{font-style:normal;font-size:22px}#mgClsBn .cbT b{margin-left:auto;font-size:22px;font-variant-numeric:tabular-nums;color:#ff6b78}
@@ -2011,6 +2011,7 @@ if(off&&+v.closeSec>0&&+v.ts>1e12){var ca=+v.ts+v.closeSec*1000,rem0=ca-(Date.no
  if(rem0>(MGST.dur+20)*1000){if(MGST.seenTs!==v.ts){MGST.seenTs=v.ts;MGST.seenAt=Date.now()}ca=MGST.seenAt+MGST.dur*1000;MGST.off=0}
  MGST.closeAt=ca}
 var on=!off||(MGST.closeAt>0&&MGST.closeAt-(Date.now()+MGST.off)>0);
+MGST.auto=v.mode==='auto';if(MGST.auto){var hm=new Date(Date.now()+MGST.off+10800000).getUTCHours();on=hm>=7&&hm<23}
 if(MGST.prev!==undefined&&MGST.prev!==on){try{toast(on?'Boutique ouverte':'Boutique fermée',on?'ok':'err')}catch(e){}}
 MGST.prev=on;return on}
 function admLoad(){fetch(DB+'/status.json?_='+Date.now(),{cache:'no-store'}).then(function(r){var dh=null;try{dh=r.headers.get('Date')}catch(e){}return r.json().then(function(v){return [v,dh]})}).then(function(a){admPaint(mgApply(a[0],a[1]));try{window.mgTickClose()}catch(e){}}).catch(function(){})}
@@ -3313,10 +3314,10 @@ window.mgTickClose=tick;setInterval(tick,1000);tick();
 </script>
 <script id="mgMaintJs">
 (function(){var box=document.getElementById('mgMaint'),msg=document.getElementById('mtMsg'),shown=false;if(!box)return;
-function setMsg(auto,c){msg.textContent=c||(auto?'\u26a0\ufe0f AVIS : Boutique temporairement hors ligne. Les livraisons reprendront \u00e0 5h00. Merci pour votre patience !':"\u26a0\ufe0f AVIS : Boutique temporairement hors ligne. Les livraisons reprendront d\u00e8s le retour de l'admin. Merci pour votre patience !")}
+function setMsg(auto,c){msg.textContent=c||(auto?'\u26a0\ufe0f AVIS : Boutique temporairement hors ligne. Les livraisons reprendront \u00e0 7h00. Merci pour votre patience !':"\u26a0\ufe0f AVIS : Boutique temporairement hors ligne. Les livraisons reprendront d\u00e8s le retour de l'admin. Merci pour votre patience !")}
 function show(on){if(on===shown)return;shown=on;
-if(on){var li=document.getElementById('logoImg'),im=document.getElementById('mtImg');if(li&&li.getAttribute('src')&&im)im.src=li.getAttribute('src');setMsg(false);
-try{fetch(DB+'/status.json').then(function(r){return r.json()}).then(function(v){var auto=false;setMsg(auto,v&&(v.msg||v.message||v.notice))}).catch(function(){})}catch(e){}
+if(on){var li=document.getElementById('logoImg'),im=document.getElementById('mtImg');if(li&&li.getAttribute('src')&&im)im.src=li.getAttribute('src');setMsg(!!(window.MGST&&MGST.auto));
+try{fetch(DB+'/status.json').then(function(r){return r.json()}).then(function(v){var auto=!!(window.MGST&&MGST.auto);setMsg(auto,v&&(v.msg||v.message||v.notice))}).catch(function(){})}catch(e){}
 box.classList.add('on');document.documentElement.style.overflow='hidden'}
 else{box.classList.add('out');setTimeout(function(){if(!shown){box.classList.remove('on','out');document.documentElement.style.overflow=''}else box.classList.remove('out')},450)}}
 var _p=window.admPaint;if(typeof _p==='function')window.admPaint=function(on){var r=_p.apply(this,arguments);show(on===false);return r}})();
@@ -3649,7 +3650,7 @@ body:has(#setModal.open) #accModal{visibility:hidden!important}
 #setModal .sh{animation:none!important;transform:none!important}
 #setModal .sh>*{animation:none!important;opacity:1!important;transform:none!important}
 #mgClsBn{transition:transform .5s cubic-bezier(.2,.9,.25,1),opacity .2s!important}
-body:has(.mo.open) #mgClsBn,body:has(#pageGame[style*="block"]) #mgClsBn{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+
 </style>
 <script id="mgNet">
 (function(){
