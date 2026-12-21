@@ -3853,8 +3853,9 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){pul
 </script>
 
 <script id="mgFeteSrv">
-(function(){function chk(){fetch(DB+'/fete.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){var n=(v&&v.mode)?{mode:v.mode,id:v.id||'noel'}:{mode:'auto',id:''},o=null;try{o=JSON.parse(localStorage.getItem('mg_fete_srv')||'null')}catch(e){}
-var a=JSON.stringify(n),b=JSON.stringify(o||{mode:'auto',id:''});try{localStorage.setItem('mg_fete_srv',a)}catch(e){}document.documentElement.classList.toggle('feteSrvOff',n.mode==='off');if(a!==b){if(n.mode==='off'){var cv=document.getElementById('xmSnow');if(cv)cv.remove();document.body.className=document.body.className.replace(/\bfete-\S+/g,'')}setTimeout(function(){location.reload()},n.mode==='off'?300:0)}}).catch(function(){})}
+(function(){function rd(u){return fetch(DB+u+'?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).catch(function(){return null})}
+function chk(){Promise.all([rd('/status/fete.json'),rd('/fete.json')]).then(function(R){var v=(R[0]&&R[0].mode)?R[0]:R[1];if(R[0]&&R[1]&&R[1].ts>(R[0].ts||0))v=R[1];var n=(v&&v.mode)?{mode:v.mode,id:v.id||'noel'}:{mode:'auto',id:''},o=null;try{o=JSON.parse(localStorage.getItem('mg_fete_srv')||'null')}catch(e){}
+var a=JSON.stringify(n),b=JSON.stringify(o||{mode:'auto',id:''});try{localStorage.setItem('mg_fete_srv',a)}catch(e){}document.documentElement.classList.toggle('feteSrvOff',n.mode==='off');try{document.getElementById('feSg').style.display=n.mode==='off'?'none':''}catch(e){}if(a!==b){if(n.mode==='off'){var cv=document.getElementById('xmSnow');if(cv)cv.remove();document.body.className=document.body.className.replace(/\bfete-\S+/g,'')}setTimeout(function(){location.reload()},n.mode==='off'?300:0)}}).catch(function(){})}
 setTimeout(chk,1200);setInterval(chk,45000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
 </script>
 <script id="mgRestore">
@@ -3873,5 +3874,6 @@ setTimeout(restore,900)})();
 document.addEventListener('pointerdown',function(e){var c=e.target.closest&&e.target.closest('#gHome>.c');if(!c)return;var r=c.getBoundingClientRect(),z=(parseFloat(document.body.style.zoom)||1);
 c.style.setProperty('--zx',Math.max(12,Math.min(88,(e.clientX-r.left)/r.width*100))+'%');c.style.setProperty('--zy',Math.max(12,Math.min(70,(e.clientY-r.top)/(r.height)*100))+'%');
 c.classList.remove('zap');void c.offsetWidth;c.classList.add('zap');setTimeout(function(){c.classList.remove('zap')},560)},true);
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('#gHome>.c');if(!c||c.__zapOk||!e.isTrusted)return;e.preventDefault();e.stopImmediatePropagation();if(!c.classList.contains('zap')){c.classList.add('zap')}setTimeout(function(){c.__zapOk=1;try{c.click()}finally{c.__zapOk=0}},300)},true);
 </script>
 </body></html>
