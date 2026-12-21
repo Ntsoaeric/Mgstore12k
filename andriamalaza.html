@@ -1056,7 +1056,7 @@ function delNotif(k){mgAsk('Supprimer cette notification ?','Cette action est d�
 <script>
 (function(){
 function tabs(){return document.querySelectorAll('.tabs>div')}
-function setB(i,n){var t=tabs()[i];if(!t)return;var b=t.querySelector('.tnb');if(!b){b=document.createElement('i');b.className='tnb';t.appendChild(b)}b.textContent=n>9?'9+':n;b.style.display=n>0?'block':'none'}
+function setB(i,n){var t=tabs()[i];if(!t)return;var b=t.querySelector('.tnb');if(!b){b=document.createElement('i');b.className='tnb';t.appendChild(b)}b.textContent=n>9?'+9':'+'+n;b.style.display=n>0?'block':'none'}
 /* Commandes = nombre en attente */
 function ordB(){var e=document.getElementById('stWait');if(e)setB(0,parseInt(e.textContent)||0)}
 var w=document.getElementById('stWait');if(w)new MutationObserver(ordB).observe(w,{childList:true,characterData:true,subtree:true});ordB();
@@ -1184,7 +1184,7 @@ function esc2(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,
 function nm(u){return ((u.prenom||'')+' '+(u.nom||'')).trim()||'Client'}
 function evCard(){var t=document.getElementById('tab-clients');if(!t||document.getElementById('evCard'))return;t.insertAdjacentHTML('afterbegin','<div class=card id=evCard><h3>Activité récente</h3><div id=evList></div></div>');evRender()}
 function evRender(){var l=document.getElementById('evList');if(!l)return;var a=ld(KE,[]);l.innerHTML=a.length?a.map(function(e){return '<div class=ord><b>'+esc2(e.t)+'</b><br>'+esc2(e.b)+'<br><small style="color:#94A3B8">'+esc2(new Date(e.ts).toLocaleString())+'</small></div>'}).join(''):'<small style="color:#94A3B8">Aucune activité pour le moment.</small>'}
-function push(t,b){var a=ld(KE,[]);a.unshift({t:t,b:b,ts:Date.now()});sv(KE,a.slice(0,40));evRender();try{MG_LAST={t:t,b:b};mgRing()}catch(e){}try{toast(t+' : '+b)}catch(e){}}
+function push(t,b){var a=ld(KE,[]);a.unshift({t:t,b:b,ts:Date.now()});sv(KE,a.slice(0,40));evRender();try{MG_LAST={t:t,b:b};mgRing()}catch(e){}try{window.mgNew(t,b)}catch(e){}}
 function chk(){var c=document.getElementById('adminContent');if(!c||c.style.display!=='block'||busy)return;busy=1;
 Promise.all([fetch(DB+'/users.json').then(function(r){return r.json()}).catch(function(){return null}),fetch(DB+'/installs.json').then(function(r){return r.json()}).catch(function(){return null})]).then(function(r){busy=0;var us=r[0],ins=r[1],S=ld(K,null),base=!S;S=S||{u:{},i:{}};
 if(us&&!us.error)Object.keys(us).forEach(function(id){var u=us[id];if(!u||!(u.nom||u.prenom||u.pw!==undefined))return;var p=S.u[id];
@@ -1450,6 +1450,31 @@ var MAP=[[/\/commandes\.json/,'DELETE','Toutes les commandes supprimées'],[/\/c
 var _f=window.fetch;
 window.fetch=function(u,o){var p=_f.apply(this,arguments);try{var me=((o&&o.method)||'GET').toUpperCase();if(me!=='GET'&&typeof u==='string'&&u.indexOf('firebaseio.com')>-1&&u.indexOf('/status.json')<0){var msg=null,body=(o&&typeof o.body==='string')?o.body:'';for(var i=0;i<MAP.length;i++){var r=MAP[i];if(r[0].test(u)&&(r[1]==='*'||r[1]===me)){msg=typeof r[2]==='function'?r[2](body):r[2];break}}
  if(msg)p.then(function(res){if(res&&res.ok)setTimeout(function(){if(Date.now()-last>1100)toast(msg)},650)},function(){})}}catch(x){}return p};
+})();
+</script>
+<style>#hbBtn{position:relative}.nBdg{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#E11D2E;color:#fff;font:800 11px/20px system-ui,sans-serif;text-align:center;font-style:normal;box-shadow:0 0 0 2px #090C13;pointer-events:none}
+#nTop{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));max-width:460px;margin:0 auto;z-index:100001;display:none;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:#111827;border:1px solid #E11D2E;color:#fff;font:700 13px system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.5);cursor:pointer}#nTop b{color:#ff5a66;font-size:16px}</style>
+<script>
+(function(){
+var K='mg_adm_new',ids=['commandes','messages','wallet','clients','installs'],prev={},t0=0,timer;
+var TX={commandes:'Nouvelle commande',messages:'Nouveau message',wallet:'Nouvelle demande de solde',clients:'Nouveau client',installs:'Nouvelle installation'};
+function ld(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}}
+function sv(v){try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}}
+function tab(id){return document.querySelector('.tabs>div[onclick*="\''+id+'\'"]')}
+function open_(id){var p=document.getElementById('tab-'+id);return !!p&&p.style.display==='block'}
+function set(el,n){if(!el)return;var b=el.querySelector('.tnb,.nBdg');if(!b){if(!n)return;b=document.createElement('i');b.className=el.closest('.tabs')?'tnb':'nBdg';if(el.id!=='hbBtn'&&!el.closest('.tabs'))el.style.position='relative';el.appendChild(b)}var t=n>9?'+9':'+'+n;if(b.textContent!==t)b.textContent=t;b.style.display=n>0?'block':'none'}
+function num(el){var b=el&&el.querySelector('.tnb');return b&&b.style.display!=='none'?parseInt(b.textContent,10)||0:0}
+function pop(id,txt){var d=document.getElementById('nTop');if(!d){d=document.createElement('div');d.id='nTop';document.body.appendChild(d)}d.innerHTML='<b></b><span></span>';d.firstChild.textContent='+1';d.lastChild.textContent=txt;d.style.display='flex';d.onclick=function(){d.style.display='none';var e=tab(id);if(e)e.click()};clearTimeout(timer);timer=setTimeout(function(){d.style.display='none'},5000)}
+window.mgNew=function(t,b){var id=/compte/i.test(t)&&!/Connexion/i.test(t)?'clients':/install/i.test(t)?'installs':null;if(!id){try{toast(t+' : '+b)}catch(e){}return}if(!open_(id)){var v=ld();v[id]=(v[id]||0)+1;sv(v)}pop(id,t+' : '+b);prev[id]=(ld()[id]||0)};
+function run(){var c=document.getElementById('adminContent');if(!c||c.style.display!=='block')return;if(!t0)t0=Date.now();
+var v=ld();if(open_('clients'))v.clients=0;if(open_('installs'))v.installs=0;sv(v);
+set(tab('clients'),v.clients||0);set(tab('installs'),v.installs||0);
+var w=0;try{Object.keys(walTx||{}).forEach(function(k){if(walTx[k]&&walTx[k].status==='pending')w++})}catch(e){}set(tab('wallet'),w);
+var total=0;ids.forEach(function(id){var n=num(tab(id));total+=n;
+ if(Date.now()-t0>8000&&n>(prev[id]||0))pop(id,TX[id]);prev[id]=n;
+ var bb=document.querySelector('#bottomBar>div[onclick*="\''+id+'\'"]');set(bb,n)});
+set(document.getElementById('hbBtn'),total)}
+setInterval(run,1000);
 })();
 </script>
 </body></html>
